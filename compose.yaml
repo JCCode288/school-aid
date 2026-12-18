@@ -1,0 +1,117 @@
+# Profiles
+#   (none) or dev  database and file storage only; the server and the app run on your machine (scripts/dev.ps1)
+#   stack          the built images on your machine, like the school server but over plain http
+#   school         the school server: proxy with HTTPS, backups, no mock data
+# Passwords come from .env; the master key from secrets/master.key. Neither is ever committed.
+
+x-server: &server
+  build:
+    context: .
+    dockerfile: server/Dockerfile
+  image: school-aid/server:${AID_APP_VERSION:-dev}
+  env_file: .env
+  environment:
+    AID_DATABASE_URL: postgres://aid_server:${AID_SERVER_DB_PASSWORD}@db:5432/aid?sslmode=disable
+    AID_OWNER_DATABASE_URL: postgres://aid_owner:${AID_OWNER_DB_PASSWORD}@db:5432/aid?sslmode=disable
+    AID_S3_ENDPOINT: http://files:8333
+    AID_MASTER_KEY_FILE: /run/secrets/master_key
+    AID_WEB_DIR: /app/web
+    AID_TILES_DIR: /app/tiles
+  secrets:
+    - master_key
+  depends_on:
+    db:
+      condition: service_healthy
+    files:
+      condition: service_started
+
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aid
+      POSTGRES_USER: aid_owner
+      POSTGRES_PASSWORD: ${AID_OWNER_DB_PASSWORD:?set AID_OWNER_DB_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${AID_DB_PORT:-5432}:5432" # only this machine; on the school server only the proxy is open
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aid_owner -d aid"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  files:
+    image: chrislusf/seaweedfs:latest
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/deploy/seaweedfs-start.sh"]
+    environment:
+      AID_S3_ACCESS_KEY: ${AID_S3_ACCESS_KEY:?set AID_S3_ACCESS_KEY in .env}
+      AID_S3_SECRET_KEY: ${AID_S3_SECRET_KEY:?set AID_S3_SECRET_KEY in .env}
+    volumes:
+      - files-data:/data
+      - ./deploy/seaweedfs-start.sh:/deploy/seaweedfs-start.sh:ro
+    ports:
+      - "127.0.0.1:${AID_S3_PORT:-8333}:8333"
+
+  migrate:
+    <<: *server
+    profiles: [stack, school]
+    command: ["migrate"]
+    restart: "no"
+
+  server:
+    <<: *server
+    profiles: [stack, school]
+    command: ["serve"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${AID_HTTP_PORT:-8080}:8080"
+
+  proxy:
+    image: caddy:2
+    profiles: [school]
+    restart: unless-stopped
+    environment:
+      AID_DOMAIN: ${AID_DOMAIN:?set AID_DOMAIN in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - server
+
+  backup:
+    image: postgis/postgis:16-3.5
+    profiles: [school]
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/deploy/backup.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: aid_owner
+      PGPASSWORD: ${AID_OWNER_DB_PASSWORD}
+      PGDATABASE: aid
+      AID_BACKUP_KEEP_DAYS: ${AID_BACKUP_KEEP_DAYS:-30}
+    volumes:
+      - ./deploy/backup.sh:/deploy/backup.sh:ro
+      - files-data:/files:ro
+      - ${AID_BACKUP_DIR:-./backups}:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+secrets:
+  master_key:
+    file: ./secrets/master.key
+
+volumes:
+  db-data:
+  files-data:
+  caddy-data:

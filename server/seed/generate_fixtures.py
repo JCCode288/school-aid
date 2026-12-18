@@ -253,6 +253,7 @@ def student_sheet(path, rows, extra=None):
 
 
 for key, slug in (("A", SCHOOL_A["slug"]), ("B", SCHOOL_B["slug"])):
+    dump(f"students-{slug}.json", students[key])
     student_sheet(OUT / f"students-{slug}.xlsx",
                   [[s["nis"], s["full_name"], date.fromisoformat(s["birth_date"]), s["class_name"], s["nik"]]
                    for s in students[key]])
@@ -336,7 +337,7 @@ pratama_household = [
 pratama_place = place("A", 1)
 
 apps = [
-    {"key": "reference", "school": "A", "student_nis": named["siti"]["nis"], "status": "SURVEYED",
+    {"key": "reference", "school": "A", "student_nis": named["siti"]["nis"], "status": "SURVEY",
      "scenario": "reference family: Rp 2.400.000 for 5 people (Rp 480.000 each, 0,72 of the poverty line), informal work, 2 in school, rented, KIP, both parents",
      "nik": named["siti"]["nik"], "family_card": kk(), "housing": "RENTED", "parent_status": "BOTH", "has_social_aid": True,
      "household": [member("Siti Nurhaliza", "APPLICANT", in_education=True),
@@ -393,8 +394,8 @@ apps = [
                  "decision": "REJECTED", "reason": "Data tidak sesuai saat dikunjungi"},
                 {"round": 2, "reopen_reason": "Ayah kehilangan pekerjaan setelah kunjungan; keluarga membawa surat PHK.",
                  "proposed_by": "agus.wibowo", "approved_by": "budi.santoso"}]},
-    {"key": "empty-nik", "school": "A", "student_nis": named["laras"]["nis"], "status": "VERIFIED",
-     "scenario": "NIK left empty on the form and unknown in the student list: accepted, assessor confirms another way",
+    {"key": "empty-nik", "school": "A", "student_nis": named["laras"]["nis"], "status": "SURVEYED",
+     "status_note": "visited by ratna.dewi, found eligible", "scenario": "NIK left empty on the form and unknown in the student list: accepted, assessor confirms another way",
      "nik": None, "family_card": kk(), "housing": "RENTED", "parent_status": "ONE", "has_social_aid": True,
      "household": [member("Laras Wulandari", "APPLICANT", in_education=True),
                    member("Maya Wulandari", "MOTHER", "NONE", 1200000),

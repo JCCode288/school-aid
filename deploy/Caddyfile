@@ -1,0 +1,12 @@
+{$AID_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy server:8080
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	log {
+		output stdout
+		format json
+	}
+}

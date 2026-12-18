@@ -10,3 +10,5 @@ server/bin/
 __pycache__/
 web/playwright-report/
 web/test-results/
+deploy/tiles/*.pmtiles
+backups/
