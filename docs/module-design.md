@@ -306,3 +306,15 @@ Excel files are read only in the browser, by one shared component, `ExcelPreview
 5. Add its folder in `src/features` and place it on the case page.
 
 No other step is opened for this. If one has to be, the boundary is wrong and should be discussed first.
+
+## Where the key tests live (19 December 2026)
+
+| Kind | Where | Covers |
+| --- | --- | --- |
+| Domain rules | `server/internal/*/domain_test.go` | Scoring (83.75, band edges), the status table, the orphan rule of the file sweeper |
+| Architecture | `server/internal/modules_test.go`, `server/cmd/server/routes_test.go` | No module imports another; every route names a known right; only setup and sign-in are open |
+| Database | `server/cmd/server/isolation_test.go`, `refusals_test.go` (need the seeded database through `AID_DATABASE_URL`) | School A cannot see school B; the server login cannot write roles; events, originals, overrides and case features refuse change |
+| Browser units | `web/src/shared/**/*.test.ts` | Format, rules, Excel reading and the preview against the mock files |
+| End to end | `web/e2e/*.e2e.ts`, run against the container stack with `dev.ps1 e2e` or `dev.sh e2e` | Sign-in and sign-out, queue and case, every route with both seeded roles against the rights in the OpenAPI file, bad Excel posted straight to `/visits/checked`, axe checks, the app shell offline |
+
+Not covered yet: a store test for every refusal code, Insight (not built), and a run on real phones.

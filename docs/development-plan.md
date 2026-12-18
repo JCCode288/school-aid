@@ -35,65 +35,65 @@ The phase 1 path was run on these scripts with made-up data, from first registra
 ## Milestone 1: foundation
 
 - [x] Repository with the folders from [Module design](module-design.md), and CLAUDE.md
-- [ ] `docker compose up` starts the database, file store, server and web app
-- [x] The scripts run as migrations (goose, embedded in the binary); their tests in the pipeline are still to write
-- [ ] Platform: transaction per request with the school set, file store, events, sign-in check, check of the right each route names, encryption with the master key from a file
-- [ ] API client that sends the Authorization header with every call and renews the token
-- [ ] OpenAPI file that generates the Go and TypeScript types
-- [ ] One file with all Indonesian texts of the app; the server sends error codes, not messages (server side done)
+- [x] `docker compose --profile stack up` starts the database, file store, server and web app
+- [x] The scripts run as migrations (goose, embedded in the binary); the Go tests that need the seeded database exercise them; there is no CI pipeline yet
+- [x] Platform: transaction per request with the school set, file store, events, sign-in check, check of the right each route names, encryption with the master key from a file
+- [x] API client that sends the Authorization header with every call and renews the token
+- [x] OpenAPI file, generated from the server's typed routes, that generates the TypeScript types (see Implementation plan)
+- [x] One file with all Indonesian texts of the app; the server sends error codes, not messages (server side done)
 - [x] A command that fills the database with our own mock data: two schools and the special cases listed in CLAUDE.md
-- [ ] A test that fails when one module imports another, and one that calls every route with every role and compares the answers with the matrix
+- [x] A test that fails when one module imports another, and one that calls every route with every role and compares the answers with the matrix
 
 **Done when** a new developer can start everything with one command, and school A cannot read school B in a test.
 
 ## Milestone 2: people
 
-- [ ] Identity: first setup with the one-time code, the school’s encryption keys, sign in, second factor for staff
-- [ ] Shared Excel preview: the browser reads the file, checks every cell and shows each row before anything is sent; first used for the student list
-- [ ] Users with one of the two seeded roles, and approvers; students get the Applicant role when the list is loaded
-- [ ] Aid period: dates, quota, survey rule, required evidence
+- [x] Identity: first setup with the one-time code, the school’s encryption keys, sign in, second factor for staff
+- [x] Shared Excel preview: the browser reads the file, checks every cell and shows each row before anything is sent; first used for the student list
+- [x] Users with one of the two seeded roles, and approvers; students get the Applicant role when the list is loaded
+- [x] Aid period: dates, quota, survey rule, required evidence
 
 **Done when** an empty server becomes a working school without touching the database by hand.
 
 ## Milestone 3: the application
 
-- [ ] Intake: NIK (may stay empty), stored encrypted and refused when already used in this period; household, housing, draft, consent, send, withdraw
-- [ ] Evidence: outside and inside albums, captions, quick captions, limits, optional SKTM
-- [ ] File endpoint: the server checks the Authorization header and streams the file from storage; one shared component shows it
-- [ ] Settings screen: add or switch off a kind of photo or file, and set its limit, caption rule and quick captions
-- [ ] Location: ask for the position, pin on the map, village list, straight-line distance
-- [ ] Status page for the applicant
-- [ ] Try it on cheap Android phones and an iPhone, and check which photo format each one sends
+- [x] Intake: NIK (may stay empty), stored encrypted and refused when already used in this period; household, housing, draft, consent, send, withdraw
+- [x] Evidence: outside and inside albums, captions, quick captions, limits, optional SKTM
+- [x] File endpoint: the server checks the Authorization header and streams the file from storage; one shared component shows it
+- [x] Settings screen: add or switch off a kind of photo or file, and set its limit, caption rule and quick captions
+- [x] Location: ask for the position, pin on the map, village list, straight-line distance (until rea.pmtiles is added the map step takes typed coordinates)
+- [x] Status page for the applicant
+- [ ] (not done: only desktop Chromium at phone size) Try it on cheap Android phones and an iPhone, and check which photo format each one sends
 
 **Done when** five people outside the team can apply on their own phones without help, and a new kind of photo added in the settings appears in the form without a new version.
 
 ## Milestone 4: scoring and checking
 
-- [ ] Scoring: the six criteria, formula from a file, approval of the formula
-- [ ] A view for the queue, as a ninth script
-- [ ] Queue by status and score; case page with albums, map, score and history
-- [ ] Review: confirm who the applicant is from student number, name, NIK and family card; checks, correction request, recommendation with a reason
-- [ ] A command that scores last year’s list, saved from Excel as CSV, and compares it with last year’s decisions, built and tested with a mock list
+- [x] Scoring: the six criteria, formula from a file, approval of the formula
+- [x] A view for the queue, as a ninth script
+- [x] Queue by status and score; case page with albums, map, score and history
+- [x] Review: confirm who the applicant is from student number, name, NIK and family card; checks, correction request, recommendation with a reason
+- [ ] (not built: only server formula exists) A command that scores last year’s list, saved from Excel as CSV, and compares it with last year’s decisions, built and tested with a mock list
 
 **Done when** the worked example gives 83.75, and the approvers accept the formula after seeing the comparison with last year.
 
 ## Milestone 5: visit, decision, result
 
-- [ ] Survey on the site: visit list, visit form with photos, random low-scoring families, settings for the questions
-- [ ] Survey in Excel: download the own visits as a form; the preview shows declared and found side by side, and only visits the assessor has ticked are sent; the server checks them again
-- [ ] Approval: waiting list, agree, return with a note
-- [ ] Overriding a score: one criterion or the total, with a reason and approval; the calculated score stays visible
-- [ ] Reopening a rejected application: a reason, approval, and a new round that keeps the first one on record
-- [ ] Decision: proposals against the quota, one or many at once
-- [ ] Results page with its Excel file, and a history row per download
-- [ ] Insight: save each case without names; show aid given wrongly and students missed
+- [x] Survey on the site: visit list, visit form with photos, random low-scoring families, settings for the questions
+- [x] Survey in Excel: download the own visits as a form; the preview shows declared and found side by side, and only visits the assessor has ticked are sent; the server checks them again
+- [x] Approval: waiting list, agree, return with a note
+- [x] Overriding a score: one criterion or the total, with a reason and approval; the calculated score stays visible
+- [x] Reopening a rejected application: a reason, approval, and a new round that keeps the first one on record
+- [x] Decision: proposals against the quota, one or many at once
+- [x] Results page with its Excel file, and a history row per download
+- [ ] (not built; the tables exist, there are no routes or screens) Insight: save each case without names; show aid given wrongly and students missed
 
 **Done when** a case can go from form to result in the app, also with the survey rule set to None, a rejected case can be reopened and decided again, and a visit filled in through Excel gives the same record as one filled in on the site.
 
 ## Milestone 6: going live
 
-- [ ] School server: HTTPS address, encrypted disk, UPS, nightly backup, master key file with a sealed copy kept apart
-- [ ] Restore a backup on another machine with the sealed master key, and open one NIK
+- [ ] (proxy and backup service ran locally; the real server, disk, UPS and sealed key copy are not set up) School server: HTTPS address, encrypted disk, UPS, nightly backup, master key file with a sealed copy kept apart
+- [ ] (drill passed on the development machine, see What is built) Restore a backup on another machine with the sealed master key, and open one NIK
 - [ ] One class uses the app beside the old process
 - [ ] Fix what that class finds, then open the period to everyone
 
