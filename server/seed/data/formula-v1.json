@@ -1,0 +1,130 @@
+{
+  "name": "Rumus bantuan",
+  "version": 1,
+  "poverty_line": 669235,
+  "poverty_line_source": "BPS national, March 2026 (mock choice until the school decides)",
+  "survey_threshold": 60,
+  "review_threshold": 40,
+  "criteria": [
+    {
+      "code": "INCOME_RATIO",
+      "weight": 40,
+      "bands": [
+        {
+          "range": "[0,1.0]",
+          "points": 4
+        },
+        {
+          "range": "(1.0,1.5]",
+          "points": 3
+        },
+        {
+          "range": "(1.5,2.0]",
+          "points": 2
+        },
+        {
+          "range": "(2.0,3.0]",
+          "points": 1
+        },
+        {
+          "range": "(3.0,)",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "code": "DEPENDENTS",
+      "weight": 15,
+      "bands": [
+        {
+          "range": "[4,)",
+          "points": 4
+        },
+        {
+          "range": "[3,3]",
+          "points": 3
+        },
+        {
+          "range": "[2,2]",
+          "points": 2
+        },
+        {
+          "range": "[0,1]",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "code": "EMPLOYMENT",
+      "weight": 15,
+      "bands": [
+        {
+          "match": "NONE",
+          "points": 4
+        },
+        {
+          "match": "INFORMAL",
+          "points": 3
+        },
+        {
+          "match": "CONTRACT",
+          "points": 1
+        },
+        {
+          "match": "PERMANENT",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "code": "HOUSING",
+      "weight": 15,
+      "bands": [
+        {
+          "match": "RENTED",
+          "points": 4
+        },
+        {
+          "match": "SHARED",
+          "points": 3
+        },
+        {
+          "match": "OWNED",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "code": "SOCIAL_AID",
+      "weight": 10,
+      "bands": [
+        {
+          "match": "YES",
+          "points": 4
+        },
+        {
+          "match": "NO",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "code": "PARENT_STATUS",
+      "weight": 5,
+      "bands": [
+        {
+          "match": "NONE",
+          "points": 4
+        },
+        {
+          "match": "ONE",
+          "points": 3
+        },
+        {
+          "match": "BOTH",
+          "points": 0
+        }
+      ]
+    }
+  ]
+}

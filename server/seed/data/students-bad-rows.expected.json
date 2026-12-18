@@ -1,0 +1,34 @@
+[
+  {
+    "row": 2,
+    "problem": "duplicate NIS in the file"
+  },
+  {
+    "row": 3,
+    "problem": "NIK has 14 digits"
+  },
+  {
+    "row": 4,
+    "problem": "NIK already on another student"
+  },
+  {
+    "row": 5,
+    "problem": "empty name"
+  },
+  {
+    "row": 6,
+    "problem": "birth date in the future"
+  },
+  {
+    "row": 7,
+    "problem": "formula in a cell"
+  },
+  {
+    "row": 8,
+    "problem": "unknown column (No HP)"
+  },
+  {
+    "row": 9,
+    "problem": "numbers stored as numbers: NIK rounded by Excel"
+  }
+]

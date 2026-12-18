@@ -1,0 +1,95 @@
+[
+  {
+    "code": "ADDRESS_MATCHES",
+    "label": "Alamat sesuai dengan data?",
+    "kind": "YES_NO",
+    "options": [],
+    "is_required": true
+  },
+  {
+    "code": "PEOPLE_AT_HOME",
+    "label": "Jumlah orang yang tinggal di rumah",
+    "kind": "NUMBER",
+    "options": [],
+    "is_required": true
+  },
+  {
+    "code": "PARENT_INCOME",
+    "label": "Penghasilan orang tua per bulan (Rp)",
+    "kind": "NUMBER",
+    "options": [],
+    "is_required": true
+  },
+  {
+    "code": "PARENT_WORK",
+    "label": "Pekerjaan orang tua",
+    "kind": "TEXT",
+    "options": [],
+    "is_required": true
+  },
+  {
+    "code": "HOUSE_STATUS",
+    "label": "Status rumah",
+    "kind": "CHOICE",
+    "options": [
+      "Sewa",
+      "Menumpang",
+      "Milik sendiri"
+    ],
+    "is_required": true
+  },
+  {
+    "code": "FLOOR",
+    "label": "Jenis lantai",
+    "kind": "CHOICE",
+    "options": [
+      "Tanah",
+      "Semen",
+      "Keramik",
+      "Lainnya"
+    ],
+    "is_required": true
+  },
+  {
+    "code": "WALL",
+    "label": "Jenis dinding",
+    "kind": "CHOICE",
+    "options": [
+      "Bambu",
+      "Kayu",
+      "Tembok",
+      "Lainnya"
+    ],
+    "is_required": true
+  },
+  {
+    "code": "ROOF",
+    "label": "Jenis atap",
+    "kind": "CHOICE",
+    "options": [
+      "Seng",
+      "Asbes",
+      "Genteng",
+      "Lainnya"
+    ],
+    "is_required": true
+  },
+  {
+    "code": "BATHROOM",
+    "label": "Kamar mandi",
+    "kind": "CHOICE",
+    "options": [
+      "Sendiri",
+      "Bersama",
+      "Tidak ada"
+    ],
+    "is_required": true
+  },
+  {
+    "code": "NOTES",
+    "label": "Catatan lain",
+    "kind": "TEXT",
+    "options": [],
+    "is_required": false
+  }
+]

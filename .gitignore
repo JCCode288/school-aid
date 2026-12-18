@@ -1,0 +1,12 @@
+.env
+secrets/
+!secrets/.gitkeep
+node_modules/
+dist/
+coverage/
+server/bin/
+*.local
+.DS_Store
+__pycache__/
+web/playwright-report/
+web/test-results/

@@ -1,0 +1,29 @@
+[
+  {
+    "school": "A",
+    "name": "Bantuan biaya sekolah 2027",
+    "opens_at": "2027-01-04T07:00:00+07:00",
+    "closes_at": "2027-01-31T23:59:00+07:00",
+    "quota": 100,
+    "survey_rule": "REQUIRED",
+    "required_evidence": [
+      "HOUSE_OUTSIDE",
+      "HOUSE_INSIDE"
+    ],
+    "random_low_score_visits": 10
+  },
+  {
+    "school": "B",
+    "name": "Bantuan biaya sekolah 2027",
+    "opens_at": "2027-01-04T08:00:00+08:00",
+    "closes_at": "2027-01-31T23:59:00+08:00",
+    "quota": 30,
+    "survey_rule": "NONE",
+    "required_evidence": [
+      "HOUSE_OUTSIDE",
+      "HOUSE_INSIDE"
+    ],
+    "random_low_score_visits": 0,
+    "note": "the period without home visits"
+  }
+]

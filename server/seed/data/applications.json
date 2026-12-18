@@ -1,0 +1,948 @@
+{
+  "note": "Fixed special cases. The seed adds random applicants from the seed number on top.",
+  "seed": 2027,
+  "applications": [
+    {
+      "key": "reference",
+      "school": "A",
+      "student_nis": "990217",
+      "status": "SURVEYED",
+      "scenario": "reference family: Rp 2.400.000 for 5 people (Rp 480.000 each, 0,72 of the poverty line), informal work, 2 in school, rented, KIP, both parents",
+      "nik": "9901015501100001",
+      "family_card": "9992357319000003",
+      "housing": "RENTED",
+      "parent_status": "BOTH",
+      "has_social_aid": true,
+      "household": [
+        {
+          "full_name": "Siti Nurhaliza",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Slamet Riyadi",
+          "relation": "FATHER",
+          "employment": "INFORMAL",
+          "monthly_income": 1600000,
+          "in_education": false
+        },
+        {
+          "full_name": "Ani Rahayu",
+          "relation": "MOTHER",
+          "employment": "INFORMAL",
+          "monthly_income": 800000,
+          "in_education": false
+        },
+        {
+          "full_name": "Rudi Riyadi",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Lina Riyadi",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2001",
+        "lat": -7.257422,
+        "lon": 110.432994,
+        "accuracy_m": 12,
+        "address": "Jl. Flamboyan No. 5, RT 05 RW 08"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 2,
+        "HOUSE_INSIDE": 4
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Ani Rahayu",
+        "relation": "Ibu",
+        "allow_training_use": true
+      },
+      "visit": {
+        "id": "7a78f650-144e-422d-a4d8-ed16bcb16b8f",
+        "assessor": "agus.wibowo",
+        "filled_in": "SITE"
+      },
+      "id": "4e311d02-3175-4057-9bbc-3448b7645e58",
+      "expected_score": "83.75"
+    },
+    {
+      "key": "review-group",
+      "school": "A",
+      "student_nis": "990206",
+      "status": "VERIFIED",
+      "scenario": "score group 40-60 (review)",
+      "nik": "9901016612100002",
+      "family_card": "9949795725000004",
+      "housing": "SHARED",
+      "parent_status": "ONE",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Dewi Lestari",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Sumiati",
+          "relation": "MOTHER",
+          "employment": "CONTRACT",
+          "monthly_income": 2400000,
+          "in_education": false
+        },
+        {
+          "full_name": "Nenek Painem",
+          "relation": "OTHER",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2003",
+        "lat": -7.241668,
+        "lon": 110.384326,
+        "accuracy_m": 12,
+        "address": "Jl. Mawar No. 34, RT 07 RW 03"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 1,
+        "HOUSE_INSIDE": 3
+      },
+      "sktm": true,
+      "consent": {
+        "guardian_name": "Sumiati",
+        "relation": "Ibu",
+        "allow_training_use": false
+      },
+      "id": "429aee60-591b-4bf0-b42e-d4f828c9e123",
+      "expected_score": "52.50"
+    },
+    {
+      "key": "low-group",
+      "school": "A",
+      "student_nis": "990208",
+      "status": "REJECTED",
+      "scenario": "score group below 40, rejected without a visit (a rejection never needs one)",
+      "nik": "9901016710090003",
+      "family_card": "9943475583000005",
+      "housing": "OWNED",
+      "parent_status": "BOTH",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Putri Ayu",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Bambang Setiawan",
+          "relation": "FATHER",
+          "employment": "PERMANENT",
+          "monthly_income": 4200000,
+          "in_education": false
+        },
+        {
+          "full_name": "Rahmawati",
+          "relation": "MOTHER",
+          "employment": "PERMANENT",
+          "monthly_income": 2500000,
+          "in_education": false
+        },
+        {
+          "full_name": "Adi Setiawan",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2004",
+        "lat": -7.2365,
+        "lon": 110.365059,
+        "accuracy_m": 12,
+        "address": "Jl. Cempaka No. 58, RT 06 RW 05"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 2,
+        "HOUSE_INSIDE": 2
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Rahmawati",
+        "relation": "Ibu",
+        "allow_training_use": false
+      },
+      "random_visit": {
+        "id": "b9ba34c0-39a6-4568-9d9e-6138342be469",
+        "assessor": "ratna.dewi",
+        "note": "random low-score visit"
+      },
+      "id": "3a8c4465-b0d9-4c95-ba3a-787ea9fd508a",
+      "expected_score": "13.75"
+    },
+    {
+      "key": "sibling-1",
+      "school": "A",
+      "student_nis": "990209",
+      "status": "SURVEY",
+      "scenario": "two siblings on one family card (same household_id); approved override HOUSING 3 -> 0",
+      "nik": "9901012804090004",
+      "family_card": "9960856584000002",
+      "housing": "SHARED",
+      "parent_status": "BOTH",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Bagas Pratama",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Hendra Pratama",
+          "relation": "FATHER",
+          "employment": "INFORMAL",
+          "monthly_income": 1700000,
+          "in_education": false
+        },
+        {
+          "full_name": "Yuni Anggraini",
+          "relation": "MOTHER",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        },
+        {
+          "full_name": "Bima Pratama",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Citra Pratama",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Nenek Sumarni",
+          "relation": "OTHER",
+          "employment": "NONE",
+          "monthly_income": 300000,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2002",
+        "lat": -7.272947,
+        "lon": 110.374923,
+        "accuracy_m": 12,
+        "address": "Jl. Melati No. 56, RT 04 RW 06"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 2,
+        "HOUSE_INSIDE": 3
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Hendra Pratama",
+        "relation": "Ayah",
+        "allow_training_use": true
+      },
+      "override": {
+        "criterion": "HOUSING",
+        "points": 0,
+        "reason": "Keluarga ternyata menempati rumah milik sendiri yang diwariskan.",
+        "proposed_by": "agus.wibowo",
+        "approved_by": "budi.santoso",
+        "expected_final_score": "62.50"
+      },
+      "visit": {
+        "id": "7311df4d-2c53-4db9-9ad1-c7ca687fb3d2",
+        "assessor": "agus.wibowo",
+        "filled_in": "EXCEL"
+      },
+      "id": "c4d666c7-0f56-4def-9620-980d03164d4d",
+      "expected_score": "73.75"
+    },
+    {
+      "key": "sibling-2",
+      "school": "A",
+      "student_nis": "990214",
+      "status": "SUBMITTED",
+      "scenario": "second sibling on the same family card",
+      "nik": "9901011606100005",
+      "family_card": "9960856584000002",
+      "housing": "SHARED",
+      "parent_status": "BOTH",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Bagas Pratama",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Hendra Pratama",
+          "relation": "FATHER",
+          "employment": "INFORMAL",
+          "monthly_income": 1700000,
+          "in_education": false
+        },
+        {
+          "full_name": "Yuni Anggraini",
+          "relation": "MOTHER",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        },
+        {
+          "full_name": "Bima Pratama",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Citra Pratama",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Nenek Sumarni",
+          "relation": "OTHER",
+          "employment": "NONE",
+          "monthly_income": 300000,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2002",
+        "lat": -7.272947,
+        "lon": 110.374923,
+        "accuracy_m": 12,
+        "address": "Jl. Melati No. 56, RT 04 RW 06"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 2,
+        "HOUSE_INSIDE": 3
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Hendra Pratama",
+        "relation": "Ayah",
+        "allow_training_use": true
+      },
+      "id": "1e354cb6-3137-4ec1-9e5c-ed0287b2a921",
+      "expected_score": "73.75"
+    },
+    {
+      "key": "reopened",
+      "school": "A",
+      "student_nis": "990219",
+      "status": "REVISION",
+      "round": 2,
+      "scenario": "rejected in round 1, reopening approved, now round 2 in REVISION; round 1 stays on record",
+      "nik": "9901010409080006",
+      "family_card": "9960912343000006",
+      "housing": "RENTED",
+      "parent_status": "ONE",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Rizky Maulana",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Wahyu Maulana",
+          "relation": "FATHER",
+          "employment": "CONTRACT",
+          "monthly_income": 3600000,
+          "in_education": false
+        },
+        {
+          "full_name": "Taufik Maulana",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2005",
+        "lat": -7.23966,
+        "lon": 110.385145,
+        "accuracy_m": 12,
+        "address": "Jl. Mawar No. 48, RT 04 RW 07"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 1,
+        "HOUSE_INSIDE": 2
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Wahyu Maulana",
+        "relation": "Ayah",
+        "allow_training_use": false
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "visit": {
+            "id": "ec589661-4088-4034-a0a2-a9c780c36e14",
+            "assessor": "agus.wibowo",
+            "data_matches": false
+          },
+          "decision": "REJECTED",
+          "reason": "Data tidak sesuai saat dikunjungi"
+        },
+        {
+          "round": 2,
+          "reopen_reason": "Ayah kehilangan pekerjaan setelah kunjungan; keluarga membawa surat PHK.",
+          "proposed_by": "agus.wibowo",
+          "approved_by": "budi.santoso"
+        }
+      ],
+      "id": "4dfa2c19-3075-4875-a467-2d38adfbbe6e",
+      "expected_score": "50.00"
+    },
+    {
+      "key": "empty-nik",
+      "school": "A",
+      "student_nis": "990221",
+      "status": "VERIFIED",
+      "scenario": "NIK left empty on the form and unknown in the student list: accepted, assessor confirms another way",
+      "nik": null,
+      "family_card": "9997916156000007",
+      "housing": "RENTED",
+      "parent_status": "ONE",
+      "has_social_aid": true,
+      "household": [
+        {
+          "full_name": "Laras Wulandari",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Maya Wulandari",
+          "relation": "MOTHER",
+          "employment": "NONE",
+          "monthly_income": 1200000,
+          "in_education": false
+        },
+        {
+          "full_name": "Dani Wulandari",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2006",
+        "lat": -7.27256,
+        "lon": 110.422139,
+        "accuracy_m": 12,
+        "address": "Jl. Flamboyan No. 39, RT 02 RW 07"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 1,
+        "HOUSE_INSIDE": 2
+      },
+      "sktm": true,
+      "consent": {
+        "guardian_name": "Maya Wulandari",
+        "relation": "Ibu",
+        "allow_training_use": true
+      },
+      "id": "14e6aa89-380a-47ce-b193-8885e7078450",
+      "expected_score": "87.50"
+    },
+    {
+      "key": "nik-differs",
+      "school": "A",
+      "student_nis": "990223",
+      "status": "VERIFIED",
+      "scenario": "family typed the father's NIK: differs from the student list, warns only",
+      "nik": "9901011204809001",
+      "family_card": "9936359062000008",
+      "housing": "OWNED",
+      "parent_status": "BOTH",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Dimas Saputra",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Eko Saputra",
+          "relation": "FATHER",
+          "employment": "INFORMAL",
+          "monthly_income": 1900000,
+          "in_education": false
+        },
+        {
+          "full_name": "Fitri Saputra",
+          "relation": "MOTHER",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        },
+        {
+          "full_name": "Wulan Saputra",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2007",
+        "lat": -7.212392,
+        "lon": 110.428992,
+        "accuracy_m": 12,
+        "address": "Jl. Kenanga No. 9, RT 01 RW 09"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 2,
+        "HOUSE_INSIDE": 2
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Eko Saputra",
+        "relation": "Ayah",
+        "allow_training_use": false
+      },
+      "id": "f4498c05-28f8-4330-815b-5845090301bd",
+      "expected_score": "58.75"
+    },
+    {
+      "key": "nik-first",
+      "school": "A",
+      "student_nis": "990232",
+      "status": "SUBMITTED",
+      "scenario": "first of two applications with one NIK in the period: this one was sent first",
+      "nik": "9901012602090009",
+      "family_card": "9983200042000009",
+      "housing": "SHARED",
+      "parent_status": "BOTH",
+      "has_social_aid": true,
+      "household": [
+        {
+          "full_name": "Fajar Nugroho",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Arif Nugroho",
+          "relation": "FATHER",
+          "employment": "INFORMAL",
+          "monthly_income": 2000000,
+          "in_education": false
+        },
+        {
+          "full_name": "Sari Nugroho",
+          "relation": "MOTHER",
+          "employment": "INFORMAL",
+          "monthly_income": 600000,
+          "in_education": false
+        },
+        {
+          "full_name": "Zahra Nugroho",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2008",
+        "lat": -7.253967,
+        "lon": 110.376204,
+        "accuracy_m": 12,
+        "address": "Jl. Melati No. 37, RT 08 RW 01"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 1,
+        "HOUSE_INSIDE": 2
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Sari Nugroho",
+        "relation": "Ibu",
+        "allow_training_use": false
+      },
+      "id": "31d21e6c-6d91-4aa4-b8d2-220088fe4225",
+      "expected_score": "80.00"
+    },
+    {
+      "key": "nik-second",
+      "school": "A",
+      "student_nis": "990241",
+      "status": "DRAFT",
+      "scenario": "typed Fajar's NIK by mistake; sending is refused with nik_used_in_period and the family is not told who used it",
+      "nik": "9901012602090009",
+      "family_card": "9959445911000010",
+      "housing": "RENTED",
+      "parent_status": "BOTH",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Gilang Ramadhan",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Irfan Ramadhan",
+          "relation": "FATHER",
+          "employment": "CONTRACT",
+          "monthly_income": 2800000,
+          "in_education": false
+        },
+        {
+          "full_name": "Tari Ramadhan",
+          "relation": "MOTHER",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2001",
+        "lat": -7.255513,
+        "lon": 110.434249,
+        "accuracy_m": 12,
+        "address": "Jl. Flamboyan No. 17, RT 05 RW 08"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 1,
+        "HOUSE_INSIDE": 1
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Irfan Ramadhan",
+        "relation": "Ayah",
+        "allow_training_use": false
+      },
+      "expect_on_submit": "nik_used_in_period",
+      "id": "bcf2e8b1-d698-4762-b89e-0667c9b28dad",
+      "expected_score": "52.50"
+    },
+    {
+      "key": "eleventh-photo",
+      "school": "A",
+      "student_nis": "990249",
+      "status": "DRAFT",
+      "scenario": "10 house photos (3 outside, 7 inside) plus one retake; the 11th new photo is refused",
+      "nik": "9901014307100011",
+      "family_card": "9954645151000011",
+      "housing": "RENTED",
+      "parent_status": "BOTH",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Hana Safitri",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Joko Safitri",
+          "relation": "FATHER",
+          "employment": "INFORMAL",
+          "monthly_income": 2200000,
+          "in_education": false
+        },
+        {
+          "full_name": "Nur Safitri",
+          "relation": "MOTHER",
+          "employment": "INFORMAL",
+          "monthly_income": 500000,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2002",
+        "lat": -7.276138,
+        "lon": 110.375237,
+        "accuracy_m": 12,
+        "address": "Jl. Mawar No. 48, RT 03 RW 08"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 3,
+        "HOUSE_INSIDE": 7
+      },
+      "retakes": 1,
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Nur Safitri",
+        "relation": "Ibu",
+        "allow_training_use": true
+      },
+      "expect_on_upload": "evidence_limit_reached",
+      "id": "f7166d1e-f858-44b0-beb9-8aed487deb31",
+      "expected_score": "60.00"
+    },
+    {
+      "key": "position-refused",
+      "school": "A",
+      "student_nis": "990250",
+      "status": "SUBMITTED",
+      "scenario": "phone position refused; pin placed by hand; refusal saved as a reading with its reason and shown as a hint",
+      "nik": "9901014704080012",
+      "family_card": "9945282678000012",
+      "housing": "SHARED",
+      "parent_status": "NONE",
+      "has_social_aid": true,
+      "household": [
+        {
+          "full_name": "Indah Permata",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Hendra Permata",
+          "relation": "GUARDIAN",
+          "employment": "INFORMAL",
+          "monthly_income": 1500000,
+          "in_education": false
+        },
+        {
+          "full_name": "Wulan Permata",
+          "relation": "OTHER",
+          "employment": "INFORMAL",
+          "monthly_income": 700000,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2003",
+        "lat": -7.244066,
+        "lon": 110.38299,
+        "accuracy_m": null,
+        "address": "Jl. Flamboyan No. 4, RT 02 RW 02",
+        "source": "FAMILY_MANUAL",
+        "refused_reason": "PERMISSION_DENIED"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 1,
+        "HOUSE_INSIDE": 2
+      },
+      "sktm": true,
+      "consent": {
+        "guardian_name": "Hendra Permata",
+        "relation": "Paman (wali)",
+        "allow_training_use": false
+      },
+      "id": "d69c74ba-8e3e-42c0-9619-62780864d30e",
+      "expected_score": "81.25"
+    },
+    {
+      "key": "missing-photo",
+      "school": "A",
+      "student_nis": "990259",
+      "status": "DRAFT",
+      "scenario": "no inside photo; sending is refused and the missing item is named",
+      "nik": "9901011002100013",
+      "family_card": "9998547392000013",
+      "housing": "RENTED",
+      "parent_status": "BOTH",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "Joko Susilo",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "Bagus Susilo",
+          "relation": "FATHER",
+          "employment": "INFORMAL",
+          "monthly_income": 1800000,
+          "in_education": false
+        },
+        {
+          "full_name": "Rina Susilo",
+          "relation": "MOTHER",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.01.01.2004",
+        "lat": -7.236645,
+        "lon": 110.362237,
+        "accuracy_m": 12,
+        "address": "Jl. Cempaka No. 48, RT 05 RW 05"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 2,
+        "HOUSE_INSIDE": 0
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Rina Susilo",
+        "relation": "Ibu",
+        "allow_training_use": false
+      },
+      "expect_on_submit": "evidence_missing:HOUSE_INSIDE",
+      "id": "ba5c1fa0-5c50-4008-9293-239522090bf3",
+      "expected_score": "70.00"
+    },
+    {
+      "key": "no-visit-period",
+      "school": "B",
+      "student_nis": "990509",
+      "status": "DECIDING",
+      "scenario": "school B, survey rule NONE: score 60+ recommends a proposal, no SURVEY status",
+      "nik": "9902014311100014",
+      "family_card": "9980384528000014",
+      "housing": "RENTED",
+      "parent_status": "BOTH",
+      "has_social_aid": true,
+      "household": [
+        {
+          "full_name": "Ni Kadek Ayu",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "I Wayan Putra",
+          "relation": "FATHER",
+          "employment": "INFORMAL",
+          "monthly_income": 1500000,
+          "in_education": false
+        },
+        {
+          "full_name": "Ni Wayan Lestari",
+          "relation": "MOTHER",
+          "employment": "INFORMAL",
+          "monthly_income": 500000,
+          "in_education": false
+        },
+        {
+          "full_name": "I Komang Putra",
+          "relation": "SIBLING",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        }
+      ],
+      "location": {
+        "village_code": "99.02.01.2001",
+        "lat": -8.630854,
+        "lon": 115.187461,
+        "accuracy_m": 12,
+        "address": "Jl. Kenanga No. 30, RT 07 RW 09"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 1,
+        "HOUSE_INSIDE": 2
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Ni Wayan Lestari",
+        "relation": "Ibu",
+        "allow_training_use": false
+      },
+      "id": "4365853d-72c7-4d9b-93cc-8bb45d2fcc3a",
+      "expected_score": "83.75"
+    },
+    {
+      "key": "school-b-other",
+      "school": "B",
+      "student_nis": "990511",
+      "status": "SUBMITTED",
+      "scenario": "school B case that school A must never see",
+      "nik": "9902011901090015",
+      "family_card": "9935658936000015",
+      "housing": "OWNED",
+      "parent_status": "BOTH",
+      "has_social_aid": false,
+      "household": [
+        {
+          "full_name": "I Made Wirawan",
+          "relation": "APPLICANT",
+          "employment": "NONE",
+          "monthly_income": 0,
+          "in_education": true
+        },
+        {
+          "full_name": "I Gede Surya",
+          "relation": "FATHER",
+          "employment": "PERMANENT",
+          "monthly_income": 3800000,
+          "in_education": false
+        },
+        {
+          "full_name": "Ni Komang Sari",
+          "relation": "MOTHER",
+          "employment": "CONTRACT",
+          "monthly_income": 1500000,
+          "in_education": false
+        }
+      ],
+      "location": {
+        "village_code": "99.02.01.2002",
+        "lat": -8.659735,
+        "lon": 115.181323,
+        "accuracy_m": 12,
+        "address": "Jl. Mawar No. 52, RT 04 RW 01"
+      },
+      "photos": {
+        "HOUSE_OUTSIDE": 1,
+        "HOUSE_INSIDE": 1
+      },
+      "sktm": false,
+      "consent": {
+        "guardian_name": "Ni Komang Sari",
+        "relation": "Ibu",
+        "allow_training_use": false
+      },
+      "id": "fecccb9c-6899-4ccb-bc59-efb003104980",
+      "expected_score": "13.75"
+    }
+  ]
+}

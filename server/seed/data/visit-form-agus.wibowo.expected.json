@@ -1,0 +1,26 @@
+{
+  "downloaded_by": "agus.wibowo",
+  "rows": [
+    {
+      "row": 3,
+      "problem": "good row"
+    },
+    {
+      "row": 4,
+      "problem": "wrong choice: Kayuu"
+    },
+    {
+      "row": 5,
+      "problem": "formula in a cell; also an unknown visit id"
+    },
+    {
+      "row": 6,
+      "problem": "income ten times the declared one (and a second row for the same visit)"
+    },
+    {
+      "row": 7,
+      "problem": "visit assigned to someone else"
+    }
+  ],
+  "note": "The good row is the only one that can be ticked without a change. The server must refuse rows 4-7 even if the browser check is skipped."
+}

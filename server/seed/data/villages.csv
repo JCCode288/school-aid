@@ -1,0 +1,13 @@
+code,name,district_code,district_name,regency_code,regency_name,center_lat,center_lon
+99.01.01.2001,Desa Sukamaju,99.01.01,Kecamatan Contoh Utara,99.01,Kabupaten Contoh,-7.25751,110.43235
+99.01.01.2002,Desa Mekarsari,99.01.01,Kecamatan Contoh Utara,99.01,Kabupaten Contoh,-7.27532,110.37441
+99.01.01.2003,Desa Tanjungsari,99.01.01,Kecamatan Contoh Utara,99.01,Kabupaten Contoh,-7.24237,110.38213
+99.01.01.2004,Desa Sidomulyo,99.01.01,Kecamatan Contoh Utara,99.01,Kabupaten Contoh,-7.23506,110.36613
+99.01.01.2005,Desa Karangrejo,99.01.01,Kecamatan Contoh Utara,99.01,Kabupaten Contoh,-7.23718,110.38417
+99.01.01.2006,Desa Wonosari,99.01.01,Kecamatan Contoh Utara,99.01,Kabupaten Contoh,-7.26962,110.4201
+99.01.01.2007,Desa Sumberagung,99.01.01,Kecamatan Contoh Utara,99.01,Kabupaten Contoh,-7.21511,110.42859
+99.01.01.2008,Desa Ngadirejo,99.01.01,Kecamatan Contoh Utara,99.01,Kabupaten Contoh,-7.25598,110.37828
+99.02.01.2001,Desa Batuagung,99.02.01,Kecamatan Contoh Selatan,99.02,Kabupaten Contoh Timur,-8.63127,115.18701
+99.02.01.2002,Desa Tegalsari,99.02.01,Kecamatan Contoh Selatan,99.02,Kabupaten Contoh Timur,-8.66231,115.17756
+99.02.01.2003,Desa Banjarasri,99.02.01,Kecamatan Contoh Selatan,99.02,Kabupaten Contoh Timur,-8.65369,115.17312
+99.02.01.2004,Desa Kertajaya,99.02.01,Kecamatan Contoh Selatan,99.02,Kabupaten Contoh Timur,-8.62669,115.18991

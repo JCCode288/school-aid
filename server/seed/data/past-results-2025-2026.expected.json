@@ -1,0 +1,22 @@
+[
+  {
+    "row": 12,
+    "problem": "no period: rejected"
+  },
+  {
+    "row": 22,
+    "problem": "duplicate case number: rejected"
+  },
+  {
+    "row": 32,
+    "problem": "negative income: rejected"
+  },
+  {
+    "row": 42,
+    "problem": "household of 0: rejected"
+  },
+  {
+    "row": 52,
+    "problem": "free text 'serabutan' has no category: waits for the mapping list"
+  }
+]

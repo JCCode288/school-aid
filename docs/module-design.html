@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>School financial aid system: module design</title><style>
+:root{--ink:#1c2430;--quiet:#5b6573;--line:#dfe3e8;--tint:#f5f7f9;--accent:#1f5fbf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.page{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:32px 20px;border-right:1px solid var(--line);font-size:14px;line-height:1.4}
+nav a{color:var(--quiet);text-decoration:none;display:block;padding:4px 0}
+nav a:hover,nav a:focus-visible{color:var(--accent)}
+nav .doc{color:var(--ink);font-weight:600}
+nav ul{list-style:none;margin:0;padding:0}
+nav ul ul{padding-left:14px}
+nav>ul{margin-top:16px}
+nav .toc>ul>li>a{color:var(--ink)}
+main{padding:40px 48px 96px;min-width:0}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:25px;line-height:1.25;margin:64px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:36px 0 8px}
+p,li{max-width:74ch}
+a{color:var(--accent)}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:600}
+code{font:0.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--tint);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+td:first-child code{white-space:nowrap}
+pre{background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal}
+figure{margin:24px 0}
+figure img{display:block;width:100%;max-width:800px;height:auto}
+figcaption{color:var(--quiet);font-size:14px;margin-top:6px}
+.formula{margin:20px 0;font-size:20px;overflow-x:auto}
+.task{list-style:none;margin-left:-22px}
+.task::before{content:"";display:inline-block;width:13px;height:13px;border:1.5px solid var(--quiet);border-radius:3px;margin-right:9px;vertical-align:-1px}
+.k{color:#8a3a8f}.s1{color:#a1450f}.c1{color:#66707d}.mi,.mf{color:#1f5fbf}
+@media(max-width:900px){.page{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px}nav .toc ul ul{display:none}main{padding:24px 20px 64px}h1{font-size:28px}table{min-width:620px}}
+@media print{nav{display:none}.page{display:block}main{padding:0}h2{break-after:avoid}figure,tr{break-inside:avoid}.scroll{overflow:visible}body{font-size:11pt}}
+</style></head><body><div class="page"><nav aria-label="Contents"><a class="doc" href="togaf-architecture.html">TOGAF architecture</a><a class="doc" href="module-design.html" aria-current=page>Module design</a><a class="doc" href="erd.html">ERD</a><a class="doc" href="database-schema.html">Database schema</a><a class="doc" href="development-plan.html">Development plan</a><div class="toc">
+<ul>
+<li><a href="#rules-every-module-follows">Rules every module follows</a><ul>
+<li><a href="#the-four-files-of-a-module">The four files of a module</a></li>
+<li><a href="#shared-contract">Shared contract</a></li>
+</ul>
+</li>
+<li><a href="#how-one-application-moves">How one application moves</a></li>
+<li><a href="#what-modules-tell-each-other">What modules tell each other</a><ul>
+<li><a href="#events-sent-up">Events, sent up</a></li>
+<li><a href="#interfaces-called-down">Interfaces, called down</a></li>
+</ul>
+</li>
+<li><a href="#case-flow">Case flow</a></li>
+<li><a href="#steps">Steps</a><ul>
+<li><a href="#intake">Intake</a></li>
+<li><a href="#scoring">Scoring</a></li>
+<li><a href="#review">Review</a></li>
+<li><a href="#survey">Survey</a></li>
+<li><a href="#decision">Decision</a></li>
+</ul>
+</li>
+<li><a href="#building-blocks">Building blocks</a><ul>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#evidence">Evidence</a></li>
+<li><a href="#location">Location</a></li>
+<li><a href="#approval">Approval</a></li>
+</ul>
+</li>
+<li><a href="#insight">Insight</a></li>
+<li><a href="#platform">Platform</a></li>
+<li><a href="#web-app">Web app</a></li>
+<li><a href="#adding-a-new-step">Adding a new step</a></li>
+</ul>
+</div>
+</nav><main><h1 id="module-design">Module design</h1>
+<p>Eleven modules on three levels make up the server. This page holds what a developer needs to build or change one module without reading the others. The tables are in <a href="database-schema.html">Database schema</a>, and the reasons are in <a href="togaf-architecture.html">TOGAF architecture</a>.</p>
+<h2 id="rules-every-module-follows">Rules every module follows</h2>
+<ol>
+<li><strong>Calls go down only.</strong> Case flow calls the steps, the steps call the building blocks, and all may call the platform.</li>
+<li><strong>News goes up as an event.</strong> A module that has finished something publishes an event. It never calls a module beside it or above it.</li>
+<li><strong>One request is one transaction, for one school.</strong> Event handlers run inside it, so either everything is saved or nothing is.</li>
+<li><strong>A module writes only its own tables.</strong> It gets other data from what the caller hands it, from an interface it declares, or from a prepared view.</li>
+<li><strong>What can be a setting is not code.</strong> Limits, captions, approvers, weights and the survey rule are read from tables.</li>
+</ol>
+<h3 id="the-four-files-of-a-module">The four files of a module</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+<th>May import</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>domain.go</code></td>
+<td>Rules and types. No database, network or clock</td>
+<td><code>contract</code></td>
+</tr>
+<tr>
+<td><code>service.go</code></td>
+<td>One function per use case, and the interfaces it needs</td>
+<td><code>domain.go</code>, <code>contract</code></td>
+</tr>
+<tr>
+<td><code>store.go</code></td>
+<td>SQL through sqlx</td>
+<td><code>service.go</code> types</td>
+</tr>
+<tr>
+<td><code>handler.go</code></td>
+<td>Echo routes, each with the right it needs: read the request, call one service function, write the answer</td>
+<td><code>service.go</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shared-contract">Shared contract</h3>
+<p>The package <code>contract</code> is the only code all modules share. It holds types and no logic. This version compiles and passed a small test with a survey step.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">contract</span>
+
+<span class="c1">// Facts are what the family declared, already calculated from the household list</span>
+<span class="kd">type</span><span class="w"> </span><span class="nx">Facts</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">IncomePerPerson</span><span class="w">           </span><span class="kt">int64</span>
+<span class="w">    </span><span class="nx">Dependents</span><span class="w">                </span><span class="kt">int</span>
+<span class="w">    </span><span class="nx">Employment</span><span class="p">,</span><span class="w"> </span><span class="nx">Housing</span><span class="w">       </span><span class="kt">string</span>
+<span class="w">    </span><span class="nx">ParentStatus</span><span class="p">,</span><span class="w"> </span><span class="nx">VillageCode</span><span class="w"> </span><span class="kt">string</span>
+<span class="w">    </span><span class="nx">HasSocialAid</span><span class="w">              </span><span class="kt">bool</span>
+<span class="p">}</span>
+
+<span class="kd">type</span><span class="w"> </span><span class="nx">Case</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">ID</span><span class="p">,</span><span class="w"> </span><span class="nx">SchoolID</span><span class="p">,</span><span class="w"> </span><span class="nx">PeriodID</span><span class="p">,</span><span class="w"> </span><span class="nx">StudentID</span><span class="w"> </span><span class="nx">ID</span>
+<span class="w">    </span><span class="nx">Status</span><span class="w">                            </span><span class="kt">string</span>
+<span class="w">    </span><span class="nx">Round</span><span class="p">,</span><span class="w"> </span><span class="nx">Version</span><span class="w">                    </span><span class="kt">int</span>
+<span class="w">    </span><span class="nx">SurveyRule</span><span class="w">                        </span><span class="kt">string</span>
+<span class="w">    </span><span class="nx">Facts</span><span class="w">                             </span><span class="nx">Facts</span>
+<span class="p">}</span>
+
+<span class="kd">type</span><span class="w"> </span><span class="nx">Step</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Name</span><span class="p">()</span><span class="w"> </span><span class="kt">string</span>
+<span class="w">    </span><span class="nx">Needed</span><span class="p">(</span><span class="nx">c</span><span class="w"> </span><span class="nx">Case</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span>
+<span class="w">    </span><span class="nx">Start</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="nx">Case</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span>
+<span class="p">}</span>
+
+<span class="kd">type</span><span class="w"> </span><span class="nx">Event</span><span class="w"> </span><span class="kd">interface</span><span class="p">{</span><span class="w"> </span><span class="nx">EventName</span><span class="p">()</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">type</span><span class="w"> </span><span class="nx">Bus</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Publish</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="nx">Event</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span>
+<span class="w">    </span><span class="nx">Subscribe</span><span class="p">(</span><span class="nx">name</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">handle</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="nx">Event</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">type</span><span class="w"> </span><span class="nx">StepFinished</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">CaseID</span><span class="p">,</span><span class="w"> </span><span class="nx">ActorID</span><span class="w">       </span><span class="nx">ID</span>
+<span class="w">    </span><span class="nx">Step</span><span class="p">,</span><span class="w"> </span><span class="nx">Outcome</span><span class="p">,</span><span class="w"> </span><span class="nx">Reason</span><span class="w"> </span><span class="kt">string</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The program in <code>cmd/server</code> is the only place that knows every module. It creates them, hands each one the interfaces it declared, and gives Case flow the ordered list of steps.</p>
+<h2 id="how-one-application-moves">How one application moves</h2>
+<p>Only Case flow changes the status. Each change checks <code>lock_version</code> and adds a row to <code>application_event</code> in the same transaction.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>What happens</th>
+<th>To</th>
+<th>Reported by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRAFT, REVISION</td>
+<td>The applicant sends the form</td>
+<td>SUBMITTED</td>
+<td>Intake</td>
+</tr>
+<tr>
+<td>SUBMITTED</td>
+<td>The score is calculated</td>
+<td>VERIFIED</td>
+<td>Scoring</td>
+</tr>
+<tr>
+<td>VERIFIED</td>
+<td>A correction is needed</td>
+<td>REVISION</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>VERIFIED</td>
+<td>The assessor says go on, and a visit is needed</td>
+<td>SURVEY</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>VERIFIED</td>
+<td>The assessor says go on without a visit, or recommends rejection</td>
+<td>VERIFIED; Decision starts</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>SURVEY</td>
+<td>The visit is recorded</td>
+<td>SURVEYED</td>
+<td>Survey</td>
+</tr>
+<tr>
+<td>VERIFIED, SURVEYED</td>
+<td>A result is proposed</td>
+<td>DECIDING</td>
+<td>Decision</td>
+</tr>
+<tr>
+<td>DECIDING</td>
+<td>Approvers return it, or the proposer cancels</td>
+<td>SURVEYED if visited in this round, otherwise VERIFIED</td>
+<td>Decision</td>
+</tr>
+<tr>
+<td>DECIDING</td>
+<td>Approvers agree</td>
+<td>APPROVED or REJECTED</td>
+<td>Decision</td>
+</tr>
+<tr>
+<td>REJECTED</td>
+<td>Reopening is agreed</td>
+<td>REVISION, next round</td>
+<td>Approval</td>
+</tr>
+<tr>
+<td>Any open status before DECIDING</td>
+<td>The applicant withdraws</td>
+<td>WITHDRAWN</td>
+<td>Intake</td>
+</tr>
+</tbody>
+</table></div>
+<p>This path was run on the tested database scripts, from first registration to the results page, with one correction and one returned proposal. No table had to change.</p>
+<h2 id="what-modules-tell-each-other">What modules tell each other</h2>
+<h3 id="events-sent-up">Events, sent up</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Sent by</th>
+<th>Heard by, and what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FormSent</code></td>
+<td>Intake</td>
+<td>Case flow starts the first step</td>
+</tr>
+<tr>
+<td><code>StepFinished</code></td>
+<td>Every step</td>
+<td>Case flow changes the status and starts the next step</td>
+</tr>
+<tr>
+<td><code>Scored</code></td>
+<td>Scoring</td>
+<td>Insight saves the case without names</td>
+</tr>
+<tr>
+<td><code>Recommended</code></td>
+<td>Review</td>
+<td>Scoring stores the assessor’s choice beside the system’s</td>
+</tr>
+<tr>
+<td><code>VisitRecorded</code></td>
+<td>Survey</td>
+<td>Insight saves what the visit found</td>
+</tr>
+<tr>
+<td><code>Requested</code>, <code>Agreed</code>, <code>Returned</code></td>
+<td>Approval</td>
+<td>Decision handles results, Scoring handles formulas and overrides, Case flow handles reopening</td>
+</tr>
+<tr>
+<td><code>Decided</code></td>
+<td>Decision</td>
+<td>Insight saves the result</td>
+</tr>
+<tr>
+<td><code>Noted</code></td>
+<td>Any module</td>
+<td>Case flow writes views, edits and downloads to the history</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="interfaces-called-down">Interfaces, called down</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What is needed</th>
+<th>Given by</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Facts(case)</code> and <code>SetStatus(case, from, to)</code></td>
+<td>Intake</td>
+<td>Case flow, which hands the facts to each step</td>
+</tr>
+<tr>
+<td><code>User(id)</code>, <code>Rights(user)</code>, <code>SealNIK(nik)</code> and <code>OpenNIK(value)</code></td>
+<td>Identity</td>
+<td>The sign-in check, Approval, Intake</td>
+</tr>
+<tr>
+<td><code>Missing(case)</code> and <code>Album(case, kind)</code></td>
+<td>Evidence</td>
+<td>Intake, Review, Survey</td>
+</tr>
+<tr>
+<td><code>Home(case)</code> and <code>KmToSchool(case)</code></td>
+<td>Location</td>
+<td>Intake, Scoring, Review, Survey</td>
+</tr>
+<tr>
+<td><code>Open(action, subject, proposal, reason)</code></td>
+<td>Approval</td>
+<td>Decision, Scoring</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="case-flow">Case flow</h2>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>Knows the order of the steps and the aid periods</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>aid_period</code>, <code>application_event</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>OpenPeriod</code>, <code>ClosePeriod</code>, <code>Form</code> (what the app must ask in this period), <code>Finish</code>, <code>Reopen</code>, <code>Queue</code></td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET/POST /periods</code>, <code>PATCH /periods/{id}</code>, <code>GET /periods/{id}/form</code>, <code>GET /queue</code>, <code>GET /applications/{id}/status</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Periods, queue</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Reminders for cases that wait too long</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>Every row of the status table above, and every move that is not in it is refused</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="steps">Steps</h2>
+<h3 id="intake">Intake</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>The family’s own form, from draft to sent</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>application</code>, <code>household_member</code>, <code>consent</code>, <code>application_snapshot</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>StartDraft</code>, <code>SaveDraft</code>, <code>NIKUsed</code>, <code>SetNIK</code>, <code>ShowNIK</code>, <code>GiveConsent</code>, <code>Send</code>, <code>Withdraw</code>, <code>Facts</code>, <code>SetStatus</code></td>
+</tr>
+<tr>
+<td><strong>Needs</strong></td>
+<td>Evidence for what is missing, Location for the home position</td>
+</tr>
+<tr>
+<td><strong>Sends</strong></td>
+<td><code>FormSent</code></td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>POST /applications</code>, <code>GET/PUT /applications/{id}</code>, <code>POST /applications/{id}/nik-check</code>, <code>PUT /applications/{id}/consent</code>, <code>POST /applications/{id}/submit</code>, <code>POST /applications/{id}/withdraw</code>; for assessors <code>PUT /applications/{id}/nik</code> and <code>POST /applications/{id}/nik/open</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Start with the NIK, household, housing, review and send</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>All, with the draft kept on the server</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Drafts without a connection</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>Income per person uses parents’ income only; a second open application is refused; a missing item is named; a form without an SKTM or NIK is accepted; no readable NIK is in a table, a saved form or a log; of two applications with one NIK sent at the same moment, one is refused; the check is limited to a few tries per person; opening a full NIK needs a reason and leaves a history row</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scoring">Scoring</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>Turns facts into points with the approved formula</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>rubric</code>, <code>rubric_criterion</code>, <code>criterion_band</code>, <code>assessment</code>, <code>assessment_score</code>, <code>score_override</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>Start</code> (scores a case), <code>LoadFormula</code>, <code>ActivateFormula</code>, <code>StoreRecommendation</code>, <code>Override</code>, <code>Revoke</code>; later <code>Preview</code></td>
+</tr>
+<tr>
+<td><strong>Needs</strong></td>
+<td>Location for kilometres and area need, Approval for formulas and overrides</td>
+</tr>
+<tr>
+<td><strong>Sends</strong></td>
+<td><code>Scored</code>, <code>StepFinished</code></td>
+</tr>
+<tr>
+<td><strong>Hears</strong></td>
+<td><code>Recommended</code>, <code>Agreed</code> for FORMULA and SCORE_OVERRIDE</td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET /applications/{id}/score</code>, <code>POST /applications/{id}/overrides</code>, <code>POST /overrides/{id}/revoke</code>; later <code>/rubrics</code>, <code>/rubrics/{id}/preview</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Score panel with override on the case page; later the formula editor</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>One formula, loaded from a file by command and approved on the approvals page; overriding one criterion or the total, with a reason and approval</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Formula editor with preview</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>The worked example gives 83.75, and 68.75 with the housing points overridden to 0; each criterion is one strategy with its own test</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="review">Review</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>Confirms who the applicant is and checks the evidence, by a person now and by a machine later</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>check_result</code>, <code>step_policy</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>Start</code>, <code>SaveCheck</code>, <code>RequestCorrection</code>, <code>Recommend</code></td>
+</tr>
+<tr>
+<td><strong>Needs</strong></td>
+<td>Evidence for the albums, Location for hints</td>
+</tr>
+<tr>
+<td><strong>Sends</strong></td>
+<td><code>Recommended</code>, <code>StepFinished</code></td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET/POST /applications/{id}/checks</code>, <code>POST /applications/{id}/request-revision</code>, <code>POST /applications/{id}/recommendation</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Case page with identity clues from the view <code>identity_match</code>, albums, checks and hints</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>Checks by people, with the hints the database already gives as plain text</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>One strategy per automatic check, first in assist mode</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>Going against the system needs a reason; a new check never replaces an old one; no recommendation without a confirmed identity; a NIK that differs from the student list warns and never rejects</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="survey">Survey</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>The home visit and its form, if the period needs one</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>survey</code>, <code>survey_question</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>Needed</code>, <code>Start</code>, <code>Assign</code>, <code>Record</code>, <code>RecordChecked</code>, <code>Correct</code>, <code>PickRandom</code>, <code>Questions</code>, <code>SaveQuestion</code>, <code>WriteSheet</code></td>
+</tr>
+<tr>
+<td><strong>Needs</strong></td>
+<td>Evidence for visit photos, Location for the address and the assessor’s position, the <code>sheets</code> tool of the platform</td>
+</tr>
+<tr>
+<td><strong>Sends</strong></td>
+<td><code>VisitRecorded</code>, <code>StepFinished</code>, <code>Noted</code> for each download, each visit from Excel and each correction</td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET /visits</code>, <code>POST /visits/random</code>, <code>POST /applications/{id}/survey</code>, <code>GET /visits/form.xlsx</code>, <code>POST /visits/checked</code>, <code>GET/POST /survey-questions</code>, <code>PATCH /survey-questions/{code}</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Visit list, visit form, Excel preview with declared and found side by side, settings for the questions</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>All of it, on the site and in Excel, and a button that picks about 10 random low-scoring families</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Visits on the site without a connection, visit days planned on a map</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>The site and Excel give the same record; a visit that was not ticked is never sent; the server refuses a wrong choice, an unknown question and a visit of someone else even when the browser check is skipped; the same file used twice changes nothing; <code>Needed</code> is false when the rule is None</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="decision">Decision</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>The result, the quota and the results page</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>decision</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>Start</code>, <code>Propose</code>, <code>ProposeMany</code>, <code>Apply</code>, <code>Results</code>, <code>ResultsFile</code></td>
+</tr>
+<tr>
+<td><strong>Needs</strong></td>
+<td>Approval to open a request</td>
+</tr>
+<tr>
+<td><strong>Sends</strong></td>
+<td><code>Decided</code>, <code>Noted</code> for each download, <code>StepFinished</code></td>
+</tr>
+<tr>
+<td><strong>Hears</strong></td>
+<td><code>Requested</code>, <code>Agreed</code>, <code>Returned</code> for DECISION</td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET /periods/{id}/proposals</code>, <code>GET /periods/{id}/results</code>, <code>GET /periods/{id}/results.xlsx</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Proposals with the quota used, results page</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>All. The Excel file with the results is made here, only from <code>result_list</code></td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Letters or notices with the result</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>An undecided case never appears in the file; a proposal over the quota shows a warning</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="building-blocks">Building blocks</h2>
+<p>A building block does not know which step uses it. It could serve another school process unchanged.</p>
+<h3 id="identity">Identity</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>The school, its users and their rights, its students and its encryption keys</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>school</code>, <code>user_account</code>, <code>role</code>, <code>role_permission</code>, <code>user_role</code>, <code>student</code>, <code>installation</code>, <code>encryption_key</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>RegisterSchool</code>, <code>SignIn</code>, <code>SetPassword</code>, <code>Rights</code>, <code>GiveRole</code>, <code>TakeRole</code>, <code>ImportStudents</code>, <code>AddUser</code>, <code>DisableUser</code>, <code>SealNIK</code>, <code>OpenNIK</code>; a command on the server for <code>RelockKeys</code></td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>POST /setup</code>, <code>POST /login</code>, <code>POST /logout</code>, <code>POST /password</code>, <code>GET /me</code> (with the person’s rights), <code>POST /students/import</code>, <code>GET/POST /users</code>, <code>PATCH /users/{id}</code>, <code>PUT /users/{id}/roles</code>, <code>GET /roles</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>First setup, sign in, users with one of the two roles, student import</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>All, with a second factor for staff</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Moving a school between servers; a screen for new roles and their rights</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>The setup code works once; a bad row in the student file is named and nothing is half loaded; a list without NIKs loads, and one NIK on two students is refused; a NIK copied to another row does not open; after a new master key every NIK still opens; every route with every role gives what the matrix says; a removed role stops at the next request; a role outside the two is refused; the last assessor cannot be switched off</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="evidence">Evidence</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>Kinds of files, albums, captions and limits</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>evidence_type</code>, <code>document</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>Kinds</code>, <code>Add</code>, <code>Retake</code>, <code>SetCaption</code>, <code>Reorder</code>, <code>Remove</code>, <code>Album</code>, <code>Missing</code>, <code>Open</code>, <code>SaveKind</code></td>
+</tr>
+<tr>
+<td><strong>Needs</strong></td>
+<td>The file store of the platform</td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET/POST /applications/{id}/documents</code>, <code>PATCH /documents/{id}</code>, <code>GET /files/{id}</code>, <code>GET/POST /evidence-types</code>, <code>PATCH /evidence-types/{code}</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Photo picker with captions and quick captions, album viewer. Intake, Review and Survey all use the same two. A settings screen for kinds, limits and captions</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>JPEG, PNG, WebP and PDF; new kinds, limits, caption rules and quick captions are set on the settings screen</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>HEIC files, uploads that continue after a break</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>The 11th house photo is refused, a retake is not counted, the stored file equals the sent file byte for byte, and a file is refused without the Authorization header or to another applicant</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="location">Location</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>Where the home is, and how far from school</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>region</code>, <code>home_location</code>, <code>location_reading</code>, <code>area_index</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>SaveReading</code>, <code>SetHome</code>, <code>Home</code>, <code>KmToSchool</code>, <code>Hints</code>, <code>LoadRegions</code></td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET/POST /applications/{id}/locations</code>, <code>GET /regions</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>One map component: the applicant places the pin, the assessor looks at it</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>Phone position, a pin on a simple OpenStreetMap map, straight-line distance</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Google Maps views, road distance, local map file, village borders, area need</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>A refused position is saved with its reason; swapped coordinates are refused</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="approval">Approval</h3>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>Who must agree to what</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>approval_workflow</code>, <code>approval_step</code>, <code>approval_step_user</code>, <code>approval_request</code>, <code>approval_vote</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>Open</code>, <code>Vote</code>, <code>Cancel</code>, <code>Waiting</code> (requests for one user); later <code>NewWorkflow</code></td>
+</tr>
+<tr>
+<td><strong>Sends</strong></td>
+<td><code>Requested</code>, <code>Agreed</code>, <code>Returned</code></td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET/POST /approval-requests</code>, <code>POST /approval-requests/{id}/votes</code>; later <code>/workflows</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Approvals page; later the workflow editor</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>One step per action, with a screen to choose its approvers</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Several steps, minimum numbers, versions</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>The database already refuses forged votes; the module turns each refusal into a clear message</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="insight">Insight</h2>
+<div class="scroll"><table>
+
+<tbody>
+<tr>
+<td><strong>Job</strong></td>
+<td>Numbers, history and, later, charts and suggestions</td>
+</tr>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>import_batch</code>, <code>import_row</code>, <code>case_feature</code>, <code>case_outcome</code>, <code>suggestion_model</code>, <code>suggestion</code></td>
+</tr>
+<tr>
+<td><strong>Functions</strong></td>
+<td><code>SaveCase</code>, <code>SaveOutcome</code>, <code>Targeting</code>; later <code>Trend</code>, <code>ImportPast</code>, <code>Suggest</code></td>
+</tr>
+<tr>
+<td><strong>Hears</strong></td>
+<td><code>Scored</code>, <code>VisitRecorded</code>, <code>Decided</code></td>
+</tr>
+<tr>
+<td><strong>Routes</strong></td>
+<td><code>GET /periods/{id}/numbers</code>; later <code>/trends</code>, <code>/past-results</code></td>
+</tr>
+<tr>
+<td><strong>Screens</strong></td>
+<td>Numbers on the period page; later charts and maps</td>
+</tr>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>Saves one row per case without names, and shows aid given wrongly and students missed</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>Charts by household and area, past results, suggestions</td>
+</tr>
+<tr>
+<td><strong>Key tests</strong></td>
+<td>Scoring a case again replaces its row; no name or address is ever stored here</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="platform">Platform</h2>
+<p>The platform holds tools with no knowledge of financial aid. Besides the parts below, <code>crypto</code> reads the master key from its file when the server starts, and locks, opens and hashes values with AES-256-GCM and HMAC-SHA-256 from Go’s standard library. With a missing or wrong master key the server does not start.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it gives</th>
+<th>Phase 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db</code></td>
+<td>One transaction per request, with the school and the role <code>aid_app</code> set</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>Save a file and stream it back; SeaweedFS behind it, never reached by the browser</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>sheets</code></td>
+<td>Write Excel files for Survey and Decision. The server never reads one</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>The <code>Bus</code>, inside the transaction</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td>Echo setup, check of the Authorization header and of the right each route names, errors as clear messages. A route that names no right stops the server from starting</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>jobs</code></td>
+<td>River, for work after the request</td>
+<td>small previews only</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>Email first, WhatsApp later</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="web-app">Web app</h2>
+<p>Each module has a folder in <code>src/features</code> with its screens and API calls. A page in <code>src/applicant</code> or <code>src/backoffice</code> only places features beside each other. The case page, for example, shows six features that each load their own data, so one can change or fail without the others.</p>
+<p>Types for the API are generated from the OpenAPI file and never written by hand.</p>
+<p>One API client adds the Authorization header to every call and renews the token when it runs out. One shared component, <code>SecureFile</code>, uses that client to load photos and PDFs, shows them from memory and clears them afterwards. No feature builds a file address for an ordinary image tag, because that tag cannot send the header.</p>
+<p>Excel files are read only in the browser, by one shared component, <code>ExcelPreview</code>. It takes the list of expected columns with their rules, reads the first sheet of an <code>.xlsx</code> file, checks every cell, and shows a preview. It hands over plain data, never the file. For visits, every row needs its own tick. For the student list, which can have a thousand rows, it lists the rows with a problem first and asks for one confirmation of the whole list. It treats formulas, macros and unknown columns as problems and never runs them.</p>
+<h2 id="adding-a-new-step">Adding a new step</h2>
+<ol>
+<li>Create the folder under <code>steps/</code> with the four files.</li>
+<li>Fulfil the <code>Step</code> interface, and publish <code>StepFinished</code> with an outcome.</li>
+<li>Add its tables in a new migration, with <code>school_id</code> first in every key.</li>
+<li>Add its name to the ordered list in Case flow, and its new statuses to the status table.</li>
+<li>Add its folder in <code>src/features</code> and place it on the case page.</li>
+</ol>
+<p>No other step is opened for this. If one has to be, the boundary is wrong and should be discussed first.</p></main></div></body></html>

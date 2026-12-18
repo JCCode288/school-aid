@@ -1,0 +1,121 @@
+periode,nomor_kasus,penghasilan_orang_tua,jumlah_anggota_rumah,jarak_km,anggota_sekolah,pekerjaan,status_rumah,kip_pkh_kks,orang_tua,kecamatan,hasil_kunjungan,hasil_akhir,alasan
+2025/2026,K25-0001,1200000,6,2.8,3,tidak bekerja,menumpang,tidak,salah satu,Kecamatan Contoh Utara,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0002,2200000,5,11.2,3,ojek,menumpang,tidak,salah satu,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0003,3200000,5,7.5,2,buruh tani,sewa,tidak,lengkap,Kecamatan Contoh Utara,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0004,800000,6,12.3,3,buruh harian,milik sendiri,tidak,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0005,2600000,6,,1,ojek,menumpang,tidak,tidak ada,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0006,0,3,6.0,2,pns,menumpang,tidak,lengkap,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0007,0,7,4.2,4,petani,milik sendiri,ya,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0008,6000000,6,3.3,4,ojek,milik sendiri,ya,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0009,800000,4,12.4,3,ojek,menumpang,ya,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0010,6000000,4,1.5,3,pedagang,sewa,ya,tidak ada,Kecamatan Contoh Utara,tidak layak,tidak diterima,Sesuai hasil kunjungan
+,K25-0011,1800000,6,11.3,4,pns,menumpang,tidak,salah satu,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0012,2600000,3,4.6,3,pns,milik sendiri,tidak,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0013,800000,3,11.5,1,tukang,milik sendiri,tidak,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0014,0,5,0.6,4,buruh harian,milik sendiri,ya,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0015,0,3,13.9,3,karyawan tetap,menumpang,tidak,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0016,2600000,6,8.3,4,pedagang,menumpang,ya,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0017,3200000,4,11.0,4,tukang,sewa,tidak,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0018,0,7,9.3,4,tidak bekerja,sewa,ya,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0019,4500000,3,5.0,2,tukang,menumpang,tidak,lengkap,99.01.01,tidak layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0020,1200000,6,6.3,3,buruh harian,milik sendiri,tidak,lengkap,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0020,1800000,4,8.4,2,karyawan kontrak,menumpang,ya,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0022,800000,4,12.3,1,buruh tani,milik sendiri,tidak,lengkap,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0023,3200000,6,10.5,1,pedagang,milik sendiri,ya,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0024,400000,4,12.6,3,karyawan kontrak,milik sendiri,tidak,tidak ada,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0025,1500000,7,12.8,2,petani,milik sendiri,tidak,tidak ada,99.01.01,,tidak diterima,Penghasilan di atas batas
+2025/2026,K25-0026,1800000,5,9.7,3,pns,milik sendiri,tidak,tidak ada,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0027,400000,7,13.1,4,pns,sewa,ya,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0028,1200000,6,6.0,3,buruh tani,milik sendiri,tidak,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0029,1500000,5,12.4,4,ibu rumah tangga,milik sendiri,ya,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0030,2200000,7,11.6,4,pedagang,sewa,ya,lengkap,99.01.01,,tidak diterima,Penghasilan di atas batas
+2025/2026,K25-0031,-500000,4,0.7,4,petani,menumpang,tidak,lengkap,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0032,400000,4,12.3,4,buruh tani,sewa,ya,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0033,1800000,3,14.0,3,pns,menumpang,tidak,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0034,0,7,11.7,4,karyawan kontrak,sewa,tidak,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0035,4500000,5,12.9,2,karyawan kontrak,sewa,tidak,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0036,3200000,5,3.4,3,pedagang,menumpang,tidak,lengkap,Kecamatan Contoh Utara,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0037,4500000,6,11.5,3,buruh harian,milik sendiri,ya,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0038,2200000,4,12.3,2,karyawan tetap,menumpang,tidak,lengkap,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0039,4500000,7,11.0,4,buruh harian,sewa,tidak,tidak ada,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0040,2200000,3,2.0,1,karyawan kontrak,sewa,ya,salah satu,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0041,3200000,0,8.4,1,buruh harian,menumpang,ya,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0042,3200000,5,3.8,2,buruh tani,sewa,ya,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0043,1800000,7,10.0,2,buruh harian,menumpang,tidak,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0044,1200000,7,10.3,3,buruh tani,sewa,tidak,salah satu,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0045,800000,3,0.9,3,ibu rumah tangga,menumpang,tidak,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0046,1500000,3,8.4,3,ojek,milik sendiri,ya,lengkap,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0047,2600000,6,13.2,2,pns,menumpang,ya,salah satu,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0048,1200000,6,7.6,2,honorer,milik sendiri,tidak,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0049,1500000,4,4.5,1,tukang,milik sendiri,tidak,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0050,1500000,7,3.9,3,karyawan tetap,sewa,tidak,tidak ada,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0051,2600000,7,4.9,2,serabutan,milik sendiri,ya,tidak ada,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0052,3200000,5,1.6,3,karyawan tetap,sewa,ya,lengkap,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0053,4500000,7,2.0,3,karyawan kontrak,milik sendiri,tidak,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0054,6000000,3,9.7,2,ojek,milik sendiri,tidak,tidak ada,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0055,800000,6,7.2,2,pns,menumpang,tidak,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0056,6000000,3,0.8,3,karyawan tetap,menumpang,ya,tidak ada,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0057,3200000,3,13.3,1,pns,sewa,tidak,salah satu,99.01.01,,tidak diterima,Penghasilan di atas batas
+2025/2026,K25-0058,3200000,5,1.3,4,buruh tani,milik sendiri,ya,lengkap,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0059,3200000,4,11.8,2,petani,milik sendiri,ya,tidak ada,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0060,0,5,13.3,2,ibu rumah tangga,sewa,tidak,tidak ada,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0061,400000,3,14.0,1,buruh harian,menumpang,ya,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0062,6000000,6,13.6,3,petani,sewa,ya,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0063,1200000,3,,3,pedagang,menumpang,ya,lengkap,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0064,4500000,7,5.9,1,pns,milik sendiri,ya,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0065,4500000,4,1.8,4,tidak bekerja,menumpang,ya,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0066,800000,6,2.2,3,karyawan tetap,sewa,ya,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0067,800000,6,3.9,3,ibu rumah tangga,milik sendiri,ya,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0068,3200000,5,6.3,3,honorer,menumpang,tidak,salah satu,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0069,800000,3,12.3,1,ojek,sewa,tidak,salah satu,Kecamatan Contoh Utara,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0070,1200000,4,8.6,3,ojek,sewa,ya,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0071,3200000,4,11.9,3,ibu rumah tangga,sewa,tidak,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0072,0,3,,3,tukang,sewa,ya,tidak ada,99.01.01,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0073,1800000,5,,2,honorer,milik sendiri,tidak,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0074,3200000,5,3.6,3,buruh harian,menumpang,ya,tidak ada,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0075,1800000,6,3.8,4,pns,sewa,ya,salah satu,Kecamatan Contoh Utara,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0076,1500000,4,5.7,1,karyawan tetap,sewa,tidak,tidak ada,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0077,800000,6,1.7,2,pedagang,milik sendiri,tidak,salah satu,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0078,800000,4,8.8,2,ibu rumah tangga,milik sendiri,ya,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0079,0,5,4.7,3,buruh harian,milik sendiri,tidak,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0080,4500000,6,8.2,1,ibu rumah tangga,menumpang,tidak,lengkap,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0081,800000,4,7.2,3,buruh tani,menumpang,ya,lengkap,99.01.01,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0082,6000000,5,2.8,4,buruh harian,milik sendiri,tidak,lengkap,99.01.01,,tidak diterima,Penghasilan di atas batas
+2025/2026,K25-0083,2200000,7,12.7,2,petani,menumpang,ya,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0084,1500000,3,12.2,1,karyawan tetap,menumpang,ya,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0085,400000,5,,3,tidak bekerja,sewa,ya,tidak ada,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0086,1500000,6,7.7,2,tukang,menumpang,ya,tidak ada,99.01.01,,tidak diterima,Penghasilan di atas batas
+2025/2026,K25-0087,1500000,4,,2,pedagang,milik sendiri,tidak,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0088,400000,4,3.5,4,ibu rumah tangga,menumpang,ya,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0089,2200000,7,8.7,2,ibu rumah tangga,sewa,tidak,tidak ada,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0090,6000000,5,13.2,1,karyawan tetap,milik sendiri,ya,lengkap,Kecamatan Contoh Utara,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0091,2200000,5,9.3,4,karyawan tetap,menumpang,tidak,tidak ada,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0092,2200000,3,13.8,1,ibu rumah tangga,menumpang,tidak,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0093,400000,5,11.9,3,karyawan tetap,menumpang,ya,lengkap,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0094,3200000,5,13.3,1,petani,sewa,tidak,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0095,4500000,3,13.2,2,karyawan kontrak,sewa,ya,tidak ada,Kecamatan Contoh Utara,,tidak diterima,Penghasilan di atas batas
+2025/2026,K25-0096,0,6,1.5,1,pedagang,milik sendiri,tidak,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0097,1500000,3,4.1,2,honorer,menumpang,ya,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0098,1500000,4,13.6,2,pedagang,menumpang,tidak,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0099,2200000,7,,2,pedagang,sewa,tidak,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0100,0,4,10.9,4,tukang,menumpang,tidak,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0101,3200000,4,8.2,2,ibu rumah tangga,milik sendiri,tidak,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0102,2200000,6,1.6,4,pns,menumpang,tidak,tidak ada,99.01.01,,tidak diterima,Penghasilan di atas batas
+2025/2026,K25-0103,1200000,3,11.7,3,petani,menumpang,ya,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0104,2600000,3,0.8,3,honorer,milik sendiri,tidak,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0105,4500000,6,3.8,4,petani,milik sendiri,tidak,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0106,1200000,7,1.0,1,buruh tani,sewa,ya,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0107,6000000,6,9.1,2,pedagang,milik sendiri,ya,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0108,6000000,7,3.4,4,tidak bekerja,milik sendiri,tidak,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0109,2600000,7,3.2,2,tukang,milik sendiri,ya,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0110,2200000,5,5.2,4,ojek,menumpang,ya,tidak ada,99.01.01,layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0111,4500000,4,9.1,1,honorer,menumpang,tidak,lengkap,Kecamatan Contoh Utara,tidak layak,tidak diterima,Sesuai hasil kunjungan
+2025/2026,K25-0112,1500000,7,2.8,1,honorer,menumpang,tidak,tidak ada,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0113,2600000,3,11.0,1,tidak bekerja,milik sendiri,tidak,salah satu,Kecamatan Contoh Utara,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0114,6000000,5,4.5,2,pedagang,milik sendiri,tidak,lengkap,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0115,2200000,3,9.0,1,buruh harian,milik sendiri,ya,tidak ada,Kecamatan Contoh Utara,,tidak diterima,Penghasilan di atas batas
+2025/2026,K25-0116,0,3,,2,honorer,menumpang,tidak,tidak ada,99.01.01,,diterima,Data lengkap
+2025/2026,K25-0117,1800000,7,6.7,2,pns,sewa,ya,lengkap,Kecamatan Contoh Utara,,diterima,Data lengkap
+2025/2026,K25-0118,1200000,7,10.4,1,karyawan kontrak,sewa,ya,tidak ada,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0119,800000,4,1.8,4,buruh harian,sewa,ya,salah satu,99.01.01,layak,diterima,Sesuai hasil kunjungan
+2025/2026,K25-0120,400000,6,,2,tukang,milik sendiri,tidak,lengkap,99.01.01,,diterima,Data lengkap

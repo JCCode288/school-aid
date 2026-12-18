@@ -1,0 +1,26 @@
+[
+  {
+    "key": "A",
+    "id": "145f656c-76cc-4d7a-ad52-c2b21bbbb90b",
+    "npsn": "99000001",
+    "name": "SMA Contoh 1",
+    "slug": "sma-contoh-1",
+    "lon": 110.4,
+    "lat": -7.25,
+    "time_zone": "Asia/Jakarta",
+    "phone": "+62 21 0000 0001",
+    "district_code": "99.01.01"
+  },
+  {
+    "key": "B",
+    "id": "cae54cda-528e-470b-a7ba-792d0378f603",
+    "npsn": "99000002",
+    "name": "SMK Contoh 2",
+    "slug": "smk-contoh-2",
+    "lon": 115.2,
+    "lat": -8.65,
+    "time_zone": "Asia/Makassar",
+    "phone": "+62 361 000 0002",
+    "district_code": "99.02.01"
+  }
+]

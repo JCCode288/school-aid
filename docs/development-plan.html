@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>School financial aid system: development plan</title><style>
+:root{--ink:#1c2430;--quiet:#5b6573;--line:#dfe3e8;--tint:#f5f7f9;--accent:#1f5fbf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.page{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:32px 20px;border-right:1px solid var(--line);font-size:14px;line-height:1.4}
+nav a{color:var(--quiet);text-decoration:none;display:block;padding:4px 0}
+nav a:hover,nav a:focus-visible{color:var(--accent)}
+nav .doc{color:var(--ink);font-weight:600}
+nav ul{list-style:none;margin:0;padding:0}
+nav ul ul{padding-left:14px}
+nav>ul{margin-top:16px}
+nav .toc>ul>li>a{color:var(--ink)}
+main{padding:40px 48px 96px;min-width:0}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:25px;line-height:1.25;margin:64px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:36px 0 8px}
+p,li{max-width:74ch}
+a{color:var(--accent)}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:600}
+code{font:0.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--tint);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+td:first-child code{white-space:nowrap}
+pre{background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal}
+figure{margin:24px 0}
+figure img{display:block;width:100%;max-width:800px;height:auto}
+figcaption{color:var(--quiet);font-size:14px;margin-top:6px}
+.formula{margin:20px 0;font-size:20px;overflow-x:auto}
+.task{list-style:none;margin-left:-22px}
+.task::before{content:"";display:inline-block;width:13px;height:13px;border:1.5px solid var(--quiet);border-radius:3px;margin-right:9px;vertical-align:-1px}
+.k{color:#8a3a8f}.s1{color:#a1450f}.c1{color:#66707d}.mi,.mf{color:#1f5fbf}
+@media(max-width:900px){.page{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px}nav .toc ul ul{display:none}main{padding:24px 20px 64px}h1{font-size:28px}table{min-width:620px}}
+@media print{nav{display:none}.page{display:block}main{padding:0}h2{break-after:avoid}figure,tr{break-inside:avoid}.scroll{overflow:visible}body{font-size:11pt}}
+</style></head><body><div class="page"><nav aria-label="Contents"><a class="doc" href="togaf-architecture.html">TOGAF architecture</a><a class="doc" href="module-design.html">Module design</a><a class="doc" href="erd.html">ERD</a><a class="doc" href="database-schema.html">Database schema</a><a class="doc" href="development-plan.html" aria-current=page>Development plan</a><div class="toc">
+<ul>
+<li><a href="#what-is-in-and-what-is-not">What is in, and what is not</a></li>
+<li><a href="#data-design-finished-before-the-first-screen">Data design: finished before the first screen</a></li>
+<li><a href="#milestone-1-foundation">Milestone 1: foundation</a></li>
+<li><a href="#milestone-2-people">Milestone 2: people</a></li>
+<li><a href="#milestone-3-the-application">Milestone 3: the application</a></li>
+<li><a href="#milestone-4-scoring-and-checking">Milestone 4: scoring and checking</a></li>
+<li><a href="#milestone-5-visit-decision-result">Milestone 5: visit, decision, result</a></li>
+<li><a href="#milestone-6-going-live">Milestone 6: going live</a></li>
+<li><a href="#who-works-on-what">Who works on what</a></li>
+<li><a href="#needed-from-the-school">Needed from the school</a></li>
+</ul>
+</div>
+</nav><main><h1 id="development-plan">Development plan</h1>
+<p>This plan covers phase 1 only: the smallest version that runs one aid period from form to signed result without Excel in between. The data design is complete from its first day. The modules are described in <a href="module-design.html">Module design</a>, and the tables in <a href="erd.html">ERD</a> and <a href="database-schema.html">Database schema</a>.</p>
+<h2 id="what-is-in-and-what-is-not">What is in, and what is not</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>In phase 1</th>
+<th>Not in phase 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Score</td>
+<td>Automatic, with overrides of one criterion or the total, approved in the app</td>
+<td>Formula editor with preview; the formula is loaded from a file</td>
+</tr>
+<tr>
+<td>Rejected students</td>
+<td>Reopening with approval, as a new round</td>
+<td>Families asking for it themselves in the app</td>
+</tr>
+<tr>
+<td>Evidence and captions</td>
+<td>Albums, captions, quick captions, retakes, and a settings screen for new kinds, limits and captions</td>
+<td>HEIC files, uploads that continue after a break</td>
+</tr>
+<tr>
+<td>Home visit</td>
+<td>The form on the site, and the same form as an Excel file to download, fill in and upload</td>
+<td>The site without a connection; visit days planned on a map</td>
+</tr>
+<tr>
+<td>Approval and rights</td>
+<td>One step per action, with chosen approvers; two fixed roles, Applicant and Assessor, to pick from when adding a user</td>
+<td>Several steps, minimum numbers; more roles, and a screen to change their rights; the tables are ready</td>
+</tr>
+<tr>
+<td>Map</td>
+<td>A pin on a simple OpenStreetMap map</td>
+<td>Google Maps and satellite views, map file on the server</td>
+</tr>
+<tr>
+<td>Distance</td>
+<td>Straight line from home to school</td>
+<td>Road distance</td>
+</tr>
+<tr>
+<td>Form</td>
+<td>Needs a connection; the draft is kept on the server</td>
+<td>Filling in without a connection</td>
+</tr>
+<tr>
+<td>News for families</td>
+<td>Status page</td>
+<td>Email or WhatsApp notices</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>The school’s server</td>
+<td>Firebase for applicants</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>Aid given wrongly, students missed, quota used</td>
+<td>Charts, maps, past years</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Never left out:</strong> consent, HTTPS, a second factor for staff, private files, the history of views, and a tested backup. The app holds data about children.</p>
+<h2 id="data-design-finished-before-the-first-screen">Data design: finished before the first screen</h2>
+<p>All 42 tables are created on day one from the eight tested scripts, also the ones phase 1 does not fill. Adding a screen later then never means moving old data.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tables</th>
+<th>In phase 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>35 tables for schools, rights, encryption keys, forms, evidence, location, scoring, overrides, home visits, approval and decision</td>
+<td>Created and filled</td>
+</tr>
+<tr>
+<td><code>case_feature</code>, <code>case_outcome</code></td>
+<td>Created and filled without names, ready for analytics</td>
+</tr>
+<tr>
+<td><code>area_index</code>, <code>import_batch</code>, <code>import_row</code>, <code>suggestion_model</code>, <code>suggestion</code></td>
+<td>Created, left empty</td>
+</tr>
+</tbody>
+</table></div>
+<p>The phase 1 path was run on these scripts with made-up data, from first registration to the results page. Overrides, reopening and the answers of the home visit form were tested on them as well.</p>
+<h2 id="milestone-1-foundation">Milestone 1: foundation</h2>
+<ul>
+<li class="task">Repository with the folders from <a href="module-design.html">Module design</a>, and CLAUDE.md</li>
+<li class="task"><code>docker compose up</code> starts the database, file store, server and web app</li>
+<li class="task">The eight scripts run as migrations, and their tests run in the pipeline</li>
+<li class="task">Platform: transaction per request with the school set, file store, events, sign-in check, check of the right each route names, encryption with the master key from a file</li>
+<li class="task">API client that sends the Authorization header with every call and renews the token</li>
+<li class="task">OpenAPI file that generates the Go and TypeScript types</li>
+<li class="task">One file with all Indonesian texts of the app; the server sends error codes, not messages</li>
+<li class="task">A command that fills the database with our own mock data: two schools and the special cases listed in CLAUDE.md</li>
+<li class="task">A test that fails when one module imports another, and one that calls every route with every role and compares the answers with the matrix</li>
+</ul>
+<p><strong>Done when</strong> a new developer can start everything with one command, and school A cannot read school B in a test.</p>
+<h2 id="milestone-2-people">Milestone 2: people</h2>
+<ul>
+<li class="task">Identity: first setup with the one-time code, the school’s encryption keys, sign in, second factor for staff</li>
+<li class="task">Shared Excel preview: the browser reads the file, checks every cell and shows each row before anything is sent; first used for the student list</li>
+<li class="task">Users with one of the two seeded roles, and approvers; students get the Applicant role when the list is loaded</li>
+<li class="task">Aid period: dates, quota, survey rule, required evidence</li>
+</ul>
+<p><strong>Done when</strong> an empty server becomes a working school without touching the database by hand.</p>
+<h2 id="milestone-3-the-application">Milestone 3: the application</h2>
+<ul>
+<li class="task">Intake: NIK (may stay empty), stored encrypted and refused when already used in this period; household, housing, draft, consent, send, withdraw</li>
+<li class="task">Evidence: outside and inside albums, captions, quick captions, limits, optional SKTM</li>
+<li class="task">File endpoint: the server checks the Authorization header and streams the file from storage; one shared component shows it</li>
+<li class="task">Settings screen: add or switch off a kind of photo or file, and set its limit, caption rule and quick captions</li>
+<li class="task">Location: ask for the position, pin on the map, village list, straight-line distance</li>
+<li class="task">Status page for the applicant</li>
+<li class="task">Try it on cheap Android phones and an iPhone, and check which photo format each one sends</li>
+</ul>
+<p><strong>Done when</strong> five people outside the team can apply on their own phones without help, and a new kind of photo added in the settings appears in the form without a new version.</p>
+<h2 id="milestone-4-scoring-and-checking">Milestone 4: scoring and checking</h2>
+<ul>
+<li class="task">Scoring: the six criteria, formula from a file, approval of the formula</li>
+<li class="task">A view for the queue, as a ninth script</li>
+<li class="task">Queue by status and score; case page with albums, map, score and history</li>
+<li class="task">Review: confirm who the applicant is from student number, name, NIK and family card; checks, correction request, recommendation with a reason</li>
+<li class="task">A command that scores last year’s list, saved from Excel as CSV, and compares it with last year’s decisions, built and tested with a mock list</li>
+</ul>
+<p><strong>Done when</strong> the worked example gives 83.75, and the approvers accept the formula after seeing the comparison with last year.</p>
+<h2 id="milestone-5-visit-decision-result">Milestone 5: visit, decision, result</h2>
+<ul>
+<li class="task">Survey on the site: visit list, visit form with photos, random low-scoring families, settings for the questions</li>
+<li class="task">Survey in Excel: download the own visits as a form; the preview shows declared and found side by side, and only visits the assessor has ticked are sent; the server checks them again</li>
+<li class="task">Approval: waiting list, agree, return with a note</li>
+<li class="task">Overriding a score: one criterion or the total, with a reason and approval; the calculated score stays visible</li>
+<li class="task">Reopening a rejected application: a reason, approval, and a new round that keeps the first one on record</li>
+<li class="task">Decision: proposals against the quota, one or many at once</li>
+<li class="task">Results page with its Excel file, and a history row per download</li>
+<li class="task">Insight: save each case without names; show aid given wrongly and students missed</li>
+</ul>
+<p><strong>Done when</strong> a case can go from form to result in the app, also with the survey rule set to None, a rejected case can be reopened and decided again, and a visit filled in through Excel gives the same record as one filled in on the site.</p>
+<h2 id="milestone-6-going-live">Milestone 6: going live</h2>
+<ul>
+<li class="task">School server: HTTPS address, encrypted disk, UPS, nightly backup, master key file with a sealed copy kept apart</li>
+<li class="task">Restore a backup on another machine with the sealed master key, and open one NIK</li>
+<li class="task">One class uses the app beside the old process</li>
+<li class="task">Fix what that class finds, then open the period to everyone</li>
+</ul>
+<p><strong>Phase 1 is finished when</strong> one full period is decided in the app, and no Excel sheet was used between the student list and the results file, except the home visit form.</p>
+<h2 id="who-works-on-what">Who works on what</h2>
+<p>Milestones 1 and 2 are done together. From milestone 3, the two developers can work apart, because the modules meet only through the contract.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Developer A</th>
+<th>Developer B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Intake, status page</td>
+<td>Evidence with its settings screen, Location</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Scoring, formula command</td>
+<td>Queue, case page, Review</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Approval, Decision, results, reopening</td>
+<td>Survey, overrides, Insight</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="needed-from-the-school">Needed from the school</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Before</th>
+<th>Decision or item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Milestone 2</td>
+<td>Student list in Excel, with the NIK if the school has it; names of assessors and approvers</td>
+</tr>
+<tr>
+<td>Milestone 3</td>
+<td>Consent wording, list of villages served, whether a bathroom photo is compulsory</td>
+</tr>
+<tr>
+<td>Milestone 4</td>
+<td>Weights and thresholds, which poverty line, last year’s results</td>
+</tr>
+<tr>
+<td>Milestone 5</td>
+<td>Quota, survey rule, questions of the home visit form</td>
+</tr>
+<tr>
+<td>Milestone 6</td>
+<td>Public address for the server, UPS, the person who looks after it, the person who keeps the sealed master key</td>
+</tr>
+</tbody>
+</table></div></main></div></body></html>

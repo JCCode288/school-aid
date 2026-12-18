@@ -1,0 +1,65 @@
+{
+  "staff": {
+    "A": [
+      {
+        "login": "budi.santoso",
+        "full_name": "Budi Santoso",
+        "first_assessor": true,
+        "approves": [
+          "DECISION",
+          "SCORE_OVERRIDE",
+          "FORMULA",
+          "REOPEN"
+        ]
+      },
+      {
+        "login": "ratna.dewi",
+        "full_name": "Ratna Dewi",
+        "approves": [
+          "DECISION",
+          "SCORE_OVERRIDE"
+        ]
+      },
+      {
+        "login": "agus.wibowo",
+        "full_name": "Agus Wibowo",
+        "approves": []
+      },
+      {
+        "login": "sri.wahyuni",
+        "full_name": "Sri Wahyuni",
+        "approves": [],
+        "is_active": false,
+        "note": "disabled account: must lose access at the next request"
+      }
+    ],
+    "B": [
+      {
+        "login": "made.sutama",
+        "full_name": "I Made Sutama",
+        "first_assessor": true,
+        "approves": [
+          "DECISION",
+          "SCORE_OVERRIDE",
+          "FORMULA",
+          "REOPEN"
+        ],
+        "self_approval": true,
+        "note": "school B has one approver who may approve own proposals; the settings screen must warn"
+      },
+      {
+        "login": "ketut.ariani",
+        "full_name": "Ni Ketut Ariani",
+        "approves": []
+      }
+    ]
+  },
+  "refused_role_attempt": {
+    "school": "A",
+    "login": "agus.wibowo",
+    "role": "KEPALA_SEKOLAH",
+    "expect": "refused: role outside the seeded two"
+  },
+  "dev_password": "contoh-sandi-2027",
+  "note": "Mock accounts only. The seed refuses the school profile."
+}
