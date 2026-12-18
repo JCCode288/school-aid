@@ -7,17 +7,16 @@ import { StudentImport } from "../shared/excel/ExcelPreview";
 import { dateLong, rupiah } from "../shared/format";
 import { useSession } from "../shared/session";
 import { Section, useAction } from "./common";
-import { presets, scales, useTheme, type PresetId } from "../theme/themeStore";
 
 const tabs = [
   ["pengguna", "Pengguna", "ACCESS_MANAGE"], ["siswa", "Daftar siswa", "STUDENT_LIST"], ["periode", "Periode bantuan", "PERIOD_MANAGE"],
   ["bukti", "Jenis bukti", "SETTINGS_MANAGE"], ["pertanyaan", "Pertanyaan kunjungan", "SETTINGS_MANAGE"], ["penyetuju", "Penyetuju", "WORKFLOW_MANAGE"],
-  ["rumus", "Rumus skor", "FORMULA_PROPOSE"], ["persetujuan", "Teks persetujuan", "SETTINGS_MANAGE"], ["tampilan", "Tampilan", ""],
+  ["rumus", "Rumus skor", "FORMULA_PROPOSE"], ["persetujuan", "Teks persetujuan", "SETTINGS_MANAGE"],
 ] as const;
 
 export function Settings() {
   const { can } = useSession();
-  const shown = tabs.filter(([, , r]) => !r || can(r));
+  const shown = tabs.filter(([, , r]) => can(r));
   return (
     <>
       <h1>Pengaturan</h1>
@@ -37,7 +36,6 @@ export function Settings() {
         <Route path="penyetuju" element={<Workflows />} />
         <Route path="rumus" element={<Formulas />} />
         <Route path="persetujuan" element={<ConsentTexts />} />
-        <Route path="tampilan" element={<Appearance />} />
         <Route path="*" element={<Navigate to={shown[0] ? shown[0][0] : "pengguna"} replace />} />
       </Routes>
     </>
@@ -341,30 +339,5 @@ function ConsentTexts() {
         {act.box}
       </Section>
     </>
-  );
-}
-
-function Appearance() {
-  const { preset, scale, setPreset, setScale } = useTheme();
-  return (
-    <Section title="Tampilan">
-      <p className="text-muted-foreground">Berlaku di perangkat ini saja.</p>
-      <h3>Warna</h3>
-      <div className="flex flex-wrap gap-2 my-3">
-        {(Object.keys(presets) as PresetId[]).map((id) => (
-          <button key={id} type="button" className={chipFilled(preset === id)} aria-pressed={preset === id} onClick={() => setPreset(id)}>
-            {presets[id].label}
-          </button>
-        ))}
-      </div>
-      <h3>Ukuran huruf</h3>
-      <div className="flex flex-wrap gap-2 my-3">
-        {scales.map((s) => (
-          <button key={s} type="button" className={chipFilled(scale === s)} aria-pressed={scale === s} onClick={() => setScale(s)}>
-            {Math.round(s * 100)}%
-          </button>
-        ))}
-      </div>
-    </Section>
   );
 }

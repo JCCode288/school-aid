@@ -26,8 +26,7 @@
     "react-router-dom": "^7.18.8",
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "zustand": "^5.1.0"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

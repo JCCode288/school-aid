@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "./shared/session";
 import { App } from "./App";
 import "./theme/theme.css";
-import "./theme/themeStore";
 
 const queryClient = new QueryClient({
   defaultOptions: {
