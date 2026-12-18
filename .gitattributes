@@ -4,3 +4,4 @@
 *.jpg binary
 *.xlsx binary
 *.pmtiles binary
+*.sh text eol=lf

@@ -14,6 +14,8 @@
   test     server and app tests (needs the database up)
   check    format, vet, build both, and check the spec is current
   stack    build the images and run them like the school server, over http on :8080
+  e2e      Playwright tests against the running stack (start it with: stack, then seed)
+  drill    dump the database, restore it to a scratch database and compare row counts
   down     stop the containers (data is kept)
   psql     open psql on the development database
 #>
@@ -126,6 +128,24 @@ switch ($Task) {
     Read-DotEnv
     Invoke-Native "docker" @("compose", "--profile", "stack", "up", "-d", "--build")
     Write-Host "running on http://localhost:$(Get-Port AID_HTTP_PORT 8080). Mock data: docker compose run --rm server seed"
+  }
+  "e2e" {
+    Read-DotEnv
+    $env:E2E_BASE_URL = if ($env:E2E_BASE_URL) { $env:E2E_BASE_URL } else { "http://localhost:$(Get-Port AID_HTTP_PORT 8080)" }
+    Invoke-Native "npx" @("playwright", "install", "chromium") (Join-Path $Root "web")
+    Invoke-Native "npx" (@("playwright", "test") + $Rest) (Join-Path $Root "web")
+  }
+  "drill" {
+    Read-DotEnv
+    $pw = $env:AID_OWNER_DB_PASSWORD
+    $compose = @("compose", "-f", (Join-Path $Root "compose.yaml"), "exec", "-T", "-e", "PGPASSWORD=$pw", "db")
+    docker @compose sh -c "pg_dump -U aid_owner --format=custom --file=/tmp/aid.dump aid && dropdb -U aid_owner --if-exists aid_restore && createdb -U aid_owner aid_restore && pg_restore -U aid_owner --no-owner --role=aid_owner -d aid_restore /tmp/aid.dump"
+    $counts = "select 'application', count(*) from application union all select 'document', count(*) from document union all select 'event', count(*) from application_event union all select 'nik_enc', count(nik_enc) from application union all select 'keys', count(*) from encryption_key"
+    $live = docker @compose psql -U aid_owner -d aid -t -A -c $counts
+    $copy = docker @compose psql -U aid_owner -d aid_restore -t -A -c $counts
+    docker @compose sh -c "dropdb -U aid_owner aid_restore; rm -f /tmp/aid.dump"
+    if (($live -join "`n") -ne ($copy -join "`n")) { throw "restore differs`nlive:`n$live`ncopy:`n$copy" }
+    Write-Host "restore matches:`n$($live -join "`n")"
   }
   "down" { Invoke-Native "docker" @("compose", "--profile", "stack", "--profile", "school", "down") }
   "psql" { Read-DotEnv; docker compose -f (Join-Path $Root "compose.yaml") exec db psql -U aid_owner -d aid }

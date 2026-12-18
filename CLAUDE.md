@@ -38,7 +38,7 @@ Do not add MinIO (its free server is archived), MongoDB, a graph database, an OR
 ```text
 compose.yaml             profiles: none/dev (database and files), stack, school
 deploy/                  Caddyfile, backup script, SeaweedFS start script, map file folder
-scripts/                 dev.ps1 and dev.sh (tasks), seed-local.ps1
+scripts/                 dev.ps1 and dev.sh (the same tasks), seed-local.ps1 and seed-local.sh
 docs/
 server/
   api/                   openapi.json, generated, committed
@@ -205,17 +205,20 @@ Development runs the Go server and the web app on your machine, and only the dat
 
 | Task | Command |
 | --- | --- |
-| First time: `.env` with random passwords, a development master key, web packages | `.\scripts\dev.ps1 setup` (`scripts/dev.sh setup` on macOS or Linux) |
+| First time: `.env` with random passwords, a development master key, web packages | `.\scripts\dev.ps1 setup` |
+| Linux or macOS | every task above as `scripts/dev.sh <task>` (for example `scripts/dev.sh dev`) |
 | Start the database and file storage | `.\scripts\dev.ps1 up` |
 | Apply database scripts | `.\scripts\dev.ps1 migrate` |
 | Fill an empty database with mock data | `.\scripts\dev.ps1 seed` |
-| Reset, migrate and seed in one go | `.\scripts\seed-local.ps1` |
+| Reset, migrate and seed in one go | `.\scripts\seed-local.ps1` (`scripts/seed-local.sh`) |
 | Run the server / the app | `.\scripts\dev.ps1 server` / `.\scripts\dev.ps1 web` |
 | Everything for development | `.\scripts\dev.ps1 dev` |
 | Regenerate the OpenAPI file and the app's types | `.\scripts\dev.ps1 spec` |
 | Format, vet, build, spec up to date | `.\scripts\dev.ps1 check` |
 | Server tests / app tests | `cd server && go test ./...` / `cd web && npm test` |
 | Run the built images like the school server, over http | `.\scripts\dev.ps1 stack` |
+| End-to-end tests against that stack | `.\scripts\dev.ps1 e2e` |
+| Dump the database, restore to a scratch copy, compare row counts | `.\scripts\dev.ps1 drill` |
 | Start on the school server | `docker compose --profile school up -d` |
 
 Services: `db`, `files`, `migrate` and `server` (`stack` and `school`), `proxy` and `backup` (`school` only). `docker compose run --rm server seed` loads the mock data inside the stack.
