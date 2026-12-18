@@ -39,13 +39,13 @@ export function StepFamily({ app, go }: StepData) {
   return (
     <>
       <h1>{t.family.title}</h1>
-      <p className="text-muted">{t.family.hint}</p>
+      <p className="text-muted-foreground">{t.family.hint}</p>
       <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
         {members.map((m, i) => (
           <li key={i} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface" style={{ margin: 0 }}>
             <TextField id={`n${i}`} label={t.family.name} value={m.full_name} onChange={(e) => change(i, { full_name: e.target.value })} readOnly={m.relation === "APPLICANT"} />
             {m.relation === "APPLICANT" ? (
-              <p className="text-muted">{t.relation.APPLICANT}</p>
+              <p className="text-muted-foreground">{t.relation.APPLICANT}</p>
             ) : (
               <>
                 <Field label={t.family.relation} htmlFor={`r${i}`}>

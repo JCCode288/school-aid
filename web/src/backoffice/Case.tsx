@@ -77,7 +77,7 @@ export function Case() {
                 {home.lat != null && home.lon != null && (
                   <>
                     <MapPin value={{ lat: home.lat, lon: home.lon }} readOnly />
-                    <p><a href={mapsLink(home.lat, home.lon)} target="_blank" rel="noreferrer">Buka di Google Maps</a> <span className="text-muted">(hanya koordinat yang dikirim)</span></p>
+                    <p><a href={mapsLink(home.lat, home.lon)} target="_blank" rel="noreferrer">Buka di Google Maps</a> <span className="text-muted-foreground">(hanya koordinat yang dikirim)</span></p>
                   </>
                 )}
                 <p>
@@ -89,7 +89,7 @@ export function Case() {
                 {(location.data?.readings ?? []).some((r) => r.permission !== "GRANTED") && <p className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">Keluarga menolak atau tidak bisa memberi posisi HP.</p>}
                 {can("CASE_CHECK") && <RouteKm id={id} />}
               </>
-            ) : <p className="text-muted">Belum ada.</p>}
+            ) : <p className="text-muted-foreground">Belum ada.</p>}
           </Section>
 
           <Section title="3. Siapa pemohonnya">
@@ -106,13 +106,13 @@ export function Case() {
               </tbody>
             </table>
             <p>Penghasilan orang tua: <strong>{rupiah(parentsIncome)}</strong> · {members.length} orang · Rumah: {a.housing ? t.housing[a.housing] : "—"} · Orang tua: {a.parent_status ? t.parentStatus[a.parent_status] : "—"} · KIP/PKH/KKS: {a.has_social_aid ? "Ya" : "Tidak"} · SKTM: {docs.some((d) => d.type === "SKTM" && !d.removed_at) ? "Ada" : "Tidak ada, dan tidak wajib"}</p>
-            {a.consent && <p className="text-muted">Persetujuan oleh {a.consent.guardian_name} ({a.consent.relation}), teks {a.consent.text_version}{a.consent.allows_training ? ", foto boleh disimpan lebih lama" : ""}.</p>}
+            {a.consent && <p className="text-muted-foreground">Persetujuan oleh {a.consent.guardian_name} ({a.consent.relation}), teks {a.consent.text_version}{a.consent.allows_training ? ", foto boleh disimpan lebih lama" : ""}.</p>}
           </Section>
 
           <Section title="Riwayat">
             <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
               {list(history.data).map((e, i) => (
-                <li key={i} className="text-muted">
+                <li key={i} className="text-muted-foreground">
                   {dateTime(e.occurred_at, zone)} · {e.action}{e.to_status ? ` → ${t.staffStatus[e.to_status] ?? e.to_status}` : ""}{e.actor_name ? ` · ${e.actor_name}` : ""}{e.reason ? ` · ${e.reason}` : ""}
                 </li>
               ))}
@@ -122,7 +122,7 @@ export function Case() {
 
         <div>
           <Section title="Skor">
-            {score.data ? <ScorePanel id={id} panel={score.data} canOverride={can("SCORE_OVERRIDE")} /> : <p className="text-muted">Belum dihitung.</p>}
+            {score.data ? <ScorePanel id={id} panel={score.data} canOverride={can("SCORE_OVERRIDE")} /> : <p className="text-muted-foreground">Belum dihitung.</p>}
           </Section>
           {survey.data?.visit && <VisitResult visit={survey.data.visit} />}
           <Actions id={id} status={a.status} />
@@ -234,9 +234,9 @@ function ScorePanel({ id, panel, canOverride }: { id: string; panel: Schemas["Sc
     <>
       <p style={{ fontSize: 22 }}>
         <Score value={a.final_score} />
-        {a.is_overridden && <span className="text-muted"> (dihitung {decimal(a.system_score)})</span>}
+        {a.is_overridden && <span className="text-muted-foreground"> (dihitung {decimal(a.system_score)})</span>}
       </p>
-      <p>Saran sistem: <strong>{t.recommendation[a.final_recommendation]}</strong>. <span className="text-muted">Anda yang memutuskan. Batas kunjungan {decimal(panel.survey_threshold, 0)}, batas baca {decimal(panel.review_threshold, 0)}, rumus versi {panel.formula_version}.</span></p>
+      <p>Saran sistem: <strong>{t.recommendation[a.final_recommendation]}</strong>. <span className="text-muted-foreground">Anda yang memutuskan. Batas kunjungan {decimal(panel.survey_threshold, 0)}, batas baca {decimal(panel.review_threshold, 0)}, rumus versi {panel.formula_version}.</span></p>
       <table>
         <thead><tr><th>Bagian</th><th>Nilai</th><th>Poin</th><th>Skor</th></tr></thead>
         <tbody>
@@ -250,7 +250,7 @@ function ScorePanel({ id, panel, canOverride }: { id: string; panel: Schemas["Sc
           ))}
         </tbody>
       </table>
-      <p className="text-muted">Jarak {decimal(panel.km_to_school, 1)} km dan kebutuhan wilayah {panel.area_need == null ? "—" : decimal(panel.area_need)} hanya petunjuk; belum diberi bobot.</p>
+      <p className="text-muted-foreground">Jarak {decimal(panel.km_to_school, 1)} km dan kebutuhan wilayah {panel.area_need == null ? "—" : decimal(panel.area_need)} hanya petunjuk; belum diberi bobot.</p>
       {(panel.overrides ?? []).map((o) => (
         <p key={o.id} className="bg-tint rounded-card px-3 py-2.5 text-base">
           Penyesuaian {o.criterion ? criterionLabel[o.criterion] : "skor total"}: {o.criterion ? `${o.new_points} poin` : decimal(o.new_total)} · {o.reason} · {o.made_by_name} · {o.revoked_at ? "dicabut" : o.approved_at ? "disetujui" : "menunggu persetujuan"}
@@ -348,7 +348,7 @@ function Actions({ id, status }: { id: string; status: string }) {
           <Button busy={act.busy} disabled={reason.trim().length < 10} onClick={() => void act.run(() => reopen.mutateAsync({ ...path, body: { reason } }))}>Buka kembali pengajuan</Button>
         </>
       )}
-      {["DECIDING", "APPROVED", "WITHDRAWN", "REVISION", "SUBMITTED", "DRAFT"].includes(status) && <p className="text-muted">Tidak ada yang perlu Anda lakukan pada status ini.</p>}
+      {["DECIDING", "APPROVED", "WITHDRAWN", "REVISION", "SUBMITTED", "DRAFT"].includes(status) && <p className="text-muted-foreground">Tidak ada yang perlu Anda lakukan pada status ini.</p>}
       {act.box}
     </Section>
   );

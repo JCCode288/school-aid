@@ -1,5 +1,7 @@
+import { buttonVariants } from "@/components/ui/button";
+
 export const button = {
-  base: "flex items-center justify-center gap-3 min-h-control w-btn px-3.5 py-2 rounded-control border-2 border-brand text-lg font-bold text-center no-underline cursor-pointer disabled:bg-disabled disabled:text-muted disabled:border-disabled disabled:cursor-default",
+  base: "flex items-center justify-center gap-3 min-h-control w-btn px-3.5 py-2 rounded-control border-2 border-brand text-lg font-bold text-center no-underline cursor-pointer disabled:bg-disabled disabled:text-muted-foreground disabled:border-disabled disabled:cursor-default",
   primary: "bg-brand text-on-brand",
   secondary: "bg-surface text-brand",
   quiet: "bg-tint text-brand border-tint",
@@ -22,11 +24,13 @@ export const tag = {
 export const card = "border border-line rounded-card px-4 py-3.5 mb-4 bg-surface";
 export const panel = "bg-tint rounded-card px-3 py-2.5 text-base";
 export const errorBox = "bg-tint border-2 border-brand rounded-card px-3 py-2.5 my-2.5 text-base";
-export const muted = "text-muted";
+export const muted = "text-muted-foreground";
 export const row = "flex flex-wrap items-center gap-3";
 export const photo = "border-2 border-line rounded-card p-1.5 flex flex-col gap-1.5 [&_input]:min-h-11 [&_input]:text-sm [&_input]:font-normal";
 export const photoImage = "aspect-[4/3] bg-tint rounded-lg";
 export const album = "grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3";
 
-export const btn = (variant: "primary" | "secondary" | "quiet" | "danger" = "primary", extra = "") =>
-  `${button.base} ${button[variant]} ${extra}`.trim();
+const variantMap = { primary: "default", secondary: "outline", quiet: "secondary", danger: "destructive" } as const;
+
+export const btn = (variant: keyof typeof variantMap = "primary", extra = "") =>
+  buttonVariants({ variant: variantMap[variant], className: extra });

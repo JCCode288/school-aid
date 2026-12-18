@@ -198,13 +198,13 @@ export function VisitPreview({ onDone }: { onDone: () => void }) {
       {problems.map((p) => <p key={p} className="mt-1 text-sm font-bold">{fileProblem(p)}</p>)}
       {loaded && (
         <>
-          <p className="text-muted">Baca setiap kunjungan, lalu centang “Sudah saya periksa”. Belum ada yang tersimpan.</p>
+          <p className="text-muted-foreground">Baca setiap kunjungan, lalu centang “Sudah saya periksa”. Belum ada yang tersimpan.</p>
           {drafts.map((d) => (
             <VisitCard key={`${d.rowNo}-${d.id}`} draft={d} questions={questions} dispatch={dispatch} now={state.now} />
           ))}
           <div className="flex flex-wrap items-center gap-3" style={{ position: "sticky", bottom: 0, background: "#fff", padding: "10px 0" }}>
             <span className="flex-1">
-              <strong>{ticked.length} dari {drafts.filter((d) => !d.grey).length} kunjungan sudah dicentang.</strong> {waiting > 0 && <span className="text-muted">{waiting} belum dikirim.</span>}
+              <strong>{ticked.length} dari {drafts.filter((d) => !d.grey).length} kunjungan sudah dicentang.</strong> {waiting > 0 && <span className="text-muted-foreground">{waiting} belum dikirim.</span>}
             </span>
             <Button busy={send.isPending} disabled={ticked.length === 0} onClick={() => void submit()}>Kirim yang sudah diperiksa</Button>
           </div>
@@ -228,13 +228,13 @@ function VisitCard({ draft: d, questions, dispatch, now }: { draft: VisitDraft; 
   return (
     <div className={`${card} ${tone === "red" ? "border-danger" : tone === "yellow" ? "border-warn" : tone === "grey" ? "opacity-70" : ""}`}>
       <div className="flex flex-wrap items-center gap-3">
-        <h3 className="flex-1" style={{ margin: 0 }}>{d.name || "Kunjungan tidak dikenal"} <span className="text-muted">· baris {d.rowNo}</span></h3>
+        <h3 className="flex-1" style={{ margin: 0 }}>{d.name || "Kunjungan tidak dikenal"} <span className="text-muted-foreground">· baris {d.rowNo}</span></h3>
         {d.grey && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{d.grey === "duplicate_row" ? "Baris ganda, dilewati" : "Bukan kunjungan Anda atau sudah tercatat, dilewati"}</span>}
       </div>
       {!d.grey && (
         <>
           {d.declared && (
-            <p className="text-muted">
+            <p className="text-muted-foreground">
               Ditulis keluarga: {d.declared.people} orang, penghasilan orang tua Rp{d.declared.income.toLocaleString("id-ID")}{d.declared.housing ? `, rumah ${d.declared.housing}` : ""}.
             </p>
           )}

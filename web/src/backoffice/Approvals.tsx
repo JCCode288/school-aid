@@ -43,7 +43,7 @@ export function Approvals() {
   return (
     <>
       <h1>{t.office.approvals}</h1>
-      {items.length === 0 && <p className="text-muted">Tidak ada usulan yang menunggu.</p>}
+      {items.length === 0 && <p className="text-muted-foreground">Tidak ada usulan yang menunggu.</p>}
       {items.length > 0 && (
         <table>
           <thead><tr><th /><th>Usulan</th><th>Siswa</th><th>Skor</th><th>Kunjungan</th><th>Alasan</th><th>Diusulkan</th><th /></tr></thead>
@@ -52,12 +52,12 @@ export function Approvals() {
               <tr key={r.id}>
                 <td>{r.can_vote && <input type="checkbox" aria-label={`Pilih ${r.student_name ?? r.action}`} checked={picked.has(r.id)} onChange={() => toggle(r.id)} />}</td>
                 <td><strong>{actionLabel[r.action] ?? r.action}</strong>{r.proposal !== "CHANGE" && <><br />{r.proposal === "APPROVED" ? "Diterima" : "Tidak diterima"}</>}</td>
-                <td>{r.student_name ? <>{r.student_name}<br /><span className="text-muted">{r.class_name}</span></> : "—"}</td>
+                <td>{r.student_name ? <>{r.student_name}<br /><span className="text-muted-foreground">{r.class_name}</span></> : "—"}</td>
                 <td><Score value={r.final_score} /></td>
                 <td>{r.visited_at ? (r.visit_result === "ELIGIBLE" ? "Sesuai" : "Tidak sesuai") : r.application_id ? "Tidak dikunjungi" : "—"}</td>
                 <td>{r.reason}</td>
-                <td>{r.requested_by_name}<br /><span className="text-muted">{dateTime(r.created_at, zone)}</span></td>
-                <td>{r.application_id && <Link to={`/kasus/${r.application_id}`}>Lihat bukti</Link>}{!r.can_vote && <><br /><span className="text-muted">{r.allow_own ? "Bukan penyetuju Anda" : "Anda bukan penyetuju, atau ini usulan Anda"}</span></>}</td>
+                <td>{r.requested_by_name}<br /><span className="text-muted-foreground">{dateTime(r.created_at, zone)}</span></td>
+                <td>{r.application_id && <Link to={`/kasus/${r.application_id}`}>Lihat bukti</Link>}{!r.can_vote && <><br /><span className="text-muted-foreground">{r.allow_own ? "Bukan penyetuju Anda" : "Anda bukan penyetuju, atau ini usulan Anda"}</span></>}</td>
               </tr>
             ))}
           </tbody>

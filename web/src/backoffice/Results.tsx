@@ -36,7 +36,7 @@ export function Results() {
             ["Pengajuan", n.applications], ["Menunggu", n.waiting], ["Diterima", n.given], ["Tidak diterima", n.rejected], ["Skor disesuaikan", n.overridden],
             ["Salah sasaran (dari kunjungan)", `${n.given_wrongly} dari ${n.given_visited}`], ["Terlewat (kunjungan acak)", `${n.missed} dari ${n.random_visited}`],
           ].map(([label, value]) => (
-            <div key={String(label)} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface" role="listitem" style={{ minWidth: 150 }}><small className="text-muted">{label}</small><br /><strong style={{ fontSize: 22 }}>{value}</strong></div>
+            <div key={String(label)} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface" role="listitem" style={{ minWidth: 150 }}><small className="text-muted-foreground">{label}</small><br /><strong style={{ fontSize: 22 }}>{value}</strong></div>
           ))}
         </div>
       )}
@@ -49,7 +49,7 @@ export function Results() {
             <tbody>
               {(proposals.data.candidates ?? []).map((c) => (
                 <tr key={c.application_id}>
-                  <td><Link to={`/kasus/${c.application_id}`}>{c.full_name}</Link><br /><span className="text-muted">{c.class_name}</span></td>
+                  <td><Link to={`/kasus/${c.application_id}`}>{c.full_name}</Link><br /><span className="text-muted-foreground">{c.class_name}</span></td>
                   <td><Score value={c.final_score} /></td>
                   <td>{c.final_recommendation ? t.recommendation[c.final_recommendation] : "—"}</td>
                   <td>{c.visited_at ? "Sudah" : "Belum"}</td>
@@ -86,11 +86,11 @@ export function Results() {
           <thead><tr><th>Siswa</th><th>Hasil</th><th>Alasan</th><th>Tanggal</th></tr></thead>
           <tbody>
             {list(results.data).map((r) => (
-              <tr key={r.application_id}><td>{r.full_name}<br /><span className="text-muted">{r.class_name} · {r.student_no}</span></td><td>{r.result === "APPROVED" ? "Diterima" : "Tidak diterima"}</td><td>{r.reason}</td><td>{dateLong(r.decided_at, zone)}</td></tr>
+              <tr key={r.application_id}><td>{r.full_name}<br /><span className="text-muted-foreground">{r.class_name} · {r.student_no}</span></td><td>{r.result === "APPROVED" ? "Diterima" : "Tidak diterima"}</td><td>{r.reason}</td><td>{dateLong(r.decided_at, zone)}</td></tr>
             ))}
           </tbody>
         </table>
-        <p className="text-muted">File hanya berisi nomor induk, nama, kelas, hasil, alasan dan tanggal.</p>
+        <p className="text-muted-foreground">File hanya berisi nomor induk, nama, kelas, hasil, alasan dan tanggal.</p>
       </Section>
     </>
   );

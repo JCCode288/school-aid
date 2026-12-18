@@ -52,7 +52,7 @@ export function Queue() {
           <option value="waiting">{t.office.sortWaiting}</option>
         </select>
       </div>
-      {query.isLoading ? <Spinner /> : items.length === 0 ? <p className="text-muted">{t.office.empty}</p> : (
+      {query.isLoading ? <Spinner /> : items.length === 0 ? <p className="text-muted-foreground">{t.office.empty}</p> : (
         <table>
           <thead>
             <tr><th>{t.office.student}</th><th>{t.office.score}</th><th>Status</th><th>{t.office.suggestion}</th><th>{t.office.waiting}</th><th /></tr>
@@ -62,7 +62,7 @@ export function Queue() {
               const days = r.status_since ? Math.max(0, Math.floor((Date.now() - new Date(r.status_since).getTime()) / 86_400_000)) : 0;
               return (
                 <tr key={r.application_id}>
-                  <td><strong>{r.full_name}</strong><br /><span className="text-muted">{r.class_name} · {r.student_no}</span></td>
+                  <td><strong>{r.full_name}</strong><br /><span className="text-muted-foreground">{r.class_name} · {r.student_no}</span></td>
                   <td><Score value={r.final_score} /> {r.is_overridden && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">disesuaikan</span>}</td>
                   <td>{t.staffStatus[r.status]}{r.round > 1 && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">putaran {r.round}</span>}</td>
                   <td>{r.final_recommendation ? t.recommendation[r.final_recommendation] : "—"}</td>

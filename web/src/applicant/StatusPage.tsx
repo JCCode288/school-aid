@@ -42,7 +42,7 @@ export function StatusPage() {
           <h2 style={{ marginTop: 0 }}>{t.after.next}</h2>
           {t.after.nextBody}
         </div>
-        <p className="text-muted">{t.after.decidedOn} {decided}</p>
+        <p className="text-muted-foreground">{t.after.decidedOn} {decided}</p>
       </PhonePage>
     );
   }
@@ -62,7 +62,7 @@ export function StatusPage() {
           <h2 style={{ marginTop: 0 }}>{t.after.whatYouCan}</h2>
           {t.after.talk}
         </div>
-        <p className="text-muted">{t.after.decidedOn} {decided}</p>
+        <p className="text-muted-foreground">{t.after.decidedOn} {decided}</p>
       </PhonePage>
     );
   }
@@ -93,7 +93,7 @@ export function StatusPage() {
     <PhonePage foot={<Button variant="quiet" onClick={() => setAsk(true)}>{t.after.withdraw}</Button>}>
       <div>
         <h1>{t.status[st.status] ?? t.after.sent}</h1>
-        <p className="text-muted">{t.after.noMore}</p>
+        <p className="text-muted-foreground">{t.after.noMore}</p>
       </div>
       <ol className="list-none p-0 m-0 flex flex-col gap-3.5 [&>li]:flex [&>li]:gap-3.5 [&>li]:items-start">
         {steps.map((s) => (
@@ -102,12 +102,12 @@ export function StatusPage() {
             <span>
               <strong>{s.title}</strong>
               <br />
-              <span className="text-muted">{s.body}</span>
+              <span className="text-muted-foreground">{s.body}</span>
             </span>
           </li>
         ))}
       </ol>
-      <p className="text-muted">{t.after.keepOpen}</p>
+      <p className="text-muted-foreground">{t.after.keepOpen}</p>
       <ErrorBox error={error} />
       <Modal open={ask} title={t.after.withdraw} onClose={() => setAsk(false)}>
         <p>{t.after.withdrawAsk}</p>

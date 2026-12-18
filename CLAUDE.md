@@ -27,7 +27,7 @@ If a request contradicts the design, say so and ask before writing code. Update 
 | Database | PostgreSQL 16 with PostGIS |
 | Background jobs | River, stored in PostgreSQL |
 | Files | SeaweedFS through the S3 protocol |
-| App | React PWA, TypeScript, Vite, MapLibre |
+| App | React PWA, TypeScript, Vite, MapLibre, Tailwind 4 with shadcn/ui (Radix) components in `web/src/components/ui`, TanStack Query for server state, zustand for the theme |
 | API contract | OpenAPI, **generated from the server's routes** (`server spec`) into `server/api/openapi.json`; the TypeScript types are generated from that file. The server refuses to start when a route and the file disagree about its right |
 | Hosting | School server with Docker Compose; applicant app also on Firebase Hosting |
 
@@ -123,6 +123,12 @@ Prepared read-only views that cross modules (script 9): `case_queue` (the assess
 - Every application gets a `household_id` from the database. Never set or change it in code; yearly charts depend on it.
 
 The database already enforces most of these. Do not work around a refusal; find out which rule it protects.
+
+## Theming
+
+- Colors, radius, font scale and density are CSS variables in `web/src/theme/theme.css`; shadcn tokens (`--primary`, `--muted`, ...) are aliases of them. Change a look there, never in a component.
+- `data-layout="phone"` and `data-layout="office"` set sizes. Presets and the font scale live in `web/src/theme/themeStore.ts` (zustand, saved per device) and are chosen in Pengaturan, tab Tampilan.
+- Use the shadcn components through `web/src/shared/ui/kit.tsx`; its text and error handling stay Indonesian.
 
 ## Language
 

@@ -35,14 +35,14 @@ export function Visits() {
       <ErrorBox error={error} />
       {act.box}
       {preview && <Section title="Pratinjau data Excel"><VisitPreview onDone={() => void visits.refetch()} /></Section>}
-      {visits.isLoading ? <Spinner /> : items.length === 0 ? <p className="text-muted">Tidak ada kunjungan yang menunggu.</p> : (
+      {visits.isLoading ? <Spinner /> : items.length === 0 ? <p className="text-muted-foreground">Tidak ada kunjungan yang menunggu.</p> : (
         <table>
           <thead><tr><th>Siswa</th><th>Alamat</th><th>Tanggal</th><th /></tr></thead>
           <tbody>
             {items.map((v) => (
               <tr key={v.id}>
-                <td><strong>{v.full_name}</strong><br /><span className="text-muted">{v.class_name}</span></td>
-                <td>{v.address}<br /><span className="text-muted">{v.village}</span></td>
+                <td><strong>{v.full_name}</strong><br /><span className="text-muted-foreground">{v.class_name}</span></td>
+                <td>{v.address}<br /><span className="text-muted-foreground">{v.village}</span></td>
                 <td>{dateLong(v.scheduled_for, zone)} {v.selected_by === "RANDOM_CHECK" && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">acak</span>}</td>
                 <td><Link className={btn("primary")} to={`/kunjungan/${v.id}`}>Isi di situs</Link></td>
               </tr>
@@ -107,13 +107,13 @@ export function VisitForm() {
       <p><Link to="/kunjungan">‹ {t.office.visits}</Link></p>
       <h1>{visit.full_name}</h1>
       <p>{visit.address}, {visit.village}</p>
-      <p className="text-muted">Ditulis keluarga: {visit.declared_people} orang, penghasilan orang tua Rp{visit.declared_parents_income.toLocaleString("id-ID")}.</p>
+      <p className="text-muted-foreground">Ditulis keluarga: {visit.declared_people} orang, penghasilan orang tua Rp{visit.declared_parents_income.toLocaleString("id-ID")}.</p>
       {qs.map((q, i) => {
         const p = answerProblem({ code: q.code, kind: q.kind as never, options: q.options ?? [], is_required: q.is_required }, answers[q.code]);
         const set = (v: unknown) => setAnswers({ ...answers, [q.code]: v });
         return (
           <div key={q.code} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
-            <p className="text-muted">Pertanyaan {i + 1} dari {qs.length}</p>
+            <p className="text-muted-foreground">Pertanyaan {i + 1} dari {qs.length}</p>
             {q.kind === "YES_NO" && <Choice legend={q.label} columns value={answers[q.code] === true ? "ya" : answers[q.code] === false ? "tidak" : null} onChange={(v) => set(v === "ya")} options={[{ value: "ya", label: "Ya" }, { value: "tidak", label: "Tidak" }]} />}
             {q.kind === "CHOICE" && <Choice legend={q.label} columns value={(answers[q.code] as string) ?? null} onChange={set} options={(q.options ?? []).map((o) => ({ value: o, label: o }))} />}
             {q.kind === "NUMBER" && <TextField id={q.code} label={q.label} inputMode="numeric" value={answers[q.code] == null ? "" : String(answers[q.code])} onChange={(e) => set(e.target.value === "" ? null : Number(e.target.value.replace(/\D/g, "")))} />}

@@ -103,7 +103,7 @@ export function MapPin({ value, center, onChange, readOnly }: { value: Pin | nul
   return (
     <div>
       {mapReady !== false && <div ref={box} className="h-70 rounded-card border-2 border-line overflow-hidden" aria-label="Peta letak rumah" />}
-      {mapReady === false && !readOnly && <p className="text-muted">{t.home.noMap}</p>}
+      {mapReady === false && !readOnly && <p className="text-muted-foreground">{t.home.noMap}</p>}
       {(mapReady === false || !readOnly) && (
         <div className="flex flex-wrap items-center gap-3" style={{ marginTop: 10 }}>
           <div className="flex-1">

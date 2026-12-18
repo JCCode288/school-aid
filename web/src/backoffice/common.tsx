@@ -68,7 +68,7 @@ export function Section({ title, children, aside }: { title: string; children: R
 }
 
 export function Score({ value }: { value: number | null | undefined }) {
-  if (value == null) return <span className="text-muted">—</span>;
+  if (value == null) return <span className="text-muted-foreground">—</span>;
   return (
     <span className="flex items-center gap-2 [&>i]:block [&>i]:h-2 [&>i]:bg-brand [&>i]:rounded">
       <i style={{ width: `${Math.max(2, value * 0.8)}px` }} />

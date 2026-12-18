@@ -50,7 +50,7 @@ export function Home() {
       }
     >
       <div>
-        <p className="text-muted" style={{ margin: 0 }}>{t.home2.parent}</p>
+        <p className="text-muted-foreground" style={{ margin: 0 }}>{t.home2.parent}</p>
         <h1>{me?.student?.full_name ?? me?.user.full_name}</h1>
       </div>
       {period && (
@@ -75,7 +75,7 @@ export function Home() {
             <div>
               <strong>{a}</strong>
               <br />
-              <span className="text-muted">{b}</span>
+              <span className="text-muted-foreground">{b}</span>
             </div>
           </li>
         ))}

@@ -7,16 +7,17 @@ import { StudentImport } from "../shared/excel/ExcelPreview";
 import { dateLong, rupiah } from "../shared/format";
 import { useSession } from "../shared/session";
 import { Section, useAction } from "./common";
+import { presets, scales, useTheme, type PresetId } from "../theme/themeStore";
 
 const tabs = [
   ["pengguna", "Pengguna", "ACCESS_MANAGE"], ["siswa", "Daftar siswa", "STUDENT_LIST"], ["periode", "Periode bantuan", "PERIOD_MANAGE"],
   ["bukti", "Jenis bukti", "SETTINGS_MANAGE"], ["pertanyaan", "Pertanyaan kunjungan", "SETTINGS_MANAGE"], ["penyetuju", "Penyetuju", "WORKFLOW_MANAGE"],
-  ["rumus", "Rumus skor", "FORMULA_PROPOSE"], ["persetujuan", "Teks persetujuan", "SETTINGS_MANAGE"],
+  ["rumus", "Rumus skor", "FORMULA_PROPOSE"], ["persetujuan", "Teks persetujuan", "SETTINGS_MANAGE"], ["tampilan", "Tampilan", ""],
 ] as const;
 
 export function Settings() {
   const { can } = useSession();
-  const shown = tabs.filter(([, , r]) => can(r));
+  const shown = tabs.filter(([, , r]) => !r || can(r));
   return (
     <>
       <h1>Pengaturan</h1>
@@ -36,6 +37,7 @@ export function Settings() {
         <Route path="penyetuju" element={<Workflows />} />
         <Route path="rumus" element={<Formulas />} />
         <Route path="persetujuan" element={<ConsentTexts />} />
+        <Route path="tampilan" element={<Appearance />} />
         <Route path="*" element={<Navigate to={shown[0] ? shown[0][0] : "pengguna"} replace />} />
       </Routes>
     </>
@@ -101,7 +103,7 @@ function Students() {
   return (
     <>
       <Section title="Muat daftar siswa dari Excel">
-        <p className="text-muted">Kolom: NIS, Nama lengkap, Tanggal lahir, Kelas, NIK (boleh kosong). File dibaca di peramban dan diperiksa dulu; hanya data yang sudah benar yang dikirim.</p>
+        <p className="text-muted-foreground">Kolom: NIS, Nama lengkap, Tanggal lahir, Kelas, NIK (boleh kosong). File dibaca di peramban dan diperiksa dulu; hanya data yang sudah benar yang dikirim.</p>
         <StudentImport onDone={() => void students.refetch()} />
       </Section>
       <Section title={`Siswa (${list(students.data).length})`}>
@@ -183,7 +185,7 @@ function EvidenceKinds() {
   return (
     <>
       <Section title="Tambah jenis bukti">
-        <p className="text-muted">Jenis bukti baru langsung muncul di formulir keluarga, tanpa versi aplikasi baru.</p>
+        <p className="text-muted-foreground">Jenis bukti baru langsung muncul di formulir keluarga, tanpa versi aplikasi baru.</p>
         <div className="flex flex-wrap items-center gap-3">
           <TextField id="kc" label="Kode (huruf besar)" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, "") })} />
           <TextField id="kl" label="Nama untuk keluarga" value={f.label} onChange={(e) => setF({ ...f, label: e.target.value })} />
@@ -223,7 +225,7 @@ function Questions() {
   return (
     <>
       <Section title="Tambah pertanyaan">
-        <p className="text-muted">Formulir di situs dan file Excel kunjungan sama-sama mengikuti daftar ini.</p>
+        <p className="text-muted-foreground">Formulir di situs dan file Excel kunjungan sama-sama mengikuti daftar ini.</p>
         <div className="flex flex-wrap items-center gap-3">
           <TextField id="qc" label="Kode" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, "") })} />
           <TextField id="ql" label="Pertanyaan" value={f.label} onChange={(e) => setF({ ...f, label: e.target.value })} />
@@ -262,12 +264,12 @@ function Workflows() {
   const people = list(staff.data).filter((u) => u.is_active);
   return (
     <Section title="Siapa yang menyetujui apa">
-      <p className="text-muted">Setiap perubahan membuat versi alur baru. Bila hanya ada satu petugas, penyetuju harus boleh menyetujui usulannya sendiri, dan pemeriksaan kedua hilang.</p>
+      <p className="text-muted-foreground">Setiap perubahan membuat versi alur baru. Bila hanya ada satu petugas, penyetuju harus boleh menyetujui usulannya sendiri, dan pemeriksaan kedua hilang.</p>
       {list(wf.data).map((w) => {
         const cur = edit[w.action] ?? { ids: (w.approvers ?? []).map((a) => a.id), own: w.allow_own };
         return (
           <div key={w.id} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
-            <h3>{actionLabel[w.action] ?? w.action} <span className="text-muted">versi {w.version}</span></h3>
+            <h3>{actionLabel[w.action] ?? w.action} <span className="text-muted-foreground">versi {w.version}</span></h3>
             {people.map((u) => (
               <Check key={u.id} checked={cur.ids.includes(u.id)} onChange={(on) => setEdit({ ...edit, [w.action]: { ...cur, ids: on ? [...cur.ids, u.id] : cur.ids.filter((x) => x !== u.id) } })}>{u.full_name}</Check>
             ))}
@@ -290,7 +292,7 @@ function Formulas() {
   return (
     <>
       <Section title="Usulkan rumus baru">
-        <p className="text-muted">Pilih file JSON rumus (bobot, pita nilai, garis kemiskinan, batas). Rumus baru berlaku setelah disetujui penyetuju rumus.</p>
+        <p className="text-muted-foreground">Pilih file JSON rumus (bobot, pita nilai, garis kemiskinan, batas). Rumus baru berlaku setelah disetujui penyetuju rumus.</p>
         <input type="file" accept="application/json,.json" onChange={async (e) => {
           setError(null);
           const file = e.target.files?.[0];
@@ -311,7 +313,7 @@ function Formulas() {
           <div key={f.id} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
             <strong>{f.name} versi {f.version}</strong> <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{f.status}</span>
             <p>Garis kemiskinan {rupiah(f.poverty_line)} · batas kunjungan {f.survey_threshold} · batas baca {f.review_threshold}</p>
-            <p className="text-muted">{(f.criteria ?? []).map((c) => `${c.code} ${c.weight}`).join(" · ")}</p>
+            <p className="text-muted-foreground">{(f.criteria ?? []).map((c) => `${c.code} ${c.weight}`).join(" · ")}</p>
           </div>
         ))}
       </Section>
@@ -328,10 +330,10 @@ function ConsentTexts() {
   return (
     <>
       <Section title="Teks yang berlaku">
-        {text ? <><p><strong>Versi {text.version}</strong></p><div className="whitespace-pre-wrap max-h-[50dvh] overflow-auto text-sm border-2 border-line rounded-card p-3">{text.summary}</div></> : <p className="text-muted">Belum ada.</p>}
+        {text ? <><p><strong>Versi {text.version}</strong></p><div className="whitespace-pre-wrap max-h-[50dvh] overflow-auto text-sm border-2 border-line rounded-card p-3">{text.summary}</div></> : <p className="text-muted-foreground">Belum ada.</p>}
       </Section>
       <Section title="Terbitkan versi baru">
-        <p className="text-muted">Keluarga yang sudah setuju tetap tercatat dengan versi yang mereka lihat.</p>
+        <p className="text-muted-foreground">Keluarga yang sudah setuju tetap tercatat dengan versi yang mereka lihat.</p>
         <TextField id="cv" label="Nomor versi, misalnya 2027-02-v1" value={f.version} onChange={(e) => setF({ ...f, version: e.target.value })} />
         <Field label="Ringkasan (tampil pertama di HP)" htmlFor="cs"><textarea id="cs" value={f.summary} onChange={(e) => setF({ ...f, summary: e.target.value })} /></Field>
         <Field label="Teks lengkap" htmlFor="cb"><textarea id="cb" style={{ minHeight: 200 }} value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} /></Field>
@@ -339,5 +341,30 @@ function ConsentTexts() {
         {act.box}
       </Section>
     </>
+  );
+}
+
+function Appearance() {
+  const { preset, scale, setPreset, setScale } = useTheme();
+  return (
+    <Section title="Tampilan">
+      <p className="text-muted-foreground">Berlaku di perangkat ini saja.</p>
+      <h3>Warna</h3>
+      <div className="flex flex-wrap gap-2 my-3">
+        {(Object.keys(presets) as PresetId[]).map((id) => (
+          <button key={id} type="button" className={chipFilled(preset === id)} aria-pressed={preset === id} onClick={() => setPreset(id)}>
+            {presets[id].label}
+          </button>
+        ))}
+      </div>
+      <h3>Ukuran huruf</h3>
+      <div className="flex flex-wrap gap-2 my-3">
+        {scales.map((s) => (
+          <button key={s} type="button" className={chipFilled(scale === s)} aria-pressed={scale === s} onClick={() => setScale(s)}>
+            {Math.round(s * 100)}%
+          </button>
+        ))}
+      </div>
+    </Section>
   );
 }

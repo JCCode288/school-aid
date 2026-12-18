@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
 
 :root {
   --brand: #7a1220;
@@ -6,7 +9,7 @@
   --on-brand: #ffffff;
   --tint: #fbeff0;
   --ink: #241416;
-  --muted: #5a4649;
+  --text-muted: #5a4649;
   --line: #e3d3d5;
   --border-strong: #8a7276;
   --surface: #ffffff;
@@ -22,6 +25,26 @@
   --radius-card: 12px;
   --font-app: "Lexend", Verdana, system-ui, sans-serif;
   --scale: 1;
+
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  --secondary: var(--tint);
+  --secondary-foreground: var(--brand);
+  --muted: var(--tint);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--tint);
+  --accent-foreground: var(--brand);
+  --destructive: var(--danger);
+  --border: var(--line);
+  --input: var(--border-strong);
+  --ring: var(--focus);
+  --radius: var(--radius-control);
 }
 
 [data-layout="phone"] {
@@ -56,7 +79,28 @@
   --color-on-brand: var(--on-brand);
   --color-tint: var(--tint);
   --color-ink: var(--ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
   --color-line: var(--line);
   --color-strong: var(--border-strong);
   --color-surface: var(--surface);

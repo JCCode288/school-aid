@@ -41,7 +41,7 @@ export function StepNik({ app, go }: StepData) {
   return (
     <>
       <h1>{t.nik.title.replace("anak", me?.student?.full_name.split(" ")[0] ?? "anak")}</h1>
-      <p className="text-muted">{t.nik.hint}</p>
+      <p className="text-muted-foreground">{t.nik.hint}</p>
       {stored && (
         <div className="bg-tint rounded-card px-3 py-2.5 text-base">
           NIK tersimpan, berakhiran <strong>…{app.nik_last4}</strong>. Isi di bawah hanya bila ingin mengubahnya.

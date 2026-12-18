@@ -78,7 +78,7 @@ export function SecureFile({ id, preview, mime, alt, className, onOpen }: { id: 
   return (
     <div ref={holder} className={`flex items-center justify-center overflow-hidden [&_img]:w-full [&_img]:h-full [&_img]:object-cover [&_object]:w-full [&_object]:h-full ${className ?? ""}`}>
       {failed ? (
-        <span className="text-muted">Gagal memuat</span>
+        <span className="text-muted-foreground">Gagal memuat</span>
       ) : url && isPdf && !preview ? (
         <object data={url} type="application/pdf" aria-label={alt} />
       ) : url && !isPdf ? (
@@ -88,7 +88,7 @@ export function SecureFile({ id, preview, mime, alt, className, onOpen }: { id: 
           {alt}
         </a>
       ) : (
-        <span className="text-muted">…</span>
+        <span className="text-muted-foreground">…</span>
       )}
     </div>
   );

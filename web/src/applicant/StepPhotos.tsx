@@ -85,8 +85,8 @@ function Album({ app, kind, kinds, docs }: { app: StepData["app"]; kind: Kind; k
   return (
     <section>
       <h2 style={{ margin: "8px 0" }}>{kind.label}</h2>
-      {kind.instructions && <p className="text-muted">{kind.instructions}</p>}
-      <p className="text-muted">{t.photos.count(counts.group, counts.max)}</p>
+      {kind.instructions && <p className="text-muted-foreground">{kind.instructions}</p>}
+      <p className="text-muted-foreground">{t.photos.count(counts.group, counts.max)}</p>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
         {live.map((d) => (
           <div key={d.id} className="border-2 border-line rounded-card p-1.5 flex flex-col gap-1.5 [&_input]:min-h-11 [&_input]:text-sm [&_input]:font-normal">
@@ -115,7 +115,7 @@ function Album({ app, kind, kinds, docs }: { app: StepData["app"]; kind: Kind; k
         {pending.map((p) => (
           <div key={p.id} className="border-2 border-line rounded-card p-1.5 flex flex-col gap-1.5 [&_input]:min-h-11 [&_input]:text-sm [&_input]:font-normal">
             <div className="h-2 bg-line rounded overflow-hidden [&>i]:block [&>i]:h-full [&>i]:bg-brand"><i style={{ width: `${Math.round(p.progress * 100)}%` }} /></div>
-            <span className="text-muted">{p.error ? t.photos.failed : t.photos.uploading}</span>
+            <span className="text-muted-foreground">{p.error ? t.photos.failed : t.photos.uploading}</span>
             {p.error ? <ErrorBox error={p.error} /> : null}
             {p.error ? <button type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={p.retry}>{t.retry}</button> : null}
           </div>
@@ -151,7 +151,7 @@ export function StepPhotos({ app, docs, kinds, go, house }: StepData & { house?:
   return (
     <>
       <h1>{house ? t.photos.title : t.sktm.title}</h1>
-      <p className="text-muted">{hint}</p>
+      <p className="text-muted-foreground">{hint}</p>
       {!house && <div className="bg-tint rounded-card px-3 py-2.5 text-base">{t.sktm.optional}</div>}
       {shown.map((k) => (
         <Album key={k.code} app={app} kind={k} kinds={kinds} docs={docs} />

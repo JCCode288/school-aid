@@ -58,7 +58,7 @@ export function StepReview({ app, consent, live }: StepData) {
       <h1>{t.review.title}</h1>
       <div>
         {rows.map(([label, value, to]) => (
-          <div key={label} className="flex items-center gap-3 py-2.5 border-b border-line [&>div]:flex-1 [&>div]:min-w-0 [&>div]:text-base [&_small]:block [&_small]:text-muted [&_small]:text-sm">
+          <div key={label} className="flex items-center gap-3 py-2.5 border-b border-line [&>div]:flex-1 [&>div]:min-w-0 [&>div]:text-base [&_small]:block [&_small]:text-muted-foreground [&_small]:text-sm">
             <div>
               <small>{label}</small>
               <strong>{value}</strong>
@@ -74,7 +74,7 @@ export function StepReview({ app, consent, live }: StepData) {
           <h2>{t.consent.title}</h2>
           <div className="whitespace-pre-wrap max-h-[50dvh] overflow-auto text-sm border-2 border-line rounded-card p-3">{consent.summary}</div>
           <p>
-            <button type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => setFull(true)}>{t.consent.full}</button> <span className="text-muted">{t.consent.version(consent.version)}</span>
+            <button type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => setFull(true)}>{t.consent.full}</button> <span className="text-muted-foreground">{t.consent.version(consent.version)}</span>
           </p>
           <Check checked={agree} onChange={setAgree}><strong>{t.consent.agree}</strong></Check>
           <Check checked={training} onChange={setTraining}>{t.consent.training}</Check>
