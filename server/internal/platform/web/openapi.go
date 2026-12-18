@@ -216,10 +216,7 @@ func (g *schemaGen) fields(t reflect.Type, obj *openapi3.Schema, required *[]str
 
 func schemaName(t reflect.Type) string {
 	name := t.Name()
-	pkg := t.PkgPath()
-	if i := strings.LastIndex(pkg, "/"); i >= 0 {
-		pkg = pkg[i+1:]
-	}
+	pkg, _, _ := strings.Cut(t.String(), ".")
 	clean := regexp.MustCompile(`[^A-Za-z0-9]+`).ReplaceAllString(name, "_")
 	if strings.HasPrefix(name, "Items[") {
 		inner := name[len("Items[") : len(name)-1]

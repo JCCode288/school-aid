@@ -1,0 +1,9 @@
+**/node_modules
+web/dist
+.git
+secrets
+.env
+backups
+*.png
+.playwright-mcp
+docs

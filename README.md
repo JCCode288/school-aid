@@ -2,7 +2,7 @@
 
 Aplikasi untuk memutuskan siswa mana yang menerima bantuan biaya sekolah. Keluarga mengisi data dan mengirim bukti dari HP. Petugas penilai memeriksa, mengunjungi rumah, dan mengusulkan hasil. Penyetuju yang ditunjuk sekolah menyetujuinya. Sistem hanya memutuskan **diterima atau tidak**, bukan besar bantuan.
 
-> **Status per 19 Desember 2026:** server (Go) sudah dibangun dan berjalan di basis data nyata: semua modul fase 1, 10 skrip basis data, perintah isi data contoh, dan Docker Compose. Yang belum ada: aplikasi web (React), tes, dan tipe rute untuk file OpenAPI. Rinciannya ada di [Rencana pengembangan](docs/development-plan.md#what-is-built-19-december-2026).
+> **Status per 19 Desember 2026:** fase 1 sudah dibangun dan berjalan dengan data contoh: server Go, aplikasi web (keluarga dan petugas), 10 skrip basis data, data contoh, image Docker, dan tes dasar. Yang belum: tes alur di peramban, tes semua rute untuk semua peran, kerangka luring, file peta, pekerjaan penghapusan data, dan latihan pemulihan di server sekolah. Rinciannya ada di [Rencana pengembangan](docs/development-plan.md#what-is-built-19-december-2026).
 
 | Dokumen | Isi |
 | --- | --- |
@@ -113,7 +113,7 @@ Jika port 5432 diblokir di Windows, tambahkan `AID_DB_PORT=55432` ke `.env`.
 | Menjalankan image seperti di server sekolah (http) | `.\scripts\dev.ps1 stack` |
 | Menjalankan di server sekolah | `docker compose --profile school up -d` |
 
-Catatan: `server serve` belum bisa dijalankan sampai rute diberi tipe permintaan dan jawaban dan `server/api/openapi.json` dibuat; ini disengaja, supaya server menolak mulai bila rute dan file OpenAPI berbeda. Aplikasi web juga belum dibuat, sehingga image Docker belum bisa dibangun.
+Menjalankan di mesin ini: `.\scripts\server-local.ps1 serve` (server di http://localhost:8090, dan menyajikan `web/dist` bila sudah dibangun dengan `cd web && npm run build`). Untuk pengembangan aplikasi: `.\scripts\dev.ps1 web` (http://localhost:5173, meneruskan /api ke server). Akun contoh: petugas `budi.santoso` di /petugas; siswa dengan NIS `990259` di halaman utama; kata sandi `contoh-sandi-2027`. Server menolak mulai bila rute dan file OpenAPI berbeda.
 
 Layanan di `compose.yaml`: `db` dan `files` (selalu), `migrate` dan `server` (profil `stack` dan `school`), `proxy` (Caddy dengan HTTPS) dan `backup` (hanya `school`). Perintah `seed` menolak berjalan dengan profil `school` dan pada basis data yang sudah berisi sekolah, sehingga akun contoh tidak pernah ada di server sekolah. Kata sandi ada di `.env` dan kunci induk di `secrets/master.key`; keduanya tidak pernah di-commit.
 

@@ -4,7 +4,7 @@ A school decides which students receive financial aid. Applicants send their dat
 
 **What the app is for.** Aid must reach the right students, and the school must stop running the process in Excel. Excel can be loaded in. It comes out only from the results page, and as the form for home visits. Build for choosing the right students first. Charts of improvement by household and area come in release 3; until then, only keep the data they need.
 
-**Status (19 December 2026): the server is built, the web app is not.** All phase 1 modules, migrations 1 to 10, the seed command and Docker Compose exist and run against a real database. Still missing: typed routes for the OpenAPI file (so `serve` cannot start yet), the whole `web/` app, and the tests. See "What is built" in `docs/development-plan.md`.
+**Status (19 December 2026): phase 1 is built and runs on the mock data.** Server, web app, seed, Docker image and the first tests exist. Still open: browser flow tests, tests of every route with every role, offline shell, map file, retention jobs and the school-server drill. See "What is built" in `docs/development-plan.md`.
 
 ## Read first
 

@@ -148,12 +148,17 @@ Found in a review on 18 December 2026 and closed on 19 December in script 9 ([Da
 | Part | State |
 | --- | --- |
 | Migrations 1 to 10 | Apply cleanly on PostGIS 16 as the owner |
-| Platform: transactions per school, crypto with the master key, web with rights per route, errors as codes, events, logging that drops personal data, files, Excel out, River | Written, compiles. No unit tests yet |
-| All eleven modules with their routes | Written. They run through the seed, which takes every special case through the real services |
-| Seed | Two schools, 60 and 20 students and 25 random applicants each, every case of CLAUDE.md; refuses the school profile and a non-empty database. Seeded scores match: reference 83.75, override 62.50, reopened case in round 2 |
-| Docker Compose, Dockerfile, deploy files, dev scripts | Written. The `dev` profile runs; `stack` and `school` are not yet built or tried, because the image needs `web/` |
-| OpenAPI file | Generator written; routes still need their request and answer types, so `server/api/openapi.json` is a placeholder and `serve` refuses to start |
-| Web app | Not started |
-| Tests | Not started |
+| Server: all eleven modules, platform, seed, commands | Built, runs, and answers over HTTP: sign-in, rights, reach, queue, score, files, Excel forms. Domain unit tests pass |
+| OpenAPI file | Generated from typed routes (`server spec`); a test fails when it is out of date or a route has no right |
+| Seed | Two schools, every special case of CLAUDE.md; scores match (83.75, override 62.50, reopened case in round 2) |
+| Web app | Built: sign-in, setup, second factor; the six family steps with photos, position and consent; status page; backoffice with queue, case page, visits (site and Excel preview), approvals, results, settings. Entry bundle 114 KB gzipped; map code loads only on the map step |
+| Tests | Go: scoring (83.75, 68.75, band edges, thresholds), the status table (every move and every refusal), no module imports another, every route names a known right, only setup and sign-in are open, school A cannot read or write school B, the server login cannot write roles. Web: format, rules, Excel reading and the preview rules against the mock files |
+| Docker | `compose.yaml`, the image builds. The `school` profile (proxy with HTTPS, backups) has not been run |
 
-By milestone: 1 (foundation) is mostly done except the OpenAPI types, the API client and the tests. 2 to 5 are done on the server and not started in the app. 6 (going live) is untouched.
+Not done yet:
+
+- Playwright flow tests and axe checks; only a manual run through the family steps and the case page in a browser.
+- Tests of the other routes with every role, bad Excel data posted straight to `/visits/checked`, and one store test per refusal code.
+- Service worker and offline shell (a manifest exists); self-hosted Lexend font; the map file `deploy/tiles/area.pmtiles`.
+- The clean-up job for old `attempt` rows and orphan files; the retention job (2 and 5 years).
+- A restore drill of a backup with the sealed master key (milestone 6).
