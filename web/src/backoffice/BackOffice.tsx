@@ -21,19 +21,21 @@ export default function BackOffice() {
   return (
     <div data-layout="office" className="text-base">
       <OfflineBanner />
-      <nav className="flex flex-wrap items-center gap-1 px-5 bg-brand text-on-brand" aria-label="Menu petugas">
-        <span className="font-bold text-lg mr-5 py-3.5">{me?.school.name} · {t.appName}</span>
-        {links.map((l) => (
-          <NavLink key={l.to} to={l.to} className={({ isActive }) => `px-3.5 py-4 no-underline text-on-brand border-b-4 hover:text-on-brand ${isActive ? "border-on-brand font-bold" : "border-transparent"}`}>
-            {l.label}
-          </NavLink>
-        ))}
-        <span className="ml-auto flex items-center gap-3">
-          {me?.user.full_name}
-          <button className="bg-transparent text-on-brand border border-on-brand rounded-lg px-3 py-1.5 cursor-pointer" onClick={() => void signOut()}>{t.signOut}</button>
+      <nav className="flex flex-wrap items-center gap-x-1 bg-brand px-4 text-on-brand md:px-5" aria-label="Menu petugas">
+        <span className="min-w-0 flex-1 truncate py-3 text-lg font-bold md:mr-5 md:flex-none">{me?.school.name} · {t.appName}</span>
+        <span className="order-2 flex items-center gap-3 py-2 md:order-3 md:ml-auto">
+          <span className="hidden sm:inline">{me?.user.full_name}</span>
+          <button className="cursor-pointer rounded-lg border border-on-brand bg-transparent px-3 py-1.5 text-on-brand" onClick={() => void signOut()}>{t.signOut}</button>
         </span>
+        <div className="order-3 -mx-4 flex w-[calc(100%+2rem)] overflow-x-auto px-4 [scrollbar-width:none] md:order-2 md:mx-0 md:w-auto md:overflow-visible md:px-0">
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} className={({ isActive }) => `whitespace-nowrap border-b-4 px-3.5 py-3 text-on-brand no-underline hover:text-on-brand md:py-4 ${isActive ? "border-on-brand font-bold" : "border-transparent"}`}>
+              {l.label}
+            </NavLink>
+          ))}
+        </div>
       </nav>
-      <main className="p-5 max-w-[1280px] mx-auto">
+      <main className="mx-auto max-w-[1280px] p-3 md:p-5">
         <Routes>
           <Route path="/antrean" element={<Queue />} />
           <Route path="/kasus/:id" element={<Case />} />

@@ -1,9 +1,3 @@
-# Profiles
-#   (none) or dev  database and file storage only; the server and the app run on your machine (scripts/dev.ps1)
-#   stack          the built images on your machine, like the school server but over plain http
-#   school         the school server: proxy with HTTPS, backups, no mock data
-# Passwords come from .env; the master key from secrets/master.key. Neither is ever committed.
-
 x-server: &server
   build:
     context: .
@@ -15,6 +9,7 @@ x-server: &server
     AID_OWNER_DATABASE_URL: postgres://aid_owner:${AID_OWNER_DB_PASSWORD}@db:5432/aid?sslmode=disable
     AID_S3_ENDPOINT: http://files:8333
     AID_MASTER_KEY_FILE: /run/secrets/master_key
+    AID_HTTP_ADDR: ":8080"
     AID_WEB_DIR: /app/web
     AID_TILES_DIR: /app/tiles
   secrets:
