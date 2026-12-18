@@ -21,7 +21,7 @@ export const tag = {
   warn: "bg-warn-bg text-warn",
 };
 
-export const card = "border border-line rounded-card px-4 py-3.5 mb-4 bg-surface";
+export const card = "border border-line rounded-card px-4 py-3.5 bg-surface";
 export const panel = "bg-tint rounded-card px-3 py-2.5 text-base";
 export const errorBox = "bg-tint border-2 border-brand rounded-card px-3 py-2.5 my-2.5 text-base";
 export const muted = "text-muted-foreground";

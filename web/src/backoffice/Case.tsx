@@ -46,12 +46,12 @@ export function Case() {
         <h1 className="flex-1">{name} <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{t.staffStatus[a.status]}</span>{a.round > 1 && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">putaran {a.round}</span>}</h1>
       </div>
       {open.map((r) => (
-        <div key={r.id} className="bg-tint rounded-card px-3 py-2.5 text-base" style={{ marginBottom: 12 }}>
+        <div key={r.id} className="bg-tint rounded-card px-3 py-2.5 text-base">
           Menunggu persetujuan: <strong>{r.action}</strong>{r.proposal !== "CHANGE" ? ` (${r.proposal === "APPROVED" ? "diterima" : "tidak diterima"})` : ""} dari {r.requested_by_name}. Alasan: {r.reason}
         </div>
       ))}
       <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-6 items-start max-[960px]:grid-cols-1">
-        <div>
+        <div className="flex flex-col gap-4">
           <Section title="1. Foto rumah">
             <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
               {docs.filter((d) => !d.removed_at && !d.replaced_by).map((d) => {
@@ -120,7 +120,7 @@ export function Case() {
           </Section>
         </div>
 
-        <div>
+        <div className="flex flex-col gap-4">
           <Section title="Skor">
             {score.data ? <ScorePanel id={id} panel={score.data} canOverride={can("SCORE_OVERRIDE")} /> : <p className="text-muted-foreground">Belum dihitung.</p>}
           </Section>

@@ -20,7 +20,7 @@ export function Settings() {
   return (
     <>
       <h1>Pengaturan</h1>
-      <div className="flex flex-wrap gap-2 my-3">
+      <div className="flex flex-wrap gap-2">
         {shown.map(([to, label]) => (
           <NavLink key={to} to={`/pengaturan/${to}`} style={{ textDecoration: "none" }}>
             {({ isActive }) => <button className={chipFilled(isActive)} type="button">{label}</button>}
@@ -77,10 +77,10 @@ function Users() {
                 <tr key={u.id}>
                   <td>{u.full_name} {!u.is_active && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">nonaktif</span>}</td>
                   <td>{u.login}</td><td>{(u.roles ?? []).join(", ")}</td><td>{u.second_factor ? "Aktif" : "Belum"}</td>
-                  <td className="flex flex-wrap items-center gap-3">
+                  <td><div className="flex flex-wrap items-center gap-3">
                     <Button variant="secondary" onClick={async () => { const out = await act.run(() => code.mutateAsync({ params: { path: { id: u.id } } })); if (out) setIssued(out); }}>Kode masuk baru</Button>
                     <Button variant="secondary" onClick={() => void act.run(() => patch.mutateAsync({ params: { path: { id: u.id } }, body: { is_active: !u.is_active, full_name: null } }))}>{u.is_active ? "Nonaktifkan" : "Aktifkan"}</Button>
-                  </td>
+                  </div></td>
                 </tr>
               ))}
             </tbody>
@@ -147,7 +147,7 @@ function Periods() {
             </select>
           </Field>
         </div>
-        <fieldset><legend>Bukti yang wajib</legend>
+        <fieldset className="gap-1"><legend>Bukti yang wajib</legend>
           {list(kinds.data).filter((k) => k.is_active && k.code !== "SURVEY_PHOTO").map((k) => (
             <Check key={k.code} checked={f.required.includes(k.code)} onChange={(on) => setF({ ...f, required: on ? [...f.required, k.code] : f.required.filter((c) => c !== k.code) })}>{k.label}</Check>
           ))}
@@ -266,7 +266,7 @@ function Workflows() {
       {list(wf.data).map((w) => {
         const cur = edit[w.action] ?? { ids: (w.approvers ?? []).map((a) => a.id), own: w.allow_own };
         return (
-          <div key={w.id} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
+          <div key={w.id} className="border border-line rounded-card px-4 py-3.5 bg-surface">
             <h3>{actionLabel[w.action] ?? w.action} <span className="text-muted-foreground">versi {w.version}</span></h3>
             {people.map((u) => (
               <Check key={u.id} checked={cur.ids.includes(u.id)} onChange={(on) => setEdit({ ...edit, [w.action]: { ...cur, ids: on ? [...cur.ids, u.id] : cur.ids.filter((x) => x !== u.id) } })}>{u.full_name}</Check>
@@ -308,7 +308,7 @@ function Formulas() {
       </Section>
       <Section title="Rumus">
         {list(formulas.data).map((f) => (
-          <div key={f.id} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
+          <div key={f.id} className="border border-line rounded-card px-4 py-3.5 bg-surface">
             <strong>{f.name} versi {f.version}</strong> <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{f.status}</span>
             <p>Garis kemiskinan {rupiah(f.poverty_line)} · batas kunjungan {f.survey_threshold} · batas baca {f.review_threshold}</p>
             <p className="text-muted-foreground">{(f.criteria ?? []).map((c) => `${c.code} ${c.weight}`).join(" · ")}</p>

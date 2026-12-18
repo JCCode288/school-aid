@@ -60,7 +60,7 @@ export function Choice<T extends string>({ legend, value, options, onChange, col
         {options.map((o) => (
           <Label
             key={o.value}
-            className={cn("min-h-control cursor-pointer rounded-control border-2 px-3 py-2", value === o.value ? "border-primary bg-tint" : "border-input")}
+            className={cn("min-h-[var(--h-control)] cursor-pointer rounded-control border-2 px-3 py-2", value === o.value ? "border-primary bg-tint" : "border-input")}
           >
             <RadioGroupItem value={o.value} />
             <span className="flex flex-col">

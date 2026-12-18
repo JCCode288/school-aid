@@ -37,7 +37,7 @@ export function Queue() {
         <h1 className="flex-1">{t.office.queue}</h1>
         {picker}
       </div>
-      <div className="flex flex-wrap gap-2 my-3" role="group" aria-label="Status">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Status">
         <button className={chipFilled(status === "")} onClick={() => set("status", "")}>Semua</button>
         {[...counts].sort((a, b) => statusOrder.indexOf(a.status) - statusOrder.indexOf(b.status)).map((c) => (
           <button key={c.status} className={chipFilled(status === c.status)} onClick={() => set("status", c.status)}>
@@ -45,7 +45,7 @@ export function Queue() {
           </button>
         ))}
       </div>
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <input type="search" aria-label={t.office.search} placeholder={t.office.search} defaultValue={q} onKeyDown={(e) => e.key === "Enter" && set("q", e.currentTarget.value)} className="min-w-0 flex-1 basis-60" />
         <select value={sort} onChange={(e) => set("sort", e.target.value)} aria-label="Urutan">
           <option value="score">{t.office.sortScore}</option>
@@ -76,7 +76,7 @@ export function Queue() {
         </table>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-3 justify-end" style={{ marginTop: 12 }}>
+      <div className="flex flex-wrap items-center gap-3 justify-end">
         {offset > 0 && <button className={btn("secondary")} onClick={() => set("offset", String(Math.max(0, offset - 50)))}>‹</button>}
         {items.length === 50 && <button className={btn("secondary")} onClick={() => set("offset", String(offset + 50))}>{t.office.more} ›</button>}
       </div>

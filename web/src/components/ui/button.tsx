@@ -16,7 +16,7 @@ const buttonVariants = cva(
         link: "border-transparent text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "min-h-control w-btn px-3.5 py-2 text-lg",
+        default: "min-h-[var(--h-control)] w-[var(--btn-w)] px-3.5 py-2 text-lg",
         inline: "min-h-11 w-auto px-3 py-1.5 text-base",
         icon: "size-10",
       },

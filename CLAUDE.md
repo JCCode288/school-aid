@@ -131,6 +131,12 @@ The database already enforces most of these. Do not work around a refusal; find 
 - `data-layout="phone"` and `data-layout="office"` set sizes.
 - Use the shadcn components through `web/src/shared/ui/kit.tsx`; its text and error handling stay Indonesian.
 
+## Spacing
+
+- Tailwind removes every default margin, so spacing comes from the container: `flex flex-col gap-*` on pages, sections, forms and cards (`form`, `fieldset` and `section` already do this in `theme.css`). Do not space children with margins of their own.
+- Wrap every table in `<div className="overflow-x-auto">`, so a wide table scrolls inside its box and never widens the page.
+- `web/e2e/screens.e2e.ts` saves a full-page screenshot of every screen into `web/test-results/screens/` and fails when two stacked blocks touch or the page is wider than the screen. Look at the screenshots after a UI change; the check does not see everything.
+
 ## Language
 
 **Everything a user sees is in Indonesian.** That covers screens, buttons, hints, error messages, e-mails, the results file and the labels stored as settings. Code, table names, API fields, comments and commit messages stay in English.

@@ -57,12 +57,12 @@ export function usePeriod() {
 
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
+    <section className="flex flex-col gap-3 rounded-card border border-line bg-surface px-4 py-3.5">
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="flex-1">{title}</h2>
         {aside}
       </div>
-      {children}
+      <div className="flex flex-col gap-3 [&>a]:self-start [&>button]:self-start">{children}</div>
     </section>
   );
 }

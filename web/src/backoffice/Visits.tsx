@@ -112,7 +112,7 @@ export function VisitForm() {
         const p = answerProblem({ code: q.code, kind: q.kind as never, options: q.options ?? [], is_required: q.is_required }, answers[q.code]);
         const set = (v: unknown) => setAnswers({ ...answers, [q.code]: v });
         return (
-          <div key={q.code} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
+          <div key={q.code} className="border border-line rounded-card px-4 py-3.5 bg-surface">
             <p className="text-muted-foreground">Pertanyaan {i + 1} dari {qs.length}</p>
             {q.kind === "YES_NO" && <Choice legend={q.label} columns value={answers[q.code] === true ? "ya" : answers[q.code] === false ? "tidak" : null} onChange={(v) => set(v === "ya")} options={[{ value: "ya", label: "Ya" }, { value: "tidak", label: "Tidak" }]} />}
             {q.kind === "CHOICE" && <Choice legend={q.label} columns value={(answers[q.code] as string) ?? null} onChange={set} options={(q.options ?? []).map((o) => ({ value: o, label: o }))} />}

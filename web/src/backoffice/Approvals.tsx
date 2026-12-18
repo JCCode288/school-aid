@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { $api, list } from "../shared/api/client";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Button, Field, Modal, Spinner } from "../shared/ui/kit";
 import { dateTime } from "../shared/format";
 import { useSession } from "../shared/session";
@@ -26,6 +27,7 @@ export function Approvals() {
   const approvals = mine.filter((r) => picked.has(r.id) && r.proposal === "APPROVED").length;
   const rejections = mine.filter((r) => picked.has(r.id) && r.proposal === "REJECTED").length;
 
+  const allPicked = mine.length > 0 && mine.every((r) => picked.has(r.id));
   const toggle = (id: string) => setPicked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
   async function vote(kind: "AGREE" | "RETURN") {
@@ -46,11 +48,11 @@ export function Approvals() {
       {items.length === 0 && <p className="text-muted-foreground">Tidak ada usulan yang menunggu.</p>}
       {items.length > 0 && (
         <div className="overflow-x-auto"><table>
-          <thead><tr><th /><th>Usulan</th><th>Siswa</th><th>Skor</th><th>Kunjungan</th><th>Alasan</th><th>Diusulkan</th><th /></tr></thead>
+          <thead><tr><th className="w-10">{mine.length > 0 && <Checkbox aria-label={t.bulk.selectAll} checked={allPicked} onCheckedChange={(on) => setPicked(on === true ? new Set(mine.map((r) => r.id)) : new Set())} />}</th><th>Usulan</th><th>Siswa</th><th>Skor</th><th>Kunjungan</th><th>Alasan</th><th>Diusulkan</th><th /></tr></thead>
           <tbody>
             {items.map((r) => (
               <tr key={r.id}>
-                <td>{r.can_vote && <input type="checkbox" aria-label={`Pilih ${r.student_name ?? r.action}`} checked={picked.has(r.id)} onChange={() => toggle(r.id)} />}</td>
+                <td>{r.can_vote && <Checkbox aria-label={`Pilih ${r.student_name ?? r.action}`} checked={picked.has(r.id)} onCheckedChange={() => toggle(r.id)} />}</td>
                 <td><strong>{actionLabel[r.action] ?? r.action}</strong>{r.proposal !== "CHANGE" && <><br />{r.proposal === "APPROVED" ? "Diterima" : "Tidak diterima"}</>}</td>
                 <td>{r.student_name ? <>{r.student_name}<br /><span className="text-muted-foreground">{r.class_name}</span></> : "—"}</td>
                 <td><Score value={r.final_score} /></td>
@@ -64,8 +66,8 @@ export function Approvals() {
         </table></div>
       )}
       {chosen.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3" style={{ position: "sticky", bottom: 0, background: "#fff", padding: 12, borderTop: "1px solid var(--line)" }}>
-          <strong className="flex-1">{chosen.length} dipilih{approvals + rejections > 0 ? `: ${approvals} diterima, ${rejections} tidak diterima` : ""}</strong>
+        <div className="sticky bottom-0 flex flex-wrap items-center gap-3 border-t border-line bg-surface p-3">
+          <strong className="flex-1">{t.bulk.selected(chosen.length)}{approvals + rejections > 0 ? `: ${approvals} diterima, ${rejections} tidak diterima` : ""}</strong>
           <Button variant="secondary" onClick={() => setReturning(true)}>Kembalikan</Button>
           <Button onClick={() => setConfirm(true)}>Setujui</Button>
         </div>

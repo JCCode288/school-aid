@@ -226,7 +226,7 @@ function VisitCard({ draft: d, questions, dispatch, now }: { draft: VisitDraft; 
   const edit = (field: string, value: unknown) => dispatch({ type: "edit", id: d.id, field, value });
   const note = (field: string) => found.filter((i) => i.field === field).map((i) => issueText[i.code] ?? i.code);
   return (
-    <div className={`${card} ${tone === "red" ? "border-danger" : tone === "yellow" ? "border-warn" : tone === "grey" ? "opacity-70" : ""}`}>
+    <div className={`${card} flex flex-col gap-3 ${tone === "red" ? "border-danger" : tone === "yellow" ? "border-warn" : tone === "grey" ? "opacity-70" : ""}`}>
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="flex-1" style={{ margin: 0 }}>{d.name || "Kunjungan tidak dikenal"} <span className="text-muted-foreground">· baris {d.rowNo}</span></h3>
         {d.grey && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{d.grey === "duplicate_row" ? "Baris ganda, dilewati" : "Bukan kunjungan Anda atau sudah tercatat, dilewati"}</span>}

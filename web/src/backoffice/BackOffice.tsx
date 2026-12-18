@@ -35,7 +35,7 @@ export default function BackOffice() {
           ))}
         </div>
       </nav>
-      <main className="mx-auto max-w-[1280px] p-3 md:p-5">
+      <main className="mx-auto flex max-w-[1280px] flex-col gap-4 p-3 md:p-5">
         <Routes>
           <Route path="/antrean" element={<Queue />} />
           <Route path="/kasus/:id" element={<Case />} />

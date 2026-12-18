@@ -127,6 +127,15 @@ export function errorText(code: string | undefined): string {
 }
 
 export const t = {
+  bulk: {
+    selectAll: "Pilih semua yang tampil",
+    selected: (n: number) => `${n} dipilih`,
+    approve: "Terima yang dipilih",
+    reject: "Tolak yang dipilih",
+    clear: "Batal pilih",
+    marked: (approved: number, rejected: number) => `${approved} diterima, ${rejected} tidak diterima. Periksa lalu kirim.`,
+    overQuota: (over: number) => `Usulan diterima melebihi kuota sebanyak ${over}. Periksa sebelum mengirim.`,
+  },
   appName: "Bantuan Siswa",
   help: "Bantuan",
   back: "Kembali",
