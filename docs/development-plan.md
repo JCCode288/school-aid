@@ -151,14 +151,15 @@ Found in a review on 18 December 2026 and closed on 19 December in script 9 ([Da
 | Server: all eleven modules, platform, seed, commands | Built, runs, and answers over HTTP: sign-in, rights, reach, queue, score, files, Excel forms. Domain unit tests pass |
 | OpenAPI file | Generated from typed routes (`server spec`); a test fails when it is out of date or a route has no right |
 | Seed | Two schools, every special case of CLAUDE.md; scores match (83.75, override 62.50, reopened case in round 2) |
-| Web app | Built: sign-in, setup, second factor; the six family steps with photos, position and consent; status page; backoffice with queue, case page, visits (site and Excel preview), approvals, results, settings. Entry bundle 114 KB gzipped; map code loads only on the map step |
-| Tests | Go: scoring (83.75, 68.75, band edges, thresholds), the status table (every move and every refusal), no module imports another, every route names a known right, only setup and sign-in are open, school A cannot read or write school B, the server login cannot write roles. Web: format, rules, Excel reading and the preview rules against the mock files |
-| Docker | `compose.yaml`, the image builds. The `school` profile (proxy with HTTPS, backups) has not been run |
+| Web app | Built with Tailwind 4 and shadcn/ui on one theme file (`web/src/theme/theme.css`); sign-in, setup, second factor; the six family steps with photos, position and consent; status page; backoffice with queue, case page, visits (site and Excel preview), approvals, results, settings. Entry bundle 114 KB gzipped; map code loads only on the map step |
+| Tests | Go: scoring (83.75, 68.75, band edges, thresholds), the status table (every move and every refusal), no module imports another, every route names a known right, only setup and sign-in are open, school A cannot read or write school B, the server login cannot write roles. Database: the append-only and keep-the-original refusals (grant or trigger). Web: format, rules, Excel reading and the preview rules against the mock files. End to end (Playwright against the container stack, `npm run e2e`): sign-in and sign-out, queue, case, an applicant kept out of the backoffice, every route with both seeded roles against the rights in the OpenAPI file, bad Excel data posted straight to `/visits/checked`, axe checks (WCAG A and AA, serious and critical) on three pages, and the app shell opening offline |
+| Docker | `compose.yaml`; the image builds and the `stack` profile runs. The `school` profile was run once on this machine: Caddy answers over HTTPS with the security header and the backup service wrote a dump. A dump restored into a scratch database matched row counts, and the server image booted on it with the same master key and opened NIKs |
+| Upkeep | An hourly loop in `cmd/server` removes `attempt` rows older than a day and files in storage that no document points to (older than 24 hours; previews follow their original) |
+| Offline and fonts | `web/public/sw.js` keeps the app shell and the hashed assets; it never touches `/api` or `/tiles`. Lexend is bundled with the app |
 
 Not done yet:
 
-- Playwright flow tests and axe checks; only a manual run through the family steps and the case page in a browser.
-- Tests of the other routes with every role, bad Excel data posted straight to `/visits/checked`, and one store test per refusal code.
-- Service worker and offline shell (a manifest exists); self-hosted Lexend font; the map file `deploy/tiles/area.pmtiles`.
-- The clean-up job for old `attempt` rows and orphan files; the retention job (2 and 5 years).
-- A restore drill of a backup with the sealed master key (milestone 6).
+- The map file `deploy/tiles/area.pmtiles`: it needs a real map extract of the school's area; the app falls back to typed coordinates until it is there.
+- The retention job (2 and 5 years): the periods are still marked as proposed in the architecture document, and deleting originals is the one exception to the append-only rule, so it waits for that decision.
+- One store test per refusal code beyond the append-only and keep-the-original ones, and the same restore drill on the school's own server with the sealed master key (milestone 6).
+- Separate applicant screens for consent, income, house status, house position and the step list are still folded into the family steps.

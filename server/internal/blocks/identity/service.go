@@ -828,3 +828,7 @@ func (s *Service) RightsOf(ctx context.Context, user uuid.UUID) (map[string]cont
 func (s *Service) SetPassword(ctx context.Context, user uuid.UUID, password string) error {
 	return s.store.SetPassword(ctx, user, crypto.HashPassword(password))
 }
+
+func (s *Service) PurgeAttempts(ctx context.Context) (int64, error) {
+	return s.store.PurgeAttempts(ctx, s.now().Add(-24*time.Hour))
+}

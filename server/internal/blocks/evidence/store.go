@@ -192,3 +192,13 @@ func (Store) Hints(ctx context.Context, app uuid.UUID) ([]Hint, error) {
 		FROM evidence_hint WHERE application_id = $1`, app)
 	return hs, err
 }
+
+func (Store) Referenced(ctx context.Context, keys []string) (map[string]bool, error) {
+	var found []string
+	err := db.Tx(ctx).SelectContext(ctx, &found, `SELECT storage_key FROM document WHERE storage_key = ANY($1)`, pq.Array(keys))
+	out := make(map[string]bool, len(found))
+	for _, k := range found {
+		out[k] = true
+	}
+	return out, err
+}

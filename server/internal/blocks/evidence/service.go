@@ -12,6 +12,8 @@ import (
 	"log/slog"
 	"os"
 	"slices"
+	"strings"
+	"time"
 
 	"github.com/disintegration/imaging"
 	"github.com/google/uuid"
@@ -372,7 +374,7 @@ func (w *PreviewWorker) Work(ctx context.Context, job *river.Job[PreviewArgs]) e
 		if err := jpeg.Encode(&out, small, &jpeg.Options{Quality: 75}); err != nil {
 			return err
 		}
-		key := d.StorageKey + ".preview.jpg"
+		key := d.StorageKey + previewSuffix
 		if err := w.Files.Put(ctx, key, bytes.NewReader(out.Bytes()), int64(out.Len()), "image/jpeg"); err != nil {
 			return err
 		}
@@ -390,4 +392,45 @@ func (s *Service) AddByVisitor(ctx context.Context, actor contract.Actor, in Add
 	}
 	in.SurveyID, in.Type = a.SurveyID, "SURVEY_PHOTO"
 	return s.Add(ctx, actor, in)
+}
+
+const (
+	sweepBatch    = 200
+	previewSuffix = ".preview.jpg"
+)
+
+func orphansOf(batch []files.Object, referenced map[string]bool, olderThan time.Time) []string {
+	var out []string
+	for _, o := range batch {
+		if o.Modified.Before(olderThan) && !referenced[strings.TrimSuffix(o.Key, previewSuffix)] {
+			out = append(out, o.Key)
+		}
+	}
+	return out
+}
+
+func (s *Service) SweepOrphans(ctx context.Context, school uuid.UUID, olderThan time.Time) (int, error) {
+	objects, err := s.files.List(ctx, school.String()+"/")
+	if err != nil {
+		return 0, err
+	}
+	removed := 0
+	for start := 0; start < len(objects); start += sweepBatch {
+		batch := objects[start:min(start+sweepBatch, len(objects))]
+		keys := make([]string, len(batch))
+		for i, o := range batch {
+			keys[i] = strings.TrimSuffix(o.Key, previewSuffix)
+		}
+		referenced, err := s.store.Referenced(ctx, keys)
+		if err != nil {
+			return removed, err
+		}
+		for _, key := range orphansOf(batch, referenced, olderThan) {
+			if err := s.files.Delete(ctx, key); err != nil {
+				return removed, err
+			}
+			removed++
+		}
+	}
+	return removed, nil
 }

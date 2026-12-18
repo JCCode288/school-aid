@@ -23,7 +23,7 @@
   --disabled: #e7dedf;
   --radius-control: 12px;
   --radius-card: 12px;
-  --font-app: "Lexend", Verdana, system-ui, sans-serif;
+  --font-app: "Lexend Variable", Verdana, system-ui, sans-serif;
   --scale: 1;
 
   --background: var(--surface);

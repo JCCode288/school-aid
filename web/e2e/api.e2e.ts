@@ -28,12 +28,10 @@ test("bad Excel data sent straight to the server is refused row by row", async (
       ],
     },
   });
-  if (res.ok()) {
-    const results = (await res.json()).items as { saved: boolean }[];
-    expect(results.length).toBe(3);
-    expect(results.every((r) => !r.saved)).toBeTruthy();
-  } else {
-    expect(res.status()).toBeGreaterThanOrEqual(400);
-    expect(res.status()).toBeLessThan(500);
-  }
-});
+  expect(res.ok()).toBeTruthy();
+  const results = ((await res.json()) as { items: { saved: boolean; code?: string; problems?: unknown[] }[] }).items;
+  expect(results).toHaveLength(3);
+  for (const r of results) {
+    expect(r.saved).toBe(false);
+    expect(r.code || r.problems?.length).toBeTruthy();
+  }});

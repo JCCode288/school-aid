@@ -44,3 +44,12 @@ test("an applicant cannot open the backoffice", async ({ page }) => {
   await page.goto("/antrean");
   await expect(page.getByRole("heading", { name: "Antrean" })).toHaveCount(0);
 });
+test("the app shell opens again without a network after one visit", async ({ page, context }) => {
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator("#login")).toBeVisible();
+  await context.setOffline(false);
+});

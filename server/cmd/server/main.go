@@ -109,6 +109,7 @@ func serve(ctx context.Context, cfg config.Config) error {
 		return err
 	}
 	app.serveStatic()
+	go app.maintain(ctx, pool)
 
 	srv := &http.Server{Addr: cfg.HTTPAddr, Handler: app.Server.Echo, ReadHeaderTimeout: 10 * time.Second}
 	go func() {

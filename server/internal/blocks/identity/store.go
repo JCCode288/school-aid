@@ -451,3 +451,11 @@ func (s *Store) StudentNIKHash(ctx context.Context, student uuid.UUID) ([]byte, 
 	err := tx(ctx).GetContext(ctx, &h, `SELECT nik_hmac FROM student WHERE id = $1`, student)
 	return h, err
 }
+
+func (s *Store) PurgeAttempts(ctx context.Context, before time.Time) (int64, error) {
+	res, err := tx(ctx).ExecContext(ctx, `DELETE FROM attempt WHERE window_start < $1`, before)
+	if err != nil {
+		return 0, err
+	}
+	return res.RowsAffected()
+}
