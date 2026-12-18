@@ -87,7 +87,7 @@ Prinsip yang dipegang:
 
 ## 4. Cara menjalankan aplikasi
 
-Kebutuhan: Docker (dengan Compose), Go 1.27, Node.js 24 dan PowerShell (atau `scripts/dev.sh` di macOS dan Linux). Python 3 dengan `openpyxl` hanya untuk membuat ulang data contoh.
+Kebutuhan: Docker (dengan Compose), Go 1.27, Node.js 24 dan PowerShell (atau `scripts/dev.sh` di macOS dan Linux, dengan tugas yang sama). Python 3 dengan `openpyxl` hanya untuk membuat ulang data contoh.
 
 ### Menjalankan server dengan data contoh (bisa sekarang)
 
@@ -110,6 +110,8 @@ Jika port 5432 diblokir di Windows, tambahkan `AID_DB_PORT=55432` ke `.env`.
 | Membuat ulang file OpenAPI dan tipe aplikasi | `.\scripts\dev.ps1 spec` |
 | Memeriksa format, `go vet`, build, dan file OpenAPI | `.\scripts\dev.ps1 check` |
 | Tes | `cd server && go test ./...` dan `cd web && npm test` |
+| Tes dari ujung ke ujung (Playwright, setelah `stack` dan `seed`) | `.\scripts\dev.ps1 e2e` |
+| Uji pemulihan cadangan (dump, pulihkan ke salinan, bandingkan jumlah baris) | `.\scripts\dev.ps1 drill` |
 | Menjalankan image seperti di server sekolah (http) | `.\scripts\dev.ps1 stack` |
 | Menjalankan di server sekolah | `docker compose --profile school up -d` |
 

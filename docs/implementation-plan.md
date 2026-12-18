@@ -51,7 +51,7 @@ Each library's version is pinned when it is added. Its current documentation is 
 | Map | **MapLibre GL JS** + **pmtiles** protocol; a PMTiles extract of the school's districts served by the Go server | One static file with HTTP Range requests; no tile server, and no request leaves the school | Without the file, the pin still shows on a plain background with its coordinates |
 | QR for TOTP setup | `qrcode` (renders the otpauth URI in the browser) | Tiny | The secret never leaves memory |
 | Installable app | **vite-plugin-pwa**, precache static files only | Installs from the browser | `/api` and `/files` are never cached; a new version asks to reload |
-| Styling | CSS Modules + CSS variables from the design canvas; Lexend served by our own server | No UI kit to fight; the design already has every component | No Google Fonts request from a family's phone |
+| Styling | Tailwind 4 with shadcn/ui (Radix) components; every colour, radius, size and density is a CSS variable in `web/src/theme/theme.css`; Lexend is bundled with the app | No UI kit to fight; the design already has every component | No Google Fonts request from a family's phone |
 | Dialogs | Native `<dialog>` | Focus trapping and Escape are built in | — |
 | Indonesian texts | In-house `shared/text/id.ts`, typed keys | Required by CLAUDE.md | Every error code has a message; a missing one fails `tsc` |
 | Formatting | In-house `shared/format.ts` on `Intl` | `Intl` gives "Rp 2.400.000" with a space and no WIB abbreviation; both need a small wrapper | `Rp2.400.000`, `18 Desember 2026`, `14.30 WIB/WITA/WIT`, `83,75` |
@@ -330,4 +330,14 @@ The server was built after this plan was written. These are the differences, and
 | Printed first-login codes | An assessor issues one code at a time | A printed list is an export |
 | Seed in Go inside `cmd/server` | Same, using the real services; fixtures in `seed/data` from `generate_fixtures.py` | The seed is also the first test of the whole flow |
 
-What is not built yet: the web app, the tests, typed routes for the OpenAPI file, and the clean-up job for old `attempt` rows.
+Added while finishing phase 1:
+
+| Plan | Built | Why |
+| --- | --- | --- |
+| CSS Modules for styling | Tailwind 4 and shadcn/ui; one theme file; `data-layout="phone"` and `"office"` set the sizes. No theme switcher in the app | One place to change the look in development; the app has one look, red maroon |
+| Client state: no global store | Unchanged: TanStack Query for the server, React context for the session. Zustand was tried for a theme switcher and removed with it | Nothing left worth a store |
+| Playwright with axe in the plan | `web/e2e` runs against the container stack (`dev.ps1 e2e` or `dev.sh e2e`): sign-in, queue, case, rights of every route for both roles, bad Excel straight to the server, axe on three pages, the app shell offline | The routes-by-roles and bad-Excel tests need the real server and database |
+| Orphan sweeper and attempt clean-up as River jobs | An hourly loop in `cmd/server/maintenance.go`, one transaction per school, calling `evidence.SweepOrphans` and `identity.PurgeAttempts` | Two small, idempotent tasks; no queue needed |
+| Service worker | `web/public/sw.js` keeps the app shell and hashed assets; it skips `/api` and `/tiles` | Private files must never sit in a cache the server does not control |
+
+What is not built yet: see "Not done yet" in the development plan (map file, retention job, the remaining store tests, the restore drill on the school's own server).
