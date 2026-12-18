@@ -35,8 +35,7 @@ function Read-DotEnv {
   $env:AID_OWNER_DATABASE_URL = "postgres://aid_owner:$($env:AID_OWNER_DB_PASSWORD)@localhost:$(Get-Port AID_DB_PORT 5432)/aid?sslmode=disable"
   $env:AID_S3_ENDPOINT = "http://localhost:$(Get-Port AID_S3_PORT 8333)"
   $env:AID_MASTER_KEY_FILE = Join-Path $Root "secrets\master.key"
-  $tiles = Join-Path $Root "deploy\tiles"
-  if (Test-Path (Join-Path $tiles "area.pmtiles")) { $env:AID_TILES_DIR = $tiles }
+
 }
 
 function Get-Port($name, $default) { $v = [Environment]::GetEnvironmentVariable($name); if ($v) { $v } else { $default } }

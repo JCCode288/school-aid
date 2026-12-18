@@ -92,14 +92,14 @@ export function StudentImport({ onDone }: { onDone: () => void }) {
           </p>
           {check.fileProblems.map((p) => <p key={p} className="mt-1 text-sm font-bold">{fileProblem(p)}</p>)}
           {rows.length > 0 && (
-            <table>
+            <div className="overflow-x-auto"><table>
               <thead><tr><th>Baris</th><th>Kolom</th><th>Masalah</th></tr></thead>
               <tbody>
                 {check.problems.slice(0, 200).map((p, i) => (
                   <tr key={i} className="bg-danger-bg"><td>{p.row}</td><td>{p.field}</td><td>{errorText(p.code) === errorText(undefined) ? p.code : errorText(p.code)}</td></tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
           {!blocked && (
             <>

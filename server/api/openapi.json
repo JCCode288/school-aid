@@ -1839,6 +1839,17 @@
         ],
         "type": "object"
       },
+      "LocationMapConfig": {
+        "properties": {
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "type": "object"
+      },
       "LocationPoint": {
         "properties": {
           "lat": {
@@ -5625,6 +5636,39 @@
         },
         "security": [],
         "x-public": true
+      }
+    },
+    "/map-config": {
+      "get": {
+        "operationId": "getMapConfig",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationMapConfig"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SIGNED_IN"
       }
     },
     "/me": {

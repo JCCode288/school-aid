@@ -30,7 +30,6 @@ load_env() {
   export AID_OWNER_DATABASE_URL="postgres://aid_owner:${AID_OWNER_DB_PASSWORD}@localhost:${AID_DB_PORT:-5432}/aid?sslmode=disable"
   export AID_S3_ENDPOINT="http://localhost:${AID_S3_PORT:-8333}"
   export AID_MASTER_KEY_FILE="$ROOT/secrets/master.key"
-  [ -f "$ROOT/deploy/tiles/area.pmtiles" ] && export AID_TILES_DIR="$ROOT/deploy/tiles"
   return 0
 }
 secret() { head -c 24 /dev/urandom | base64 | tr -d '+/=' | cut -c1-32; }

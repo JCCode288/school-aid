@@ -45,7 +45,7 @@ export function Approvals() {
       <h1>{t.office.approvals}</h1>
       {items.length === 0 && <p className="text-muted-foreground">Tidak ada usulan yang menunggu.</p>}
       {items.length > 0 && (
-        <table>
+        <div className="overflow-x-auto"><table>
           <thead><tr><th /><th>Usulan</th><th>Siswa</th><th>Skor</th><th>Kunjungan</th><th>Alasan</th><th>Diusulkan</th><th /></tr></thead>
           <tbody>
             {items.map((r) => (
@@ -61,7 +61,7 @@ export function Approvals() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       {chosen.length > 0 && (
         <div className="flex flex-wrap items-center gap-3" style={{ position: "sticky", bottom: 0, background: "#fff", padding: 12, borderTop: "1px solid var(--line)" }}>

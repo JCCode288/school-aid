@@ -11,7 +11,7 @@ This plan covers phase 1 only: the smallest version that runs one aid period fro
 | Evidence and captions | Albums, captions, quick captions, retakes, and a settings screen for new kinds, limits and captions | HEIC files, uploads that continue after a break |
 | Home visit | The form on the site, and the same form as an Excel file to download, fill in and upload | The site without a connection; visit days planned on a map |
 | Approval and rights | One step per action, with chosen approvers; two fixed roles, Applicant and Assessor, to pick from when adding a user | Several steps, minimum numbers; more roles, and a screen to change their rights; the tables are ready |
-| Map | A pin on a simple OpenStreetMap map | Google Maps and satellite views, map file on the server |
+| Map | A pin on a Google map; satellite view on the case page, both from one component | Road distance, village borders, area need |
 | Distance | Straight line from home to school | Road distance |
 | Form | Needs a connection; the draft is kept on the server | Filling in without a connection |
 | News for families | Status page | Email or WhatsApp notices |
@@ -61,7 +61,7 @@ The phase 1 path was run on these scripts with made-up data, from first registra
 - [x] Evidence: outside and inside albums, captions, quick captions, limits, optional SKTM
 - [x] File endpoint: the server checks the Authorization header and streams the file from storage; one shared component shows it
 - [x] Settings screen: add or switch off a kind of photo or file, and set its limit, caption rule and quick captions
-- [x] Location: ask for the position, pin on the map, village list, straight-line distance (until rea.pmtiles is added the map step takes typed coordinates)
+- [x] Location: ask for the position, pin on the map, village list, straight-line distance (Google Maps; typed coordinates when there is no key or no internet)
 - [x] Status page for the applicant
 - [ ] (not done: only desktop Chromium at phone size) Try it on cheap Android phones and an iPhone, and check which photo format each one sends
 
@@ -140,8 +140,8 @@ Found in a review on 18 December 2026 and closed on 19 December in script 9 ([Da
 | Trigger errors are English sentences | `platform/db/errors.go` matches the start of each message and the constraint names, and returns a code | Move to stable codes inside the triggers; a store test per code |
 | River has no `school_id` | River lives in its own schema `river`; a job carries its school and opens its own transaction as `aid_app` | — |
 | Where a small preview is kept | `document.preview_key`, made by a River job, 640 px JPEG; PDFs get none in phase 1 | — |
-| Map tiles | The server serves `deploy/tiles/` at `/tiles`; the folder README says how to make `area.pmtiles` | The file itself |
-| Tools not chosen | goose (migrations), excelize, pquerna/otp, shopspring/decimal, River with a pgx pool and a `database/sql` insert client. **The OpenAPI file is generated from the server's routes instead of from oapi-codegen** (see [Implementation plan](implementation-plan.md), "What changed while building") | openapi-typescript, SheetJS, MapLibre and PMTiles when the app is built |
+| Map | Google Maps JavaScript API loaded in the browser with `AID_GOOGLE_MAPS_KEY`; the key reaches the app only through `GET /map-config` after sign-in, and the content security policy allows Google only when a key is set. **Replaces the planned local PMTiles file** | Without a key, or without internet, the map step takes typed coordinates |
+| Tools not chosen | goose (migrations), excelize, pquerna/otp, shopspring/decimal, River with a pgx pool and a `database/sql` insert client. **The OpenAPI file is generated from the server's routes instead of from oapi-codegen** (see [Implementation plan](implementation-plan.md), "What changed while building") | openapi-typescript, SheetJS and Google Maps (replacing MapLibre and PMTiles) in the app |
 
 ## What is built (19 December 2026)
 
@@ -159,7 +159,7 @@ Found in a review on 18 December 2026 and closed on 19 December in script 9 ([Da
 
 Not done yet:
 
-- The map file `deploy/tiles/area.pmtiles`: it needs a real map extract of the school's area; the app falls back to typed coordinates until it is there.
+- Restrict the Google key in Google Cloud (HTTP referrers of the school domain and `localhost`, Maps JavaScript API only) before it is used outside development. No Map ID is set, so the classic marker is used.
 - The retention job (2 and 5 years): the periods are still marked as proposed in the architecture document, and deleting originals is the one exception to the append-only rule, so it waits for that decision.
 - One store test per refusal code beyond the append-only and keep-the-original ones, and the same restore drill on the school's own server with the sealed master key (milestone 6).
 - Separate applicant screens for consent, income, house status, house position and the step list are still folded into the family steps.

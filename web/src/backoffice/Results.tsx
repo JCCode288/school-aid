@@ -44,7 +44,7 @@ export function Results() {
         <Section title="Usulan hasil" aside={q && <span>Kuota terpakai: <strong>{q.approved + q.proposed_approve} dari {q.quota}</strong></span>}>
           {proposals.data.over_quota && <p className="mt-1 text-sm font-bold">Usulan diterima melebihi kuota. Periksa sebelum mengirim.</p>}
           <Field label="Alasan untuk semua yang dipilih" htmlFor="why"><input id="why" value={reason} onChange={(e) => setReason(e.target.value)} /></Field>
-          <table>
+          <div className="overflow-x-auto"><table>
             <thead><tr><th>Siswa</th><th>Skor</th><th>Saran</th><th>Kunjungan</th><th>Usulkan</th></tr></thead>
             <tbody>
               {(proposals.data.candidates ?? []).map((c) => (
@@ -61,7 +61,7 @@ export function Results() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           {chosen.length > 0 && (
             <div className="flex flex-wrap items-center gap-3" style={{ marginTop: 10 }}>
               <span className="flex-1">{chosen.length} dipilih, {wantApprove} diterima.</span>
@@ -82,14 +82,14 @@ export function Results() {
         )}
       >
         <ErrorBox error={error} />
-        <table>
+        <div className="overflow-x-auto"><table>
           <thead><tr><th>Siswa</th><th>Hasil</th><th>Alasan</th><th>Tanggal</th></tr></thead>
           <tbody>
             {list(results.data).map((r) => (
               <tr key={r.application_id}><td>{r.full_name}<br /><span className="text-muted-foreground">{r.class_name} · {r.student_no}</span></td><td>{r.result === "APPROVED" ? "Diterima" : "Tidak diterima"}</td><td>{r.reason}</td><td>{dateLong(r.decided_at, zone)}</td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         <p className="text-muted-foreground">File hanya berisi nomor induk, nama, kelas, hasil, alasan dan tanggal.</p>
       </Section>
     </>

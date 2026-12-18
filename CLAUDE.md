@@ -27,7 +27,7 @@ If a request contradicts the design, say so and ask before writing code. Update 
 | Database | PostgreSQL 16 with PostGIS |
 | Background jobs | River, stored in PostgreSQL |
 | Files | SeaweedFS through the S3 protocol |
-| App | React PWA, TypeScript, Vite, MapLibre, Tailwind 4 with shadcn/ui (Radix) components in `web/src/components/ui`, TanStack Query for server state |
+| App | React PWA, TypeScript, Vite, Google Maps JavaScript API, Tailwind 4 with shadcn/ui (Radix) components in `web/src/components/ui`, TanStack Query for server state |
 | API contract | OpenAPI, **generated from the server's routes** (`server spec`) into `server/api/openapi.json`; the TypeScript types are generated from that file. The server refuses to start when a route and the file disagree about its right |
 | Hosting | School server with Docker Compose; applicant app also on Firebase Hosting |
 
@@ -119,7 +119,7 @@ Prepared read-only views that cross modules (script 9): `case_queue` (the assess
 - The Excel form holds only the visits assigned to the person who downloads it, without scores or family card numbers. Each row carries the id of its visit. It never overwrites a recorded visit.
 - **Excel input is never trusted.** The browser reads the file with the shared `ExcelPreview` component, checks every cell, and shows declared and found side by side. The assessor must look at each visit and tick "Sudah saya periksa". Never add a "tick all" button for visits, and remove the tick when an answer changes. Only ticked visits are sent, as plain data to `POST /visits/checked`; the file itself is never sent to the server.
 - The browser check is help, not protection. The server repeats every check, and the database refuses an Excel visit without `checked_by` and `checked_at`. Keep a test that sends bad data straight to the server.
-- Never log names, addresses, exact positions, NIK or KK numbers. The results file holds only student number, name, class, result, reason and date, nothing more. Google Maps receives coordinates only.
+- Never log names, addresses, exact positions, NIK or KK numbers. The results file holds only student number, name, class, result, reason and date, nothing more. Google receives only the map area being viewed, the pin coordinates and the device address, never a name or other data. The key is the setting `AID_GOOGLE_MAPS_KEY` in `.env`, never in the repository; the browser gets it from `GET /map-config` after sign-in.
 - Every application gets a `household_id` from the database. Never set or change it in code; yearly charts depend on it.
 
 The database already enforces most of these. Do not work around a refusal; find out which rule it protects.

@@ -76,7 +76,7 @@ export function Case() {
                 <p>{home.address}{home.village_name ? `, ${home.village_name}` : ""}</p>
                 {home.lat != null && home.lon != null && (
                   <>
-                    <MapPin value={{ lat: home.lat, lon: home.lon }} readOnly />
+                    <MapPin value={{ lat: home.lat, lon: home.lon }} readOnly satellite />
                     <p><a href={mapsLink(home.lat, home.lon)} target="_blank" rel="noreferrer">Buka di Google Maps</a> <span className="text-muted-foreground">(hanya koordinat yang dikirim)</span></p>
                   </>
                 )}
@@ -97,14 +97,14 @@ export function Case() {
           </Section>
 
           <Section title="Keluarga">
-            <table>
+            <div className="overflow-x-auto"><table>
               <thead><tr><th>Nama</th><th>Hubungan</th><th>Pekerjaan</th><th>Penghasilan</th><th>Sekolah</th></tr></thead>
               <tbody>
                 {members.map((m, i) => (
                   <tr key={i}><td>{m.full_name}</td><td>{t.relation[m.relation]}</td><td>{t.employment[m.employment]}</td><td>{rupiah(m.monthly_income)}</td><td>{m.in_education ? "Ya" : ""}</td></tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             <p>Penghasilan orang tua: <strong>{rupiah(parentsIncome)}</strong> · {members.length} orang · Rumah: {a.housing ? t.housing[a.housing] : "—"} · Orang tua: {a.parent_status ? t.parentStatus[a.parent_status] : "—"} · KIP/PKH/KKS: {a.has_social_aid ? "Ya" : "Tidak"} · SKTM: {docs.some((d) => d.type === "SKTM" && !d.removed_at) ? "Ada" : "Tidak ada, dan tidak wajib"}</p>
             {a.consent && <p className="text-muted-foreground">Persetujuan oleh {a.consent.guardian_name} ({a.consent.relation}), teks {a.consent.text_version}{a.consent.allows_training ? ", foto boleh disimpan lebih lama" : ""}.</p>}
           </Section>
@@ -237,7 +237,7 @@ function ScorePanel({ id, panel, canOverride }: { id: string; panel: Schemas["Sc
         {a.is_overridden && <span className="text-muted-foreground"> (dihitung {decimal(a.system_score)})</span>}
       </p>
       <p>Saran sistem: <strong>{t.recommendation[a.final_recommendation]}</strong>. <span className="text-muted-foreground">Anda yang memutuskan. Batas kunjungan {decimal(panel.survey_threshold, 0)}, batas baca {decimal(panel.review_threshold, 0)}, rumus versi {panel.formula_version}.</span></p>
-      <table>
+      <div className="overflow-x-auto"><table>
         <thead><tr><th>Bagian</th><th>Nilai</th><th>Poin</th><th>Skor</th></tr></thead>
         <tbody>
           {(panel.scores ?? []).map((s) => (
@@ -249,7 +249,7 @@ function ScorePanel({ id, panel, canOverride }: { id: string; panel: Schemas["Sc
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <p className="text-muted-foreground">Jarak {decimal(panel.km_to_school, 1)} km dan kebutuhan wilayah {panel.area_need == null ? "—" : decimal(panel.area_need)} hanya petunjuk; belum diberi bobot.</p>
       {(panel.overrides ?? []).map((o) => (
         <p key={o.id} className="bg-tint rounded-card px-3 py-2.5 text-base">
@@ -284,7 +284,7 @@ function VisitResult({ visit }: { visit: Schemas["SurveyVisitRow"] }) {
         <>
           <p>Data keluarga sesuai: <strong>{visit.data_matches ? "Ya" : "Tidak"}</strong> · Hasil: <strong>{visit.recommendation === "ELIGIBLE" ? "Layak" : "Tidak layak"}</strong> · Diisi lewat {visit.filled_in === "EXCEL" ? "Excel" : "situs"}</p>
           {visit.findings && <p>{visit.findings}</p>}
-          <table><tbody>{Object.entries((visit.answers ?? {}) as Record<string, unknown>).map(([k, v]) => <tr key={k}><td>{k}</td><td>{String(v)}</td></tr>)}</tbody></table>
+          <div className="overflow-x-auto"><table><tbody>{Object.entries((visit.answers ?? {}) as Record<string, unknown>).map(([k, v]) => <tr key={k}><td>{k}</td><td>{String(v)}</td></tr>)}</tbody></table></div>
         </>
       )}
     </Section>

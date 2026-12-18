@@ -241,8 +241,8 @@ A building block does not know which step uses it. It could serve another school
 | **Functions** | `SaveReading`, `SetHome`, `Home`, `KmToSchool`, `Hints`, `LoadRegions` |
 | **Routes** | `GET/POST /applications/{id}/locations`, `GET /regions` |
 | **Screens** | One map component: the applicant places the pin, the assessor looks at it |
-| **Phase 1** | Phone position, a pin on a simple OpenStreetMap map, straight-line distance |
-| **Later** | Google Maps views, road distance, local map file, village borders, area need |
+| **Phase 1** | Phone position, a pin on a Google map (satellite on the case page), straight-line distance; typed coordinates without a key |
+| **Later** | Road distance, village borders, area need |
 | **Key tests** | A refused position is saved with its reason; swapped coordinates are refused |
 
 ### Approval

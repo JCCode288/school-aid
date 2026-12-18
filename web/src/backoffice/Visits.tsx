@@ -36,7 +36,7 @@ export function Visits() {
       {act.box}
       {preview && <Section title="Pratinjau data Excel"><VisitPreview onDone={() => void visits.refetch()} /></Section>}
       {visits.isLoading ? <Spinner /> : items.length === 0 ? <p className="text-muted-foreground">Tidak ada kunjungan yang menunggu.</p> : (
-        <table>
+        <div className="overflow-x-auto"><table>
           <thead><tr><th>Siswa</th><th>Alamat</th><th>Tanggal</th><th /></tr></thead>
           <tbody>
             {items.map((v) => (
@@ -48,7 +48,7 @@ export function Visits() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </>
   );

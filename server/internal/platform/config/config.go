@@ -20,7 +20,7 @@ type Config struct {
 	S3SecretKey      string
 	PublicOrigin     string
 	WebDir           string
-	TilesDir         string
+	GoogleMapsKey    string
 	AppVersion       string
 	SkipSecondFactor bool
 }
@@ -40,7 +40,7 @@ func Load() (Config, error) {
 		S3SecretKey:      os.Getenv("AID_S3_SECRET_KEY"),
 		PublicOrigin:     get("AID_PUBLIC_ORIGIN", "http://localhost:5173"),
 		WebDir:           os.Getenv("AID_WEB_DIR"),
-		TilesDir:         os.Getenv("AID_TILES_DIR"),
+		GoogleMapsKey:    os.Getenv("AID_GOOGLE_MAPS_KEY"),
 		AppVersion:       get("AID_APP_VERSION", "dev"),
 		SkipSecondFactor: os.Getenv("AID_DEV_SKIP_SECOND_FACTOR") == "true",
 	}

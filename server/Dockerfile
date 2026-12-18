@@ -20,7 +20,6 @@ WORKDIR /app
 COPY --from=server /out/server /app/server
 COPY --from=web /web/dist /app/web
 COPY server/seed/data /app/seed/data
-COPY deploy/tiles /app/tiles
 USER nonroot
 EXPOSE 8080
 ENTRYPOINT ["/app/server"]

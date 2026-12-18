@@ -35,3 +35,9 @@ test("bad Excel data sent straight to the server is refused row by row", async (
     expect(r.saved).toBe(false);
     expect(r.code || r.problems?.length).toBeTruthy();
   }});
+test("the map key is given only to a signed-in person", async ({ request }) => {
+  expect((await request.get("/api/map-config")).status()).toBe(401);
+  const res = await request.get("/api/map-config", { headers: { Authorization: `Bearer ${await token(request)}` } });
+  expect(res.ok()).toBeTruthy();
+  expect(Object.keys(await res.json())).toEqual(["key"]);
+});

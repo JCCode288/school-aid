@@ -70,7 +70,7 @@ function Users() {
       </Section>
       <Section title="Petugas">
         {users.isLoading ? <Spinner /> : (
-          <table>
+          <div className="overflow-x-auto"><table>
             <thead><tr><th>Nama</th><th>Pengguna</th><th>Peran</th><th>Dua langkah</th><th /></tr></thead>
             <tbody>
               {list(users.data).map((u) => (
@@ -84,7 +84,7 @@ function Users() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Section>
     </>
@@ -108,7 +108,7 @@ function Students() {
         <input aria-label="Cari siswa" placeholder="Cari nama atau NIS" value={q} onChange={(e) => setQ(e.target.value)} />
         {issued && <p className="bg-tint rounded-card px-3 py-2.5 text-base">Kode masuk pertama untuk {issued.name}: <strong style={{ fontSize: 22 }}>{issued.code}</strong> (sekali tampil, sampai {issued.until}). Berikan langsung kepada orang tua atau siswa.</p>}
         {act.box}
-        <table>
+        <div className="overflow-x-auto"><table>
           <thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>NIK</th><th>Kata sandi</th><th /></tr></thead>
           <tbody>
             {items.slice(0, 200).map((s) => (
@@ -118,7 +118,7 @@ function Students() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Section>
     </>
   );
@@ -156,7 +156,7 @@ function Periods() {
         {act.box}
       </Section>
       <Section title="Periode">
-        <table>
+        <div className="overflow-x-auto"><table>
           <thead><tr><th>Nama</th><th>Dibuka</th><th>Ditutup</th><th>Kuota</th><th>Kunjungan</th><th>Bukti wajib</th><th /></tr></thead>
           <tbody>
             {list(periods.data).map((p) => (
@@ -166,7 +166,7 @@ function Periods() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Section>
     </>
   );
@@ -198,7 +198,7 @@ function EvidenceKinds() {
         {act.box}
       </Section>
       <Section title="Jenis bukti">
-        <table>
+        <div className="overflow-x-auto"><table>
           <thead><tr><th>Kode</th><th>Nama</th><th>Jumlah</th><th>Keterangan</th><th>Aktif</th></tr></thead>
           <tbody>
             {list(kinds.data).map((k) => (
@@ -208,7 +208,7 @@ function EvidenceKinds() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Section>
     </>
   );
@@ -235,7 +235,7 @@ function Questions() {
         {act.box}
       </Section>
       <Section title="Pertanyaan">
-        <table>
+        <div className="overflow-x-auto"><table>
           <thead><tr><th>Kode</th><th>Pertanyaan</th><th>Jenis</th><th>Pilihan</th><th>Aktif</th></tr></thead>
           <tbody>
             {list(qs.data).map((q) => (
@@ -245,7 +245,7 @@ function Questions() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Section>
     </>
   );

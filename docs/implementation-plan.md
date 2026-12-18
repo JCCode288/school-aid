@@ -48,7 +48,7 @@ Each library's version is pinned when it is added. Its current documentation is 
 | Forms | **react-hook-form**, rules written once in `shared/rules.ts` | Handles one-question screens and dynamic survey questions with few re-renders | Server field errors are mapped onto fields with `setError` |
 | Routing | React Router, with lazy routes for the applicant and backoffice parts | A phone never downloads backoffice code, SheetJS or the visit form | Unknown route goes to a page in Indonesian |
 | Excel in | **SheetJS** from its CDN tarball (`xlsx-0.20.3`), parsed in a Web Worker | Reads values and formulas (`cell.f`), dates and hidden rows. The npm registry copy is stale at 0.18.5, so install from the CDN as its docs say | A large list does not freeze the page. Formulas, macros (`.xlsm`, `vbaraw`), unknown columns and extra sheets are flagged, never run |
-| Map | **MapLibre GL JS** + **pmtiles** protocol; a PMTiles extract of the school's districts served by the Go server | One static file with HTTP Range requests; no tile server, and no request leaves the school | Without the file, the pin still shows on a plain background with its coordinates |
+| Map | **Google Maps JavaScript API** through `@googlemaps/js-api-loader`; the key is a server setting delivered by `GET /map-config` | Building and hosting our own map file was too big a task for phase 1; Google also gives the assessor a satellite view | Without a key or without internet, the pin step shows typed coordinates. Google receives the map area being viewed and the device address, never a name or any other data |
 | QR for TOTP setup | `qrcode` (renders the otpauth URI in the browser) | Tiny | The secret never leaves memory |
 | Installable app | **vite-plugin-pwa**, precache static files only | Installs from the browser | `/api` and `/files` are never cached; a new version asks to reload |
 | Styling | Tailwind 4 with shadcn/ui (Radix) components; every colour, radius, size and density is a CSS variable in `web/src/theme/theme.css`; Lexend is bundled with the app | No UI kit to fight; the design already has every component | No Google Fonts request from a family's phone |
@@ -226,16 +226,16 @@ The checks are tested against the seed files `visit-form-agus.wibowo.xlsx` and `
 
 ### Map
 
-- `MapPin` registers the pmtiles protocol once and loads `/tiles/area.pmtiles` from our server.
+- `MapPin` loads Google Maps lazily after reading `/map-config`; a failed load or a missing key shows typed coordinates instead. The assessor's view is read-only, in satellite with the map-type switch.
 - The applicant drags the pin; the assessor's view is read-only.
 - Swapped or impossible coordinates are refused in `rules.ts` and again by the server.
-- The "Buka di Google Maps" link holds only the coordinates.
+- The "Buka di Google Maps" link holds only the coordinates. The content security policy names Google's domains only when a key is set.
 
 ### Accessibility and phones
 
 - Targets are at least 48 px, text at least 18 px on the applicant side, and the keyboard type matches the field (`inputmode=numeric` for NIK and money).
 - Playwright runs the applicant flow on a small Android viewport and an iPhone viewport, with axe checks on every screen.
-- The bundle budget for the applicant entry is 200 KB gzipped, checked in CI. MapLibre is loaded only on the map step.
+- The bundle budget for the applicant entry is 200 KB gzipped, checked in CI. The Google Maps script is loaded only on the map step.
 
 ## Edge cases and where they are handled
 
@@ -303,7 +303,7 @@ CI runs, in order:
 | --- | --- | --- |
 | 1 | `compose.yaml`, goose with scripts 1–9 and River, `platform/db` transaction middleware, `platform/crypto`, slog handler, config, error codes | OpenAPI skeleton with `x-permission`, generators for Go and TS, rights middleware and matrix test, import test, web skeleton (router, API client with renewal, `id.ts`, `format.ts`, UI kit from the design tokens), seed command reading `server/seed/data` |
 | 2 | Identity: setup, sign-in, sessions, TOTP, first-login code given by an assessor at the desk (no printed list, because that would be an export) | `ExcelPreview` with worker and reducer; student import; users and approvers screens; period screen |
-| 3 | Intake and its screens (NIK, household, housing, consent, review, send, withdraw, status page) | Evidence with uploads, previews, `SecureFile` and the settings screen; Location with `MapPin` and the PMTiles file |
+| 3 | Intake and its screens (NIK, household, housing, consent, review, send, withdraw, status page) | Evidence with uploads, previews, `SecureFile` and the settings screen; Location with `MapPin` on Google Maps |
 | 4 | Scoring, formula command and approval, overrides | Queue view (script 10), queue and case pages, Review with identity confirmation |
 | 5 | Approval, Decision, results file, reopening | Survey on the site and in Excel, random visits, Insight numbers |
 | 6 | Server hardening, backup and restore drill | Trial with one class, fixes |
@@ -314,7 +314,7 @@ Each milestone ends with its "Done when" from the development plan, shown in a P
 
 - Whether the school's internet provider gives a public address, or an outbound tunnel is needed (affects milestone 6 only).
 - How a parent agrees: on the child's phone, as designed now, or on a signed paper form that is uploaded.
-- The source of the PMTiles extract (a Protomaps daily build is the default) and its update rhythm: once a year is enough for a pin map.
+- Which Google Cloud project owns the key, who pays if usage ever passes the free allowance, and the HTTP referrers it is restricted to.
 
 ## What changed while building (19 December 2026)
 

@@ -355,11 +355,11 @@ The home position is evidence for the assessor and a source of maps. It does not
 **Checking the place on Google Maps.** Each case page has two ways to check a pin:
 
 - **Open in Google Maps** shows the pin, the satellite view or Street View in a new tab. These are [plain links that need no key and cost nothing](https://developers.google.com/maps/documentation/urls/get-started).
-- **A satellite panel inside the page** uses Google’s Embed service, which is [free without a request limit but needs a key](https://developers.google.com/maps/documentation/embed/usage-and-billing). The school can switch it off.
+- **A satellite map inside the page** uses the Maps JavaScript API with the school's key (`AID_GOOGLE_MAPS_KEY`). Leaving the key empty switches it off, and the page then shows only the coordinates.
 
 The satellite view is the same kind of picture Google Earth shows, so a separate Earth connection is not needed. The assessor then records the place as right, unclear or wrong, and that answer is saved as a check.
 
-Google receives only the coordinates, never a name, and only when an assessor opens the view. It needs an internet connection at the school; without one, the case page still shows the pin on a local map stored on the server.
+The same map component lets a family place the pin on their phone. Google then receives the map area being viewed and the device's internet address, never a name, NIK or any other data. The consent wording says so. It needs an internet connection; without one, the pin step takes typed coordinates.
 
 **How distance is measured.** The server measures a straight line from home to school, with no outside map service. Where the road is much longer, for example around a river, an assessor can enter the road distance and that figure is shown. Home means where the student lives during term.
 
@@ -785,7 +785,7 @@ Moving to the cloud changes where the programs run, not the programs. The Go ser
 | Database | PostgreSQL 16 or newer, with PostGIS | Strong constraints, and map queries without a second database |
 | Background jobs | [River](https://github.com/riverqueue/river) | A Go job queue that lives in PostgreSQL, so no extra server |
 | Files | [SeaweedFS](https://github.com/seaweedfs/seaweedfs), later a cloud S3 service | Open source, runs on one server and speaks the S3 protocol |
-| Maps | MapLibre with a local OpenStreetMap file, plus Google Maps views | The local map works without internet; Google adds the satellite view |
+| Maps | Google Maps JavaScript API in the browser; the key is a server setting | Building and hosting a local map file was too big a task; Google gives the satellite view as well |
 | Deployment | Docker Compose behind Caddy | One command to deploy; HTTPS certificates renew themselves |
 | Analytics, later | Python | Best library support for statistics and learning |
 

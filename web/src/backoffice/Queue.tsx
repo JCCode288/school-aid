@@ -45,7 +45,7 @@ export function Queue() {
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
         <input type="search" aria-label={t.office.search} placeholder={t.office.search} defaultValue={q} onKeyDown={(e) => e.key === "Enter" && set("q", e.currentTarget.value)} className="min-w-0 flex-1 basis-60" />
         <select value={sort} onChange={(e) => set("sort", e.target.value)} aria-label="Urutan">
           <option value="score">{t.office.sortScore}</option>

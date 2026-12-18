@@ -28,7 +28,7 @@ Data dipakai untuk menilai apakah anak Anda menerima bantuan biaya sekolah, dan 
 NIK disimpan dalam bentuk tersandi. Petugas hanya melihat 4 angka terakhir. NIK lengkap hanya dibuka jika perlu, dengan alasan yang dicatat.
 
 4. Siapa yang dapat melihat data
-Hanya petugas sekolah yang ditunjuk untuk program bantuan, dan penyetuju yang ditunjuk sekolah. Setiap kali petugas membuka data, hal itu dicatat. Data tidak dijual dan tidak diberikan kepada pihak lain. Untuk memeriksa letak rumah di peta, petugas dapat membuka Google Maps; yang dikirim ke Google hanya titik koordinat, tanpa nama atau data lain.
+Hanya petugas sekolah yang ditunjuk untuk program bantuan, dan penyetuju yang ditunjuk sekolah. Setiap kali petugas membuka data, hal itu dicatat. Data tidak dijual dan tidak diberikan kepada pihak lain. Peta letak rumah dimuat dari Google, baik di HP Anda saat menandai letak rumah maupun saat petugas memeriksanya. Google menerima bagian peta yang sedang dilihat dan alamat internet perangkat, tanpa nama, NIK, atau data lain.
 
 5. Bagaimana keputusan dibuat
 Sistem menghitung skor dari data yang Anda isi. Skor hanya membantu. Keputusan diambil oleh petugas sekolah dan disetujui oleh penyetuju. Tidak ada siswa yang ditolak oleh sistem saja. Jika anak Anda tidak diterima, Anda akan melihat alasannya dan boleh membicarakannya dengan sekolah.

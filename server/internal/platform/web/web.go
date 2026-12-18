@@ -50,7 +50,18 @@ type Server struct {
 	routes   []Route
 }
 
-func New(pool *db.Pool, tokens *Tokens, sessions Sessions) *Server {
+const baseCSP = "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'"
+
+const mapsCSP = "default-src 'self'; script-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.google.com blob:; " +
+	"img-src 'self' blob: data: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com; " +
+	"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; worker-src 'self' blob:; " +
+	"connect-src 'self' https://*.googleapis.com https://*.google.com https://*.gstatic.com data: blob:; frame-src https://*.google.com; frame-ancestors 'none'"
+
+func New(pool *db.Pool, tokens *Tokens, sessions Sessions, mapsEnabled bool) *Server {
+	policy := baseCSP
+	if mapsEnabled {
+		policy = mapsCSP
+	}
 	e := echo.New()
 	e.HideBanner, e.HidePort = true, true
 	e.IPExtractor = echo.ExtractIPFromXFFHeader(echo.TrustLoopback(true), echo.TrustPrivateNet(true))
@@ -61,7 +72,7 @@ func New(pool *db.Pool, tokens *Tokens, sessions Sessions) *Server {
 	e.Use(middleware.SecureWithConfig(middleware.SecureConfig{
 		XSSProtection: "0", ContentTypeNosniff: "nosniff", XFrameOptions: "DENY",
 		ReferrerPolicy: "no-referrer", HSTSMaxAge: 31536000,
-		ContentSecurityPolicy: "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'",
+		ContentSecurityPolicy: policy,
 	}))
 	return &Server{Echo: e, pool: pool, tokens: tokens, sessions: sessions, mounted: map[string]string{}}
 }

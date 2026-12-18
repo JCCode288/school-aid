@@ -6,12 +6,16 @@ import (
 	"schoolaid/internal/platform/web"
 )
 
-type Handler struct{ svc *Service }
+type Handler struct {
+	svc     *Service
+	mapsKey string
+}
 
-func NewHandler(svc *Service) *Handler { return &Handler{svc: svc} }
+func NewHandler(svc *Service, mapsKey string) *Handler { return &Handler{svc: svc, mapsKey: mapsKey} }
 
 func (h *Handler) Routes() []web.Route {
 	return []web.Route{
+		{Method: "GET", Path: "/map-config", Right: web.SignedIn, Handle: h.mapConfig},
 		{Method: "GET", Path: "/regions", Right: "APPLICATION_READ", Handle: h.regions},
 		{Method: "GET", Path: "/villages", Right: "APPLICATION_READ", Handle: h.villages},
 		{Method: "POST", Path: "/applications/{id}/readings", Right: "APPLICATION_FILL", Handle: h.reading},
@@ -21,6 +25,10 @@ func (h *Handler) Routes() []web.Route {
 		{Method: "PUT", Path: "/applications/{id}/visit-home", Right: "VISIT_RECORD", Handle: h.visitHome},
 		{Method: "PUT", Path: "/applications/{id}/route-km", Right: "CASE_CHECK", Handle: h.routeKm},
 	}
+}
+
+func (h *Handler) mapConfig(c echo.Context) error {
+	return web.OK(c, MapConfig{Key: h.mapsKey})
 }
 
 func (h *Handler) regions(c echo.Context) error {

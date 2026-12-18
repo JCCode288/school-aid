@@ -148,6 +148,6 @@ Desain layar dapat dibuka lewat tautan di tabel dokumen di atas.
 
 | Rilis | Pengembangan |
 | --- | --- |
-| 2 | Mengisi formulir dan kunjungan tanpa sinyal; unggahan yang dilanjutkan; pemberitahuan lewat email atau WhatsApp; tampilan satelit Google; jarak jalan; rencana kunjungan di peta; editor rumus dengan pratinjau; alur persetujuan bertingkat; peran tambahan, misalnya kepala sekolah yang hanya membaca; aplikasi keluarga di Firebase Hosting |
+| 2 | Mengisi formulir dan kunjungan tanpa sinyal; unggahan yang dilanjutkan; pemberitahuan lewat email atau WhatsApp; jarak jalan; rencana kunjungan di peta; editor rumus dengan pratinjau; alur persetujuan bertingkat; peran tambahan, misalnya kepala sekolah yang hanya membaca; aplikasi keluarga di Firebase Hosting |
 | 3 | Grafik perkembangan rumah tangga dan wilayah dari tahun ke tahun; peta kebutuhan per desa; saran dari kasus serupa di masa lalu, hanya ditampilkan jika terbukti lebih baik dari rumus saja |
 | Nanti | Pemeriksaan foto dan SKTM otomatis, mulai sebagai bantuan di samping petugas; banyak sekolah di cloud, dengan tabel dibagi per sekolah; analitik dengan Python |

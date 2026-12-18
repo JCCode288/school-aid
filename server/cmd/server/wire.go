@@ -75,12 +75,12 @@ func Build(ctx context.Context, cfg config.Config, pool *db.Pool, master *crypto
 	a.Flow = caseflow.New(a.Intake, formParts{a.Evidence, a.Intake}, a.Scoring, a.Bus, clock, cfg.AppVersion,
 		a.Scoring, a.Review, a.Survey, a.Decision)
 
-	a.Server = web.New(pool, a.Tokens, a.Identity)
+	a.Server = web.New(pool, a.Tokens, a.Identity, cfg.GoogleMapsKey != "")
 	a.Server.Mount(identity.NewHandler(a.Identity, cfg.SecureCookies()).Routes()...)
 	a.Server.Mount(caseflow.NewHandler(a.Flow).Routes()...)
 	a.Server.Mount(intake.NewHandler(a.Intake).Routes()...)
 	a.Server.Mount(evidence.NewHandler(a.Evidence).Routes()...)
-	a.Server.Mount(location.NewHandler(a.Location).Routes()...)
+	a.Server.Mount(location.NewHandler(a.Location, cfg.GoogleMapsKey).Routes()...)
 	a.Server.Mount(approval.NewHandler(a.Approval).Routes()...)
 	a.Server.Mount(scoring.NewHandler(a.Scoring).Routes()...)
 	a.Server.Mount(review.NewHandler(a.Review).Routes()...)

@@ -202,6 +202,7 @@ func routeTypes() map[string]web.RouteType {
 		"POST /applications/{id}/readings":         {In: location.ReadingInput{}, Out: idOut{}, Created: true},
 		"PUT /applications/{id}/home":              {In: location.HomeInput{}},
 		"GET /applications/{id}/location":          {Out: location.View{}},
+		"GET /map-config":                          {Out: location.MapConfig{}},
 		"POST /applications/{id}/visit-readings":   {In: location.ReadingInput{}, Out: idOut{}, Created: true},
 		"PUT /applications/{id}/visit-home":        {In: location.HomeInput{}},
 		"PUT /applications/{id}/route-km":          {In: routeKmIn{}},

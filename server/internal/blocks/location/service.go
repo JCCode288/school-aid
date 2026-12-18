@@ -84,6 +84,10 @@ func (s *Service) SetRouteKm(ctx context.Context, actor contract.Actor, app uuid
 	return s.store.SetRouteKm(ctx, app, km)
 }
 
+type MapConfig struct {
+	Key string `json:"key"`
+}
+
 type View struct {
 	Homes    []Home      `json:"homes"`
 	Check    *Check      `json:"check"`

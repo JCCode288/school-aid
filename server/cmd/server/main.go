@@ -127,9 +127,6 @@ func serve(ctx context.Context, cfg config.Config) error {
 
 func (a *App) serveStatic() {
 	e := a.Server.Echo
-	if a.cfg.TilesDir != "" {
-		e.Static("/tiles", a.cfg.TilesDir)
-	}
 	if a.cfg.WebDir == "" {
 		return
 	}
