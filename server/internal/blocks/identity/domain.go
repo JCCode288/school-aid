@@ -1,4 +1,3 @@
-// Package identity owns the school, its people, their rights, its students and its encryption keys.
 package identity
 
 import (
@@ -48,7 +47,6 @@ func CheckPassword(p string) error {
 var common = map[string]bool{"12345678": true, "password": true, "123456789": true, "qwertyui": true,
 	"11111111": true, "sandi123": true, "rahasia1": true, "bismillah": true, "indonesia": true}
 
-// First sign-in codes avoid letters that look alike on paper or a screen.
 const codeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 func FirstCode(random []byte) string {
@@ -67,7 +65,6 @@ func NormalizeCode(s string) string {
 
 var nikPattern = regexp.MustCompile(`^\d{16}$`)
 
-// CleanNIK removes spaces and dots; a NIK is 16 digits.
 func CleanNIK(s string) (string, error) {
 	n := strings.NewReplacer(" ", "", ".", "", "-", "").Replace(strings.TrimSpace(s))
 	if !nikPattern.MatchString(n) {
@@ -76,7 +73,6 @@ func CleanNIK(s string) (string, error) {
 	return n, nil
 }
 
-// CleanKK applies the same rule to the family card number.
 func CleanKK(s string) (string, error) {
 	n := strings.NewReplacer(" ", "", ".", "", "-", "").Replace(strings.TrimSpace(s))
 	if !nikPattern.MatchString(n) {
@@ -93,7 +89,6 @@ type StudentRow struct {
 	NIK       *string `json:"nik"`
 }
 
-// CheckStudents names every bad row; the list is loaded only when there are none.
 func CheckStudents(rows []StudentRow, today time.Time) []contract.RowProblem {
 	var problems []contract.RowProblem
 	seenNo := map[string]int{}

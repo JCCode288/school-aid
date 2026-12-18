@@ -1,4 +1,3 @@
-// Package config reads the server's settings from the environment.
 package config
 
 import (
@@ -8,11 +7,11 @@ import (
 )
 
 type Config struct {
-	Env              string // dev, school or test
+	Env              string
 	HTTPAddr         string
-	DatabaseURL      string // the server's login, aid_server
-	OwnerDatabaseURL string // the owner login, used only to migrate
-	ServerDBPassword string // set on aid_server by the migrate command
+	DatabaseURL      string
+	OwnerDatabaseURL string
+	ServerDBPassword string
 	MasterKeyFile    string
 	S3Endpoint       string
 	S3Region         string
@@ -23,7 +22,7 @@ type Config struct {
 	WebDir           string
 	TilesDir         string
 	AppVersion       string
-	SkipSecondFactor bool // development only
+	SkipSecondFactor bool
 }
 
 func Load() (Config, error) {

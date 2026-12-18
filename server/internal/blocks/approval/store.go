@@ -114,7 +114,6 @@ func (Store) Workflows(ctx context.Context) ([]Workflow, error) {
 	return ws, nil
 }
 
-// NewVersion replaces the active workflow of an action: a used workflow is never edited.
 func (Store) NewVersion(ctx context.Context, action string, approvers []uuid.UUID, allowOwn bool) error {
 	t := db.Tx(ctx)
 	var next int
@@ -142,7 +141,6 @@ func (Store) NewVersion(ctx context.Context, action string, approvers []uuid.UUI
 	return nil
 }
 
-// ActiveAssessors counts people who can check cases now; with one, the workflow must let them approve their own.
 func (Store) ActiveAssessors(ctx context.Context) (int, error) {
 	var n int
 	err := db.Tx(ctx).GetContext(ctx, &n, `SELECT count(DISTINCT user_id) FROM user_right WHERE permission = 'CASE_CHECK'`)

@@ -377,7 +377,6 @@ func (s *Store) SetRoles(ctx context.Context, user uuid.UUID, roles []string) er
 	return nil
 }
 
-// OtherActiveAssessors counts who else can still manage the school.
 func (s *Store) OtherActiveAssessors(ctx context.Context, user uuid.UUID) (int, error) {
 	var n int
 	err := tx(ctx).GetContext(ctx, &n, `SELECT count(DISTINCT a.id) FROM user_account a

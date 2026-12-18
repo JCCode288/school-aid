@@ -12,7 +12,6 @@ import (
 	"schoolaid/internal/contract"
 )
 
-// Bind reads a JSON body strictly: unknown fields are refused.
 func Bind(c echo.Context, v any) error {
 	dec := json.NewDecoder(c.Request().Body)
 	dec.DisallowUnknownFields()
@@ -48,7 +47,6 @@ func Created(c echo.Context, v any) error { return c.JSON(http.StatusCreated, v)
 
 func NoContent(c echo.Context) error { return c.NoContent(http.StatusNoContent) }
 
-// Excel sends a generated workbook; the caller has already written its history row.
 func Excel(c echo.Context, name string, body []byte) error {
 	c.Response().Header().Set("Content-Disposition", `attachment; filename="`+name+`"`)
 	return c.Blob(http.StatusOK, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", body)

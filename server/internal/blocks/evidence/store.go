@@ -119,7 +119,6 @@ func (Store) Document(ctx context.Context, id uuid.UUID) (Document, error) {
 	return d, err
 }
 
-// LiveCounts counts photos still in each album, the latest take only.
 func (Store) LiveCounts(ctx context.Context, app uuid.UUID, survey *uuid.UUID) (map[string]int, error) {
 	var rows []struct {
 		Type  string `db:"type"`

@@ -130,7 +130,6 @@ func (Store) SetNIK(ctx context.Context, app uuid.UUID, n *contract.SealedNIK) e
 	return err
 }
 
-// NIKSentElsewhere is the helping check; the unique index one_nik_per_period_idx decides.
 func (Store) NIKSentElsewhere(ctx context.Context, app, period uuid.UUID, hmac []byte) (bool, error) {
 	var used bool
 	err := db.Tx(ctx).GetContext(ctx, &used, `SELECT EXISTS (SELECT 1 FROM application WHERE period_id = $1

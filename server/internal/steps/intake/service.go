@@ -10,7 +10,6 @@ import (
 	"schoolaid/internal/contract"
 )
 
-// Identity is what Intake needs from the identity block.
 type Identity interface {
 	StudentOf(ctx context.Context, user uuid.UUID) (StudentRef, error)
 	SealNIK(ctx context.Context, nik string, place contract.NIKPlace) (contract.SealedNIK, error)
@@ -46,7 +45,6 @@ func (s *Service) addDefaultConsent(ctx context.Context) error {
 		Summary: strings.TrimSpace(parts[1]), Body: strings.TrimSpace(parts[2])}, nil)
 }
 
-// CheckReach answers "not found" for a record outside the person's reach.
 func (s *Service) CheckReach(ctx context.Context, actor contract.Actor, right string, app uuid.UUID) error {
 	_, err := s.visible(ctx, actor, right, app)
 	return err
@@ -84,8 +82,6 @@ func (s *Service) editable(ctx context.Context, actor contract.Actor, id uuid.UU
 	return a, nil
 }
 
-// ---------- starting and reading ----------
-
 func (s *Service) StartDraft(ctx context.Context, actor contract.Actor, period, id uuid.UUID) (uuid.UUID, error) {
 	st, err := s.ids.StudentOf(ctx, actor.UserID)
 	if err != nil {
@@ -93,7 +89,7 @@ func (s *Service) StartDraft(ctx context.Context, actor contract.Actor, period, 
 	}
 	if existing, err := s.store.Get(ctx, id); err == nil {
 		if existing.StudentID == st.ID && existing.PeriodID == period {
-			return id, nil // the same request sent twice
+			return id, nil
 		}
 		return uuid.Nil, contract.Conflict("id_reused")
 	}
@@ -142,8 +138,6 @@ func (s *Service) Get(ctx context.Context, actor contract.Actor, id uuid.UUID) (
 	return s.view(ctx, a)
 }
 
-// ---------- saving the draft ----------
-
 type SaveInput struct {
 	LockVersion  int       `json:"lock_version"`
 	Housing      *string   `json:"housing"`
@@ -184,8 +178,6 @@ func (s *Service) Save(ctx context.Context, actor contract.Actor, id uuid.UUID, 
 	return s.store.Update(ctx, id, in.LockVersion, ch)
 }
 
-// ---------- NIK ----------
-
 type NIKAnswer struct {
 	UsedInPeriod bool   `json:"used_in_period"`
 	Last4        string `json:"last4,omitempty"`
@@ -209,7 +201,6 @@ func (s *Service) CheckNIK(ctx context.Context, actor contract.Actor, id uuid.UU
 	return NIKAnswer{UsedInPeriod: used}, err
 }
 
-// SetNIK keeps the NIK the family typed; an empty value is allowed.
 func (s *Service) SetNIK(ctx context.Context, actor contract.Actor, id uuid.UUID, nik *string) (NIKAnswer, error) {
 	a, err := s.editable(ctx, actor, id)
 	if err != nil {
@@ -218,7 +209,6 @@ func (s *Service) SetNIK(ctx context.Context, actor contract.Actor, id uuid.UUID
 	return s.storeNIK(ctx, a, nik)
 }
 
-// SetNIKByStaff lets an assessor add the NIK when the family shows a card.
 func (s *Service) SetNIKByStaff(ctx context.Context, actor contract.Actor, id uuid.UUID, nik string, reason string) (NIKAnswer, error) {
 	if err := CheckReason(reason); err != nil {
 		return NIKAnswer{}, err
@@ -252,7 +242,6 @@ func (s *Service) storeNIK(ctx context.Context, a Application, nik *string) (NIK
 	return NIKAnswer{UsedInPeriod: used, Last4: sealed.Last4}, s.store.SetNIK(ctx, a.ID, &sealed)
 }
 
-// OpenNIK shows a full NIK to a staff member with a reason, and writes a VIEW row.
 func (s *Service) OpenNIK(ctx context.Context, actor contract.Actor, id uuid.UUID, reason string) (string, error) {
 	if err := CheckReason(reason); err != nil {
 		return "", err
@@ -270,8 +259,6 @@ func (s *Service) OpenNIK(ctx context.Context, actor contract.Actor, id uuid.UUI
 	}
 	return nik, s.bus.Publish(ctx, contract.Noted{ApplicationID: id, ActorID: actor.UserID, Action: "VIEW", Reason: "NIK dibuka: " + reason})
 }
-
-// ---------- consent, send, withdraw ----------
 
 type ConsentInput struct {
 	GuardianName   string `json:"guardian_name"`
@@ -301,7 +288,6 @@ func (s *Service) GiveConsent(ctx context.Context, actor contract.Actor, id uuid
 		Relation: strings.TrimSpace(in.Relation), TextVersion: in.TextVersion, AllowsTraining: in.AllowsTraining})
 }
 
-// Send checks the form and keeps a copy of it as sent. Case flow then changes the status.
 func (s *Service) Send(ctx context.Context, actor contract.Actor, id uuid.UUID, appVersion string) error {
 	a, err := s.editable(ctx, actor, id)
 	if err != nil {
@@ -331,8 +317,6 @@ func (s *Service) Withdraw(ctx context.Context, actor contract.Actor, id uuid.UU
 	}
 	return s.store.WithdrawConsent(ctx, id)
 }
-
-// ---------- for Case flow and the steps ----------
 
 func (s *Service) Case(ctx context.Context, id uuid.UUID) (contract.Case, error) {
 	a, err := s.store.Get(ctx, id)
@@ -377,7 +361,6 @@ func (s *Service) AddConsentText(ctx context.Context, actor contract.Actor, t Co
 		Detail: map[string]any{"version": t.Version}})
 }
 
-// HouseholdOf gives the declared household, for the case page and the visit form.
 func (s *Service) HouseholdOf(ctx context.Context, id uuid.UUID) ([]Member, error) {
 	return s.store.Household(ctx, id)
 }

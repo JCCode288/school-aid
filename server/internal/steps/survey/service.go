@@ -13,7 +13,6 @@ import (
 	"schoolaid/internal/platform/sheets"
 )
 
-// Location gives the address the family gave, for the visit list and the form.
 type Location interface {
 	Address(ctx context.Context, app uuid.UUID) (address, village string, err error)
 }
@@ -32,10 +31,7 @@ func NewService(location Location, bus contract.Bus, now contract.Clock) *Servic
 func (s *Service) Name() string                { return "survey" }
 func (s *Service) Needed(c contract.Case) bool { return c.SurveyRule != "NONE" }
 
-// Start waits for an assessor to choose who visits; nothing happens by itself.
 func (s *Service) Start(context.Context, contract.Case) error { return nil }
-
-// ---------- questions ----------
 
 func (s *Service) Questions(ctx context.Context, all bool) ([]Question, error) {
 	return s.store.Questions(ctx, all)
@@ -54,8 +50,6 @@ func (s *Service) SaveQuestion(ctx context.Context, actor contract.Actor, q Ques
 	return s.bus.Publish(ctx, contract.SchoolNoted{ActorID: actor.UserID, Action: "SETTING", Subject: "survey_question.save",
 		Detail: map[string]any{"code": q.Code, "is_active": q.IsActive}})
 }
-
-// ---------- who visits ----------
 
 type AssignInput struct {
 	ID           *uuid.UUID `json:"id"`
@@ -85,7 +79,6 @@ func (s *Service) Assign(ctx context.Context, actor contract.Actor, app uuid.UUI
 	return s.store.Assign(ctx, id, app, a.Round, in.SurveyorID, day, "RECOMMENDED")
 }
 
-// AssignRandomCheck sends one chosen family a visit outside the recommendation, as PickRandom does.
 func (s *Service) AssignRandomCheck(ctx context.Context, id, app, surveyor uuid.UUID, day time.Time) error {
 	a, err := s.store.Access(ctx, app)
 	if err != nil {
@@ -101,7 +94,6 @@ type RandomInput struct {
 	ScheduleOn string      `json:"scheduled_for"`
 }
 
-// PickRandom chooses low-scoring families for a visit, so families missed by the score can be found.
 func (s *Service) PickRandom(ctx context.Context, actor contract.Actor, in RandomInput) (int, error) {
 	if in.Count <= 0 || in.Count > 100 {
 		in.Count = 10
@@ -129,8 +121,6 @@ func (s *Service) PickRandom(ctx context.Context, actor contract.Actor, in Rando
 	}
 	return n, nil
 }
-
-// ---------- the visit ----------
 
 func mine(actor contract.Actor) *uuid.UUID {
 	if actor.Reach("VISIT_RECORD") == contract.ReachSchool {
@@ -187,7 +177,6 @@ func (s *Service) Visit(ctx context.Context, actor contract.Actor, id uuid.UUID)
 	return VisitPage{Visit: vs[0], Questions: qs}, err
 }
 
-// VisitOf gives the visit of the current round, for the case page.
 func (s *Service) VisitOf(ctx context.Context, app uuid.UUID) (*VisitRow, error) {
 	a, err := s.store.Access(ctx, app)
 	if err != nil {
@@ -196,7 +185,6 @@ func (s *Service) VisitOf(ctx context.Context, app uuid.UUID) (*VisitRow, error)
 	return s.store.VisitOf(ctx, app, a.Round)
 }
 
-// Record saves a visit filled in on the site; a correction is allowed there until the decision.
 func (s *Service) Record(ctx context.Context, actor contract.Actor, id uuid.UUID, in Visit) error {
 	v, err := s.visit(ctx, actor, id)
 	if err != nil {
@@ -232,14 +220,11 @@ func (s *Service) save(ctx context.Context, actor contract.Actor, v VisitRow, in
 		return err
 	}
 	if a.Status != "SURVEY" {
-		return nil // a random check after the decision does not move the case
+		return nil
 	}
 	return s.bus.Publish(ctx, contract.StepFinished{CaseID: v.ApplicationID, ActorID: actor.UserID, Step: "survey", Outcome: "visited"})
 }
 
-// ---------- the Excel way ----------
-
-// FormFile is the home visit form with the visits assigned to the person who downloads it, and nothing else.
 func (s *Service) FormFile(ctx context.Context, actor contract.Actor) ([]byte, error) {
 	vs, err := s.store.Visits(ctx, &actor.UserID, true)
 	if err != nil {
@@ -311,8 +296,6 @@ type CheckedResult struct {
 	Problems []contract.RowProblem `json:"problems,omitempty"`
 }
 
-// RecordChecked saves the visits the assessor looked at and ticked. Every check runs again here;
-// each visit stands alone, so one refusal does not undo the others.
 func (s *Service) RecordChecked(ctx context.Context, actor contract.Actor, items []CheckedVisit) ([]CheckedResult, error) {
 	out := make([]CheckedResult, 0, len(items))
 	saved := 0

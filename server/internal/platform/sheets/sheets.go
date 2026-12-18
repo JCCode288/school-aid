@@ -1,4 +1,3 @@
-// Package sheets writes Excel files. The server never reads one: files are read in the browser.
 package sheets
 
 import (
@@ -11,9 +10,9 @@ import (
 
 type Column struct {
 	Label   string
-	Code    string   // written in a hidden second row when the sheet has codes
-	Text    bool     // keep as text, so Excel does not turn a NIS into a number
-	Choices []string // drop-down list
+	Code    string
+	Text    bool
+	Choices []string
 	Width   float64
 }
 
@@ -86,7 +85,6 @@ func Write(s Sheet) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-// FileName keeps a download name plain.
 func FileName(parts ...string) string {
 	r := strings.NewReplacer(" ", "-", "/", "-", "\\", "-")
 	return r.Replace(strings.ToLower(strings.Join(parts, "-"))) + ".xlsx"

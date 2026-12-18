@@ -10,7 +10,6 @@ import (
 	"schoolaid/internal/contract"
 )
 
-// Constraint names that mean something a person can act on.
 var constraintCodes = map[string]string{
 	"one_nik_per_period_idx":                    "nik_used_in_period",
 	"one_open_application_idx":                  "second_open_application",
@@ -30,7 +29,6 @@ var constraintCodes = map[string]string{
 	"home_location_point_check":                 "position_outside_indonesia",
 }
 
-// Messages raised by the schema's triggers, matched by their start. Each is covered by a store test.
 var raiseCodes = []struct{ prefix, code string }{
 	{"evidence is missing", "evidence_missing"},
 	{"missing home position", "home_position_missing"},
@@ -58,7 +56,6 @@ var raiseCodes = []struct{ prefix, code string }{
 	{"this server already has its school", "school_already_registered"},
 }
 
-// Problem turns a database refusal into a code; other errors pass through unchanged.
 func Problem(err error) error {
 	var pg *pgconn.PgError
 	if !errors.As(err, &pg) {

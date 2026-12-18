@@ -27,7 +27,6 @@ import (
 	"schoolaid/internal/steps/survey"
 )
 
-// App is every module, connected. Only this package knows them all.
 type App struct {
 	Pool     *db.Pool
 	Bus      *events.Bus
@@ -51,7 +50,6 @@ type App struct {
 
 func clock() time.Time { return time.Now() }
 
-// Build connects the modules. With work true, this process also works background jobs.
 func Build(ctx context.Context, cfg config.Config, pool *db.Pool, master *crypto.Master, store files.Store, work bool) (*App, error) {
 	workers := river.NewWorkers()
 	river.AddWorker(workers, &evidence.PreviewWorker{Pool: pool, Files: store})
@@ -90,10 +88,12 @@ func Build(ctx context.Context, cfg config.Config, pool *db.Pool, master *crypto
 	a.Server.Mount(decision.NewHandler(a.Decision).Routes()...)
 	a.Server.Mount(a.Insight.Routes()...)
 	a.Server.Mount(web.Route{Method: "GET", Path: "/health", Right: web.Public, Handle: health})
+	if err := a.Server.Annotate(routeTypes()); err != nil {
+		return nil, err
+	}
 	return a, nil
 }
 
-// intakeIdentity adapts the identity block to what Intake declared it needs.
 type intakeIdentity struct{ *identity.Service }
 
 func (i intakeIdentity) StudentOf(ctx context.Context, user uuid.UUID) (intake.StudentRef, error) {
@@ -101,7 +101,6 @@ func (i intakeIdentity) StudentOf(ctx context.Context, user uuid.UUID) (intake.S
 	return intake.StudentRef{ID: s.ID, FullName: s.FullName}, err
 }
 
-// formParts gives Case flow the kinds of evidence and the consent wording of a period's form.
 type formParts struct {
 	evidence *evidence.Service
 	intake   *intake.Service

@@ -1,12 +1,3 @@
-// Command server starts the program and connects the modules.
-//
-//	server serve          run the API (and the job workers)
-//	server migrate        apply database scripts with the owner login
-//	server seed           fill an empty development database with mock data
-//	server formula load   propose a formula from a JSON file
-//	server regions load   load villages from a CSV file
-//	server key new        print a new master key
-//	server key relock     lock every key again with a new master key
 package main
 
 import (
@@ -131,7 +122,6 @@ func serve(ctx context.Context, cfg config.Config) error {
 	return nil
 }
 
-// serveStatic serves the built web app and the map file; the API stays under /api.
 func (a *App) serveStatic() {
 	e := a.Server.Echo
 	if a.cfg.TilesDir != "" {

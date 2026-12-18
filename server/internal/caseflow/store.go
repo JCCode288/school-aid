@@ -44,7 +44,6 @@ func (Store) Period(ctx context.Context, id uuid.UUID) (Period, error) {
 	return p, err
 }
 
-// CurrentPeriod is the one open now, else the latest one that opened.
 func (Store) CurrentPeriod(ctx context.Context, now time.Time) (Period, error) {
 	var p Period
 	err := db.Tx(ctx).GetContext(ctx, &p, `SELECT `+periodColumns+` FROM aid_period p WHERE p.opens_at <= $1

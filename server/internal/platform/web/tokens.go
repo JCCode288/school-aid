@@ -8,7 +8,6 @@ import (
 	"github.com/google/uuid"
 )
 
-// Claims hold only the person, the school and the session. Rights are read on every request.
 type Claims struct {
 	UserID    uuid.UUID `json:"uid"`
 	SchoolID  uuid.UUID `json:"sch"`

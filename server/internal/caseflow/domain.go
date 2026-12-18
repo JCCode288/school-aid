@@ -1,4 +1,3 @@
-// Package caseflow knows the order of the steps, changes the status of an application, and keeps the aid periods.
 package caseflow
 
 import (
@@ -22,11 +21,10 @@ const (
 	Withdrawn = "WITHDRAWN"
 )
 
-// Move is one allowed change: a step reports an outcome while the case is in one of From.
 type Move struct {
 	From          []string
 	Step, Outcome string
-	To            string // "" = decided by Next (it depends on the case)
+	To            string
 }
 
 var moves = []Move{
@@ -45,13 +43,11 @@ var moves = []Move{
 	{From: []string{Draft, Submitted, Revision, Verified, Survey, Surveyed}, Step: "intake", Outcome: "withdrawn", To: Withdrawn},
 }
 
-// Situation is what Next needs to know about a case beyond its status.
 type Situation struct {
 	SurveyNeeded     bool
 	VisitedThisRound bool
 }
 
-// Next gives the status after a step's outcome, or a refusal when the move is not in the table.
 func Next(status, step, outcome string, s Situation) (string, error) {
 	for _, m := range moves {
 		if m.Step != step || m.Outcome != outcome || !slices.Contains(m.From, status) {
@@ -80,7 +76,6 @@ func IsOpen(status string) bool {
 	return status != Approved && status != Rejected && status != Withdrawn
 }
 
-// Survey rules of a period.
 const (
 	SurveyRequired = "REQUIRED"
 	SurveyOptional = "OPTIONAL"
@@ -111,5 +106,4 @@ func CheckPeriod(p PeriodInput) error {
 	return nil
 }
 
-// AcceptsForms is true while families may start and send forms.
 func AcceptsForms(opens, closes, now time.Time) bool { return !now.Before(opens) && now.Before(closes) }

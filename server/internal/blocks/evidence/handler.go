@@ -72,7 +72,6 @@ func (h *Handler) album(c echo.Context) error {
 	return web.OK(c, a)
 }
 
-// ReadUpload takes the form fields and the file of one multipart upload.
 func ReadUpload(c echo.Context) (AddInput, io.Closer, error) {
 	var in AddInput
 	mr, err := c.Request().MultipartReader()

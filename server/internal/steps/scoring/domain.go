@@ -1,5 +1,3 @@
-// Package scoring turns the family's facts into points with the approved formula.
-// Each criterion is a strategy; parents' income per household member weighs most.
 package scoring
 
 import (
@@ -13,7 +11,7 @@ import (
 )
 
 type Band struct {
-	Range  string `json:"range,omitempty"` // numrange text, e.g. "(1.0,1.5]"
+	Range  string `json:"range,omitempty"`
 	Match  string `json:"match,omitempty"`
 	Points int    `json:"points"`
 }
@@ -39,7 +37,6 @@ type Formula struct {
 
 var Codes = []string{"INCOME_RATIO", "AREA_NEED", "DISTANCE", "DEPENDENTS", "EMPLOYMENT", "HOUSING", "SOCIAL_AID", "PARENT_STATUS"}
 
-// CheckFormula refuses a formula the database would refuse later, with a clearer reason.
 func CheckFormula(f Formula) error {
 	if strings.TrimSpace(f.Name) == "" || f.PovertyLine <= 0 {
 		return contract.Invalid("formula_invalid", "poverty_line")
@@ -67,7 +64,6 @@ func CheckFormula(f Formula) error {
 	return nil
 }
 
-// Inputs are the raw values each criterion reads.
 type Inputs struct {
 	IncomeRatio  decimal.Decimal
 	AreaNeed     *decimal.Decimal
@@ -113,7 +109,6 @@ type Result struct {
 	Recommendation string
 }
 
-// Calculate applies every criterion of the formula; a raw value no band covers is an error in the formula.
 func Calculate(f Formula, in Inputs) (Result, error) {
 	var r Result
 	for _, c := range f.Criteria {
@@ -185,7 +180,6 @@ func pointsFor(bands []Band, num *decimal.Decimal, text string) (int, bool) {
 	return 0, false
 }
 
-// InRange reads a PostgreSQL numrange text such as "[0,1.0]" or "(3.0,)".
 func InRange(x decimal.Decimal, spec string) bool {
 	spec = strings.TrimSpace(spec)
 	if len(spec) < 3 {

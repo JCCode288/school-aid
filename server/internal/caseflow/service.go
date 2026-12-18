@@ -10,7 +10,6 @@ import (
 	"schoolaid/internal/platform/db"
 )
 
-// Applications is what Case flow needs from Intake.
 type Applications interface {
 	StartDraft(ctx context.Context, actor contract.Actor, period, id uuid.UUID) (uuid.UUID, error)
 	Send(ctx context.Context, actor contract.Actor, app uuid.UUID, appVersion string) error
@@ -19,7 +18,6 @@ type Applications interface {
 	SetStatus(ctx context.Context, app uuid.UUID, from, to string, nextRound bool) error
 }
 
-// FormParts is what the phone needs to build the form of a period.
 type FormParts interface {
 	Kinds(ctx context.Context, required []string) (any, error)
 	ConsentText(ctx context.Context) (any, error)
@@ -40,7 +38,6 @@ type Service struct {
 	appVersion string
 }
 
-// New takes the steps in their order; scoring is started when a form arrives.
 func New(apps Applications, parts FormParts, rubrics Rubrics, bus contract.Bus, now contract.Clock, appVersion string, steps ...contract.Step) *Service {
 	s := &Service{apps: apps, parts: parts, rubrics: rubrics, bus: bus, now: now, appVersion: appVersion, steps: map[string]contract.Step{}}
 	for _, st := range steps {
@@ -64,7 +61,6 @@ func New(apps Applications, parts FormParts, rubrics Rubrics, bus contract.Bus, 
 	return s
 }
 
-// Finish is the only place an application's status changes.
 func (s *Service) Finish(ctx context.Context, f contract.StepFinished) error {
 	c, err := s.loadCase(ctx, f.CaseID)
 	if err != nil {
@@ -132,13 +128,10 @@ func (s *Service) loadCase(ctx context.Context, app uuid.UUID) (contract.Case, e
 	return c, nil
 }
 
-// Rescorer scores an open case again with its period's formula.
 type Rescorer interface {
 	Rescore(ctx context.Context, c contract.Case) error
 }
 
-// moveToFormula moves every period still on the old formula and without decisions to the new one,
-// and scores its open cases again, so no two applicants are judged by different formulas.
 func (s *Service) moveToFormula(ctx context.Context, f contract.FormulaActivated) error {
 	if f.PreviousID == uuid.Nil {
 		return nil
@@ -159,7 +152,7 @@ func (s *Service) moveToFormula(ctx context.Context, f contract.FormulaActivated
 		in := PeriodInput{Name: p.Name, OpensAt: p.OpensAt, ClosesAt: p.ClosesAt, Quota: p.Quota, SurveyRule: p.SurveyRule,
 			RequiredEvidence: p.RequiredEvidence, RubricID: f.RubricID}
 		if err := savepoint(ctx, func() error { return s.store.UpdatePeriod(ctx, p.ID, in) }); err != nil {
-			continue // decisions have started: this period keeps its formula
+			continue
 		}
 		apps, err := s.store.Queue(ctx, QueueFilter{Period: p.ID, Status: []string{Verified, Survey, Surveyed}, Limit: 100000})
 		if err != nil {
@@ -191,7 +184,6 @@ func savepoint(ctx context.Context, fn func() error) error {
 	return err
 }
 
-// Case gives a case with its period's survey rule, for steps that act on one.
 func (s *Service) Case(ctx context.Context, app uuid.UUID) (contract.Case, error) {
 	return s.loadCase(ctx, app)
 }
@@ -203,8 +195,6 @@ func (s *Service) note(ctx context.Context, n contract.Noted) error {
 	}
 	return s.store.AddEvent(ctx, n.ApplicationID, n.Action, nil, nil, actor, n.Reason)
 }
-
-// ---------- periods ----------
 
 func (s *Service) Periods(ctx context.Context) ([]Period, error) { return s.store.Periods(ctx) }
 
@@ -286,8 +276,6 @@ func (s *Service) CurrentPeriod(ctx context.Context) (Period, bool, error) {
 	return p, AcceptsForms(p.OpensAt, p.ClosesAt, s.now()), nil
 }
 
-// ---------- the family's form, start and send ----------
-
 func (s *Service) StartApplication(ctx context.Context, actor contract.Actor, period, id uuid.UUID) (uuid.UUID, error) {
 	p, err := s.store.Period(ctx, period)
 	if err != nil {
@@ -325,7 +313,6 @@ type Status struct {
 	Steps  []Event    `json:"steps"`
 }
 
-// Status is what the family sees: the status, when it changed and the reason given to them.
 func (s *Service) Status(ctx context.Context, actor contract.Actor, app uuid.UUID) (Status, error) {
 	if err := s.apps.CheckReach(ctx, actor, "APPLICATION_READ", app); err != nil {
 		return Status{}, err
@@ -354,8 +341,6 @@ func (s *Service) Status(ctx context.Context, actor contract.Actor, app uuid.UUI
 	return out, nil
 }
 
-// ---------- assessors ----------
-
 func (s *Service) Queue(ctx context.Context, actor contract.Actor, f QueueFilter) ([]QueueRow, []Count, error) {
 	if f.Limit <= 0 || f.Limit > 200 {
 		f.Limit = 50
@@ -375,7 +360,6 @@ func (s *Service) History(ctx context.Context, actor contract.Actor, app uuid.UU
 	return s.store.History(ctx, app)
 }
 
-// RecordView writes that a staff member opened a case; every view is in the history.
 func (s *Service) RecordView(ctx context.Context, actor contract.Actor, app uuid.UUID) error {
 	if !actor.IsStaff {
 		return nil

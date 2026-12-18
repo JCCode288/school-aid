@@ -1,4 +1,3 @@
-// Package approval owns who must agree to what. The database runs the workflow, so no screen can skip a step.
 package approval
 
 import (

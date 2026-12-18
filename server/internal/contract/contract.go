@@ -1,4 +1,3 @@
-// Package contract holds the small types every module shares. No logic beyond constructors.
 package contract
 
 import (
@@ -11,7 +10,6 @@ import (
 
 type ID = uuid.UUID
 
-// Facts are what the family declared, already calculated from the household list.
 type Facts struct {
 	ParentsIncome int64
 	HouseholdSize int
@@ -48,7 +46,6 @@ type Bus interface {
 	Subscribe(name string, handle func(ctx context.Context, e Event) error)
 }
 
-// Reach limits which records a right covers.
 type Reach string
 
 const (
@@ -58,7 +55,6 @@ const (
 	ReachSchool   Reach = "SCHOOL"
 )
 
-// Actor is the signed-in person of the current request.
 type Actor struct {
 	UserID, SchoolID, SessionID ID
 	IsStaff                     bool
@@ -78,7 +74,6 @@ func ActorFrom(ctx context.Context) (Actor, bool) {
 	return a, ok
 }
 
-// Problem is an error a person can act on. The app turns Code into an Indonesian message.
 type Problem struct {
 	Status  int    `json:"-"`
 	Code    string `json:"code"`
@@ -86,14 +81,12 @@ type Problem struct {
 	Details any    `json:"details,omitempty"`
 }
 
-// RowProblem names one bad row of a list sent from an Excel preview.
 type RowProblem struct {
 	Row   int    `json:"row"`
 	Field string `json:"field,omitempty"`
 	Code  string `json:"code"`
 }
 
-// SealedNIK is a NIK stored four ways at once: encrypted, its key, a keyed hash and its last 4 digits.
 type SealedNIK struct {
 	Enc   []byte
 	KeyID ID
@@ -101,16 +94,14 @@ type SealedNIK struct {
 	Last4 string
 }
 
-// NIKPlace ties an encrypted NIK to its row, so a copied value does not open.
 type NIKPlace struct {
 	Table, Column string
 	Row           ID
 }
 
-// SchoolNoted asks Case flow to write a history row that is not about one application.
 type SchoolNoted struct {
 	ActorID ID
-	Action  string // EXPORT, UPLOAD, ROLE, USER, SETTING, KEY
+	Action  string
 	Subject string
 	Detail  map[string]any
 }
@@ -128,10 +119,7 @@ func Forbidden(code string) *Problem    { return &Problem{Status: http.StatusFor
 func Unauthorized(code string) *Problem { return &Problem{Status: http.StatusUnauthorized, Code: code} }
 func TooMany(code string) *Problem      { return &Problem{Status: http.StatusTooManyRequests, Code: code} }
 
-// Clock lets domain code stay free of time.Now.
 type Clock func() time.Time
-
-// Events sent up between modules.
 
 type FormSent struct{ ApplicationID ID }
 
@@ -144,7 +132,6 @@ type StepFinished struct {
 
 func (StepFinished) EventName() string { return "StepFinished" }
 
-// Scored carries what Insight saves without names: the facts as they were when scored.
 type Scored struct {
 	ApplicationID, AssessmentID ID
 	PeriodStart                 time.Time
@@ -169,7 +156,6 @@ type VisitRecorded struct {
 
 func (VisitRecorded) EventName() string { return "VisitRecorded" }
 
-// Approval events carry the action so each module picks its own.
 type Agreed struct {
 	RequestID, ActorID                  ID
 	Action, Proposal, Reason            string
@@ -197,34 +183,30 @@ type Decided struct {
 
 func (Decided) EventName() string { return "Decided" }
 
-// Noted asks Case flow to write a history row about one application.
 type Noted struct {
 	ApplicationID, ActorID ID
-	Action                 string // EDIT, VIEW, EXPORT
+	Action                 string
 	Reason                 string
 }
 
 func (Noted) EventName() string { return "Noted" }
 
-// OpenRequest asks the approval workflow to agree to a decision, an override, a formula or a reopening.
 type OpenRequest struct {
 	Action        string
 	ApplicationID *ID
 	OverrideID    *ID
 	RubricID      *ID
-	Proposal      string // APPROVED or REJECTED for a decision, CHANGE otherwise
+	Proposal      string
 	Reason        string
 	RequestedBy   ID
 }
 
-// FormulaActivated tells Case flow that open periods may move to the new formula and be scored again.
 type FormulaActivated struct {
 	RubricID, PreviousID ID
 }
 
 func (FormulaActivated) EventName() string { return "FormulaActivated" }
 
-// SchoolRegistered lets steps add their starting settings for a new school.
 type SchoolRegistered struct {
 	SchoolID, AdminID ID
 }

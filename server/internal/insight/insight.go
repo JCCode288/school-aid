@@ -1,5 +1,3 @@
-// Package insight keeps one row per case without names, and shows whether aid reached the right students.
-// It reads prepared views and listens to events; it never changes another module.
 package insight
 
 import (
@@ -16,9 +14,6 @@ import (
 	"schoolaid/internal/platform/web"
 )
 
-// ---------- domain ----------
-
-// IncomePerPerson is the parents' income divided over the household, the figure charts compare over years.
 func IncomePerPerson(f contract.Facts) *int64 {
 	if f.HouseholdSize == 0 {
 		return nil
@@ -26,8 +21,6 @@ func IncomePerPerson(f contract.Facts) *int64 {
 	v := int64(math.Round(float64(f.ParentsIncome) / float64(f.HouseholdSize)))
 	return &v
 }
-
-// ---------- store ----------
 
 type Store struct{}
 
@@ -123,8 +116,6 @@ func (Store) Numbers(ctx context.Context, period uuid.UUID) (Numbers, error) {
 		FROM (SELECT 1) one LEFT JOIN analytics.targeting t ON t.period_id = $1`, period)
 	return n, err
 }
-
-// ---------- service and routes ----------
 
 type Service struct{ store Store }
 

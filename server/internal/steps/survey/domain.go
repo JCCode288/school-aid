@@ -1,5 +1,3 @@
-// Package survey is the home visit and its form, if the period needs one.
-// The form has one definition, survey_question; the site and the Excel file are built from it and save the same way.
 package survey
 
 import (
@@ -34,7 +32,6 @@ func CheckQuestion(q Question) error {
 	return nil
 }
 
-// Visit is what a visitor records; the same struct comes from the site and from a checked Excel row.
 type Visit struct {
 	Answers        map[string]any `json:"answers"`
 	DataMatches    *bool          `json:"data_matches"`
@@ -43,7 +40,6 @@ type Visit struct {
 	VisitedAt      time.Time      `json:"visited_at"`
 }
 
-// CheckVisit repeats every check the browser made; the database checks the answers once more.
 func CheckVisit(v Visit, qs []Question, now time.Time) []contract.RowProblem {
 	var ps []contract.RowProblem
 	add := func(field, code string) { ps = append(ps, contract.RowProblem{Field: field, Code: code}) }

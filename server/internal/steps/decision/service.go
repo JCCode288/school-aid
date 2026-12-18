@@ -38,7 +38,6 @@ type ProposeResult struct {
 	Code          string    `json:"code,omitempty"`
 }
 
-// Propose asks the decision workflow to agree to a result; a person signs every one.
 func (s *Service) Propose(ctx context.Context, actor contract.Actor, p Proposal) error {
 	a, err := s.store.Access(ctx, p.ApplicationID)
 	if err != nil {
@@ -54,7 +53,6 @@ func (s *Service) Propose(ctx context.Context, actor contract.Actor, p Proposal)
 	return s.bus.Publish(ctx, contract.StepFinished{CaseID: p.ApplicationID, ActorID: actor.UserID, Step: "decision", Outcome: "proposed", Reason: p.Reason})
 }
 
-// ProposeMany proposes a list at once; each proposal stands alone.
 func (s *Service) ProposeMany(ctx context.Context, actor contract.Actor, ps []Proposal) ([]ProposeResult, error) {
 	out := make([]ProposeResult, 0, len(ps))
 	for _, p := range ps {
@@ -71,7 +69,6 @@ func (s *Service) ProposeMany(ctx context.Context, actor contract.Actor, ps []Pr
 	return out, nil
 }
 
-// Reopen asks for agreement to give a rejected application a new round.
 func (s *Service) Reopen(ctx context.Context, actor contract.Actor, app uuid.UUID, reason string) error {
 	a, err := s.store.Access(ctx, app)
 	if err != nil {
@@ -139,7 +136,6 @@ func indonesianDate(t time.Time, zone string) string {
 
 var resultLabel = map[string]string{"APPROVED": "Diterima", "REJECTED": "Tidak diterima"}
 
-// ResultsFile is the one Excel file with results: student number, name, class, result, reason and date.
 func (s *Service) ResultsFile(ctx context.Context, actor contract.Actor, period uuid.UUID) ([]byte, string, error) {
 	rs, err := s.store.Results(ctx, period)
 	if err != nil {

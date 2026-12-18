@@ -39,7 +39,6 @@ import (
 	"schoolaid/internal/steps/survey"
 )
 
-// Fixture files, written by seed/generate_fixtures.py.
 type seedSchool struct {
 	Key          string  `json:"key"`
 	Npsn         string  `json:"npsn"`
@@ -116,7 +115,6 @@ func readJSON(dir, name string, v any) error {
 	return json.Unmarshal(b, v)
 }
 
-// seed fills an empty development database with mock data only. It refuses the school profile.
 func seed(ctx context.Context, cfg config.Config, args []string) error {
 	fs := flag.NewFlagSet("seed", flag.ContinueOnError)
 	dir := fs.String("data", "seed/data", "folder with the fixture files")
@@ -189,7 +187,7 @@ type seeder struct {
 	schoolID uuid.UUID
 	checker  string
 	approver string
-	students map[string]uuid.UUID // NIS -> user id
+	students map[string]uuid.UUID
 	period   uuid.UUID
 }
 
@@ -372,7 +370,6 @@ func (s *seeder) studentsAndFormula(ctx context.Context, sc seedSchool, admin co
 			continue
 		}
 		in := caseflow.PeriodInput{Name: p.Name, Quota: p.Quota, SurveyRule: p.SurveyRule, RequiredEvidence: p.RequiredEvidence}
-		// the period is opened from today, so the mock forms can be sent now
 		in.OpensAt = time.Now().Add(-24 * time.Hour)
 		in.ClosesAt = time.Now().AddDate(0, 1, 0)
 		if s.period, err = s.app.Flow.AddPeriod(ctx, admin, in); err != nil {
@@ -391,7 +388,6 @@ func (s *seeder) studentIDs(ctx context.Context, nis string) (uuid.UUID, uuid.UU
 	return row.ID, row.UserID, err
 }
 
-// agree finds the open request of an action and has the named approver agree.
 func (s *seeder) agree(ctx context.Context, action string, rubric, app *uuid.UUID, approver string) error {
 	actx, actor := s.as(ctx, approver)
 	rs, err := s.app.Approval.Requests(actx, actor, "OPEN", action, app)
@@ -537,7 +533,6 @@ func (s *seeder) upload(ctx context.Context, actor contract.Actor, app uuid.UUID
 	return id, err
 }
 
-// advance takes a sent case to the status its fixture names, through the same services the app uses.
 func (s *seeder) advance(ctx context.Context, id uuid.UUID, a seedApp) error {
 	checker, approver := s.checker, s.approver
 	cctx, cActor := s.as(ctx, checker)
@@ -651,7 +646,6 @@ func (s *seeder) recordVisit(ctx context.Context, actor contract.Actor, visitID 
 		Findings: "Keadaan rumah sesuai foto", Recommendation: rec, VisitedAt: time.Now().Add(-time.Hour)})
 }
 
-// randomApplicants adds believable sent forms from the seed number, beside the fixed cases.
 func (s *seeder) randomApplicants(ctx context.Context, sc seedSchool, n int) error {
 	var rows []identity.StudentRow
 	if err := readStudents(s.dir, sc.Slug, &rows); err != nil {
@@ -716,7 +710,6 @@ func savepointSeed(ctx context.Context, fn func() error) error {
 	return err
 }
 
-// photo draws a placeholder with CONTOH across it; no real home is ever photographed.
 func (s *seeder) photo(label string) []byte {
 	small := image.NewRGBA(image.Rect(0, 0, 160, 120))
 	bg := color.RGBA{uint8(150 + s.rng.IntN(80)), uint8(150 + s.rng.IntN(80)), uint8(150 + s.rng.IntN(80)), 255}
@@ -759,7 +752,6 @@ func placeholderPDF() []byte {
 	return b.Bytes()
 }
 
-// readStudents reads the fixture, which names the student number "nis".
 func readStudents(dir, slug string, rows *[]identity.StudentRow) error {
 	var raw []struct {
 		NIS       string  `json:"nis"`

@@ -87,7 +87,6 @@ type Result struct {
 	DecidedAt     time.Time `db:"decided_at" json:"decided_at"`
 }
 
-// Results come only from result_list, which cannot show an undecided case.
 func (Store) Results(ctx context.Context, period uuid.UUID) ([]Result, error) {
 	rs := []Result{}
 	err := db.Tx(ctx).SelectContext(ctx, &rs, `SELECT application_id, student_no, full_name, class_name, result, reason, decided_at

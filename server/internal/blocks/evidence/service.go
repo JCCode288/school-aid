@@ -23,7 +23,6 @@ import (
 	"schoolaid/internal/platform/files"
 )
 
-// Jobs adds work to run after the request.
 type Jobs interface {
 	Add(ctx context.Context, args river.JobArgs) error
 }
@@ -38,8 +37,6 @@ type Service struct {
 func NewService(store files.Store, jobs Jobs, bus contract.Bus) *Service {
 	return &Service{files: store, jobs: jobs, bus: bus}
 }
-
-// ---------- kinds ----------
 
 func (s *Service) Kinds(ctx context.Context, required []string) (any, error) {
 	ks, err := s.store.Kinds(ctx, false)
@@ -68,8 +65,6 @@ func (s *Service) SaveKind(ctx context.Context, actor contract.Actor, k Kind, cr
 		Detail: map[string]any{"code": k.Code, "max_files": k.MaxFiles, "is_active": k.IsActive}})
 }
 
-// ---------- who may see or add ----------
-
 func (s *Service) access(ctx context.Context, actor contract.Actor, right string, app uuid.UUID) (Access, error) {
 	a, err := s.store.Access(ctx, app)
 	if err != nil {
@@ -90,7 +85,6 @@ func (s *Service) access(ctx context.Context, actor contract.Actor, right string
 	return a, contract.NotFound()
 }
 
-// CanRead lets a file be opened by its family, the school's staff and the assigned visitor.
 func (s *Service) canRead(ctx context.Context, actor contract.Actor, d Document) error {
 	if _, err := s.access(ctx, actor, "APPLICATION_READ", d.AppID); err == nil {
 		return nil
@@ -101,8 +95,6 @@ func (s *Service) canRead(ctx context.Context, actor contract.Actor, d Document)
 	}
 	return contract.NotFound()
 }
-
-// ---------- albums ----------
 
 type Album struct {
 	Documents []Document `json:"documents"`
@@ -143,7 +135,6 @@ type AddInput struct {
 	Body       io.Reader
 }
 
-// AddByFamily is the applicant's upload: only while the form can still be changed.
 func (s *Service) AddByFamily(ctx context.Context, actor contract.Actor, in AddInput) (Document, error) {
 	a, err := s.access(ctx, actor, "APPLICATION_FILL", in.App)
 	if err != nil {
@@ -158,11 +149,10 @@ func (s *Service) AddByFamily(ctx context.Context, actor contract.Actor, in AddI
 	return s.Add(ctx, actor, in)
 }
 
-// Add stores the file exactly as received, checks its kind and limit, and records it.
 func (s *Service) Add(ctx context.Context, actor contract.Actor, in AddInput) (Document, error) {
 	if existing, err := s.store.Document(ctx, in.ID); err == nil {
 		if existing.AppID == in.App && existing.Type == in.Type {
-			return existing, nil // the phone sent the same upload again
+			return existing, nil
 		}
 		return Document{}, contract.Conflict("id_reused")
 	}
@@ -229,7 +219,6 @@ func (s *Service) Add(ctx context.Context, actor contract.Actor, in AddInput) (D
 	return s.store.Document(ctx, d.ID)
 }
 
-// spool writes the upload to a temporary file while hashing it, so storage gets a seekable body.
 func spool(r io.Reader) (*os.File, int64, []byte, []byte, error) {
 	tmp, err := os.CreateTemp("", "upload-*")
 	if err != nil {
@@ -296,7 +285,6 @@ func (s *Service) Change(ctx context.Context, actor contract.Actor, id uuid.UUID
 	return s.store.Change(ctx, id, ch.Caption, ch.SortNo, ch.Remove)
 }
 
-// Review marks one file accepted or asks for it again; the note goes with the correction request.
 func (s *Service) Review(ctx context.Context, id uuid.UUID, status string) error {
 	if status != "ACCEPTED" && status != "REJECTED" && status != "PENDING" {
 		return contract.Invalid("value_not_allowed", "review_status")
@@ -304,14 +292,11 @@ func (s *Service) Review(ctx context.Context, id uuid.UUID, status string) error
 	return s.store.SetReview(ctx, id, status)
 }
 
-// ---------- reading a file ----------
-
 type Opened struct {
 	Body io.ReadCloser
 	Mime string
 }
 
-// Open checks the right to the file, writes a VIEW row for a full file opened by staff, then gives the bytes.
 func (s *Service) Open(ctx context.Context, actor contract.Actor, id uuid.UUID, preview bool) (Opened, error) {
 	d, err := s.store.Document(ctx, id)
 	if err != nil {
@@ -337,12 +322,9 @@ func (s *Service) Open(ctx context.Context, actor contract.Actor, id uuid.UUID, 
 	return Opened{Body: body, Mime: mime}, err
 }
 
-// Summary counts the live files of each kind, for the review step.
 func (s *Service) Summary(ctx context.Context, app uuid.UUID) (map[string]int, error) {
 	return s.store.LiveCounts(ctx, app, nil)
 }
-
-// ---------- previews ----------
 
 type PreviewArgs struct {
 	SchoolID   uuid.UUID `json:"school_id"`
@@ -360,7 +342,6 @@ type PreviewWorker struct {
 const previewSide = 640
 const maxPixels = 60_000_000
 
-// Work makes a small copy; the original is never touched.
 func (w *PreviewWorker) Work(ctx context.Context, job *river.Job[PreviewArgs]) error {
 	return w.Pool.InSchool(ctx, job.Args.SchoolID, func(ctx context.Context) error {
 		var st Store
@@ -399,7 +380,6 @@ func (w *PreviewWorker) Work(ctx context.Context, job *river.Job[PreviewArgs]) e
 	})
 }
 
-// AddByVisitor adds a photo taken at the home visit, by the person assigned to it.
 func (s *Service) AddByVisitor(ctx context.Context, actor contract.Actor, in AddInput) (Document, error) {
 	a, err := s.access(ctx, actor, "VISIT_RECORD", in.App)
 	if err != nil {

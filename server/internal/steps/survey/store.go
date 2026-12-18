@@ -150,7 +150,6 @@ func (Store) Record(ctx context.Context, id uuid.UUID, v Visit, filledIn string,
 	return err
 }
 
-// LowScoring finds sent cases below the review threshold with no visit this round, for random checks.
 func (Store) LowScoring(ctx context.Context, period uuid.UUID) ([]struct {
 	ApplicationID uuid.UUID `db:"application_id"`
 	Round         int       `db:"round"`

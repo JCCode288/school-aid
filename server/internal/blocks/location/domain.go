@@ -1,4 +1,3 @@
-// Package location owns where the home is, the phone's readings, the regions and the distance to school.
 package location
 
 import (
@@ -13,7 +12,6 @@ type Point struct {
 	Lon float64 `json:"lon"`
 }
 
-// CheckPoint refuses a position outside Indonesia, which also catches swapped coordinates.
 func CheckPoint(p Point) error {
 	if p.Lon < 95 || p.Lon > 141.1 || p.Lat < -11.1 || p.Lat > 6.1 {
 		return contract.Invalid("position_outside_indonesia", "point")
@@ -58,7 +56,6 @@ type ReadingInput struct {
 	Raw        map[string]any `json:"raw"`
 }
 
-// CheckReading keeps a refused position too, with its reason; only a granted one has a point.
 func CheckReading(r ReadingInput) error {
 	switch r.Purpose {
 	case "FORM_OPENED", "PHOTO", "HOME_PIN", "SURVEY":

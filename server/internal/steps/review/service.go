@@ -8,7 +8,6 @@ import (
 	"schoolaid/internal/contract"
 )
 
-// Evidence is what Review needs from the evidence block.
 type Evidence interface {
 	Review(ctx context.Context, document uuid.UUID, status string) error
 }
@@ -28,8 +27,6 @@ func (s *Service) Needed(contract.Case) bool { return true }
 
 var ruleVersion = "completeness-1"
 
-// Start runs the automatic completeness check. The database already refused a form with files missing,
-// so a sent form passes; the row is kept so a person and the rule can be compared later.
 func (s *Service) Start(ctx context.Context, c contract.Case) error {
 	return s.store.AddCheck(ctx, c.ID, CheckInput{CheckCode: CheckCompleteness, Result: "PASS"}, "RULE", &ruleVersion, nil,
 		map[string]any{"round": c.Round})
@@ -39,7 +36,6 @@ func (s *Service) Checks(ctx context.Context, app uuid.UUID) ([]Check, error) {
 	return s.store.Checks(ctx, app)
 }
 
-// SaveCheck adds a person's answer; a new check never replaces an old one.
 func (s *Service) SaveCheck(ctx context.Context, actor contract.Actor, app uuid.UUID, in CheckInput) error {
 	if err := CheckCheck(in); err != nil {
 		return err
@@ -60,7 +56,6 @@ func (s *Service) SaveCheck(ctx context.Context, actor contract.Actor, app uuid.
 	return nil
 }
 
-// ConfirmIdentity records that the assessor confirmed the person from several clues together.
 func (s *Service) ConfirmIdentity(ctx context.Context, actor contract.Actor, app uuid.UUID, result, note string) error {
 	return s.SaveCheck(ctx, actor, app, CheckInput{CheckCode: CheckIdentity, Result: result, Note: note})
 }
@@ -88,7 +83,6 @@ type Correction struct {
 	Documents []uuid.UUID `json:"documents"`
 }
 
-// RequestCorrection returns the form to the family with a note they can act on.
 func (s *Service) RequestCorrection(ctx context.Context, actor contract.Actor, app uuid.UUID, in Correction) error {
 	if len([]rune(in.Note)) < 10 {
 		return contract.Invalid("reason_too_short", "note")
@@ -101,7 +95,6 @@ func (s *Service) RequestCorrection(ctx context.Context, actor contract.Actor, a
 	return s.bus.Publish(ctx, contract.StepFinished{CaseID: app, ActorID: actor.UserID, Step: "review", Outcome: "revision", Reason: in.Note})
 }
 
-// Recommend closes the review with the assessor's choice; Case flow decides what comes next.
 func (s *Service) Recommend(ctx context.Context, actor contract.Actor, app uuid.UUID, c Choice) error {
 	a, err := s.store.Access(ctx, app)
 	if err != nil {

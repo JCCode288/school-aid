@@ -1,1 +1,7247 @@
-{}
+{
+  "components": {
+    "schemas": {
+      "ApprovalPerson": {
+        "properties": {
+          "full_name": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "full_name"
+        ],
+        "type": "object"
+      },
+      "ApprovalRequest": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "allow_own": {
+            "type": "boolean"
+          },
+          "application_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "can_vote": {
+            "type": "boolean"
+          },
+          "class_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "closed_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "current_step": {
+            "type": "integer"
+          },
+          "final_score": {
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "override_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "period_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "proposal": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "requested_by": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "requested_by_name": {
+            "type": "string"
+          },
+          "round": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "rubric_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "student_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "student_no": {
+            "nullable": true,
+            "type": "string"
+          },
+          "system_score": {
+            "nullable": true,
+            "type": "number"
+          },
+          "visit_result": {
+            "nullable": true,
+            "type": "string"
+          },
+          "visited_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "proposal",
+          "reason",
+          "status",
+          "current_step",
+          "created_at",
+          "requested_by",
+          "requested_by_name",
+          "allow_own",
+          "can_vote"
+        ],
+        "type": "object"
+      },
+      "ApprovalVoteResult": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "ApprovalWorkflow": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "allow_own": {
+            "type": "boolean"
+          },
+          "approvers": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalPerson"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "version",
+          "allow_own",
+          "approvers"
+        ],
+        "type": "object"
+      },
+      "CaseflowCount": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "count"
+        ],
+        "type": "object"
+      },
+      "CaseflowEvent": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "actor_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "from_status": {
+            "nullable": true,
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "to_status": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "occurred_at"
+        ],
+        "type": "object"
+      },
+      "CaseflowForm": {
+        "properties": {
+          "consent": {
+            "nullable": true
+          },
+          "is_open": {
+            "type": "boolean"
+          },
+          "kinds": {
+            "nullable": true
+          },
+          "period": {
+            "$ref": "#/components/schemas/CaseflowPeriod"
+          }
+        },
+        "required": [
+          "period",
+          "kinds",
+          "consent",
+          "is_open"
+        ],
+        "type": "object"
+      },
+      "CaseflowPeriod": {
+        "properties": {
+          "closes_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "opens_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "quota": {
+            "type": "integer"
+          },
+          "required_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "rubric_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "survey_rule": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "opens_at",
+          "closes_at",
+          "quota",
+          "survey_rule",
+          "required_evidence",
+          "rubric_id"
+        ],
+        "type": "object"
+      },
+      "CaseflowPeriodInput": {
+        "properties": {
+          "closes_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "opens_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "quota": {
+            "type": "integer"
+          },
+          "required_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "rubric_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "survey_rule": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "opens_at",
+          "closes_at",
+          "quota",
+          "survey_rule",
+          "required_evidence",
+          "rubric_id"
+        ],
+        "type": "object"
+      },
+      "CaseflowQueueRow": {
+        "properties": {
+          "application_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "class_name": {
+            "type": "string"
+          },
+          "final_recommendation": {
+            "nullable": true,
+            "type": "string"
+          },
+          "final_score": {
+            "nullable": true,
+            "type": "number"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "is_overridden": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "scheduled_for": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "status_since": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "student_no": {
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "surveyor_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "system_score": {
+            "nullable": true,
+            "type": "number"
+          },
+          "visited_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id",
+          "status",
+          "round",
+          "student_no",
+          "full_name",
+          "class_name"
+        ],
+        "type": "object"
+      },
+      "CaseflowStatus": {
+        "properties": {
+          "reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "since": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/CaseflowEvent"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "round",
+          "steps"
+        ],
+        "type": "object"
+      },
+      "ContractRowProblem": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "row": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "row",
+          "code"
+        ],
+        "type": "object"
+      },
+      "DecisionCandidate": {
+        "properties": {
+          "application_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "class_name": {
+            "type": "string"
+          },
+          "final_recommendation": {
+            "nullable": true,
+            "type": "string"
+          },
+          "final_score": {
+            "nullable": true,
+            "type": "number"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "is_overridden": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "student_no": {
+            "type": "string"
+          },
+          "system_score": {
+            "nullable": true,
+            "type": "number"
+          },
+          "visited_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id",
+          "status",
+          "student_no",
+          "full_name",
+          "class_name"
+        ],
+        "type": "object"
+      },
+      "DecisionProposal": {
+        "properties": {
+          "application_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id",
+          "result",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "DecisionProposals": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionCandidate"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "over_quota": {
+            "type": "boolean"
+          },
+          "quota": {
+            "$ref": "#/components/schemas/DecisionQuota"
+          }
+        },
+        "required": [
+          "quota",
+          "over_quota",
+          "candidates"
+        ],
+        "type": "object"
+      },
+      "DecisionProposeResult": {
+        "properties": {
+          "application_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id"
+        ],
+        "type": "object"
+      },
+      "DecisionQuota": {
+        "properties": {
+          "approved": {
+            "type": "integer"
+          },
+          "proposed_approve": {
+            "type": "integer"
+          },
+          "proposed_reject": {
+            "type": "integer"
+          },
+          "quota": {
+            "type": "integer"
+          },
+          "rejected": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "quota",
+          "approved",
+          "proposed_approve",
+          "proposed_reject",
+          "rejected"
+        ],
+        "type": "object"
+      },
+      "DecisionResult": {
+        "properties": {
+          "application_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "class_name": {
+            "type": "string"
+          },
+          "decided_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "student_no": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id",
+          "student_no",
+          "full_name",
+          "class_name",
+          "result",
+          "reason",
+          "decided_at"
+        ],
+        "type": "object"
+      },
+      "EvidenceAlbum": {
+        "properties": {
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceDocument"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "hints": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceHint"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "documents",
+          "hints"
+        ],
+        "type": "object"
+      },
+      "EvidenceChange": {
+        "properties": {
+          "caption": {
+            "nullable": true,
+            "type": "string"
+          },
+          "remove": {
+            "type": "boolean"
+          },
+          "sort_no": {
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "remove"
+        ],
+        "type": "object"
+      },
+      "EvidenceDocument": {
+        "properties": {
+          "application_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "caption": {
+            "nullable": true,
+            "type": "string"
+          },
+          "has_preview": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "mime_type": {
+            "type": "string"
+          },
+          "reading_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "removed_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "replaced_by": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "replaces_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "review_status": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer"
+          },
+          "sort_no": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          },
+          "survey_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "taken_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "application_id",
+          "type",
+          "has_preview",
+          "mime_type",
+          "size_bytes",
+          "source",
+          "sort_no",
+          "review_status",
+          "uploaded_at"
+        ],
+        "type": "object"
+      },
+      "EvidenceHint": {
+        "properties": {
+          "document_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "file_used_elsewhere": {
+            "type": "boolean"
+          },
+          "metres_from_home": {
+            "nullable": true,
+            "type": "number"
+          },
+          "not_taken_in_app": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "document_id",
+          "not_taken_in_app",
+          "file_used_elsewhere"
+        ],
+        "type": "object"
+      },
+      "EvidenceKind": {
+        "properties": {
+          "accepts": {
+            "type": "string"
+          },
+          "caption_rule": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "counts_toward": {
+            "nullable": true,
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "max_files": {
+            "type": "integer"
+          },
+          "min_files": {
+            "type": "integer"
+          },
+          "quick_captions": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "record_position": {
+            "type": "boolean"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "sort_no": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "instructions",
+          "accepts",
+          "min_files",
+          "max_files",
+          "caption_rule",
+          "quick_captions",
+          "record_position",
+          "sort_no",
+          "is_active",
+          "required"
+        ],
+        "type": "object"
+      },
+      "IdentityImportResult": {
+        "properties": {
+          "added": {
+            "type": "integer"
+          },
+          "updated": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "added",
+          "updated"
+        ],
+        "type": "object"
+      },
+      "IdentityIssuedCode": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "code",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "IdentityMe": {
+        "properties": {
+          "is_staff": {
+            "type": "boolean"
+          },
+          "rights": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "object"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "school": {
+            "$ref": "#/components/schemas/IdentitySchool"
+          },
+          "second_factor": {
+            "type": "string"
+          },
+          "student": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IdentityStudent"
+              }
+            ],
+            "nullable": true
+          },
+          "user": {
+            "properties": {
+              "full_name": {
+                "type": "string"
+              },
+              "id": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "login": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "login",
+              "full_name"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "user",
+          "school",
+          "roles",
+          "rights",
+          "is_staff",
+          "second_factor"
+        ],
+        "type": "object"
+      },
+      "IdentityNewUser": {
+        "properties": {
+          "full_name": {
+            "type": "string"
+          },
+          "login": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "login",
+          "full_name",
+          "role"
+        ],
+        "type": "object"
+      },
+      "IdentityRole": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "IdentitySchool": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "npsn": {
+            "type": "string"
+          },
+          "phone": {
+            "nullable": true,
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "time_zone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "npsn",
+          "time_zone"
+        ],
+        "type": "object"
+      },
+      "IdentitySetupInput": {
+        "properties": {
+          "admin_login": {
+            "type": "string"
+          },
+          "admin_name": {
+            "type": "string"
+          },
+          "admin_password": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "npsn": {
+            "type": "string"
+          },
+          "phone": {
+            "nullable": true,
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "time_zone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "npsn",
+          "name",
+          "slug",
+          "lon",
+          "lat",
+          "time_zone",
+          "admin_login",
+          "admin_name",
+          "admin_password"
+        ],
+        "type": "object"
+      },
+      "IdentitySignedIn": {
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "second_factor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "access_token",
+          "expires_at",
+          "second_factor"
+        ],
+        "type": "object"
+      },
+      "IdentityStudent": {
+        "properties": {
+          "birth_date": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "class_name": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "has_login": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "nik_last4": {
+            "nullable": true,
+            "type": "string"
+          },
+          "student_no": {
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "student_no",
+          "full_name",
+          "birth_date",
+          "class_name",
+          "has_login"
+        ],
+        "type": "object"
+      },
+      "IdentityStudentRow": {
+        "properties": {
+          "birth_date": {
+            "type": "string"
+          },
+          "class_name": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "nik": {
+            "nullable": true,
+            "type": "string"
+          },
+          "student_no": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "student_no",
+          "full_name",
+          "birth_date",
+          "class_name"
+        ],
+        "type": "object"
+      },
+      "IdentityUserChange": {
+        "properties": {
+          "full_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "is_active": {
+            "nullable": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "IdentityUserRow": {
+        "properties": {
+          "full_name": {
+            "type": "string"
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "login": {
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "second_factor": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "login",
+          "full_name",
+          "is_active",
+          "roles",
+          "has_password",
+          "second_factor"
+        ],
+        "type": "object"
+      },
+      "InsightNumbers": {
+        "properties": {
+          "applications": {
+            "type": "integer"
+          },
+          "given": {
+            "type": "integer"
+          },
+          "given_visited": {
+            "type": "integer"
+          },
+          "given_wrongly": {
+            "type": "integer"
+          },
+          "missed": {
+            "type": "integer"
+          },
+          "overridden": {
+            "type": "integer"
+          },
+          "quota": {
+            "type": "integer"
+          },
+          "random_visited": {
+            "type": "integer"
+          },
+          "rejected": {
+            "type": "integer"
+          },
+          "waiting": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "given",
+          "given_visited",
+          "given_wrongly",
+          "random_visited",
+          "missed",
+          "quota",
+          "applications",
+          "overridden",
+          "rejected",
+          "waiting"
+        ],
+        "type": "object"
+      },
+      "IntakeConsent": {
+        "properties": {
+          "allows_training": {
+            "type": "boolean"
+          },
+          "given_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "guardian_name": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "text_version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "guardian_name",
+          "relation",
+          "text_version",
+          "allows_training",
+          "given_at"
+        ],
+        "type": "object"
+      },
+      "IntakeConsentInput": {
+        "properties": {
+          "allows_training": {
+            "type": "boolean"
+          },
+          "guardian_name": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "text_version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "guardian_name",
+          "relation",
+          "text_version",
+          "allows_training"
+        ],
+        "type": "object"
+      },
+      "IntakeConsentText": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "published_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "summary",
+          "body",
+          "published_at"
+        ],
+        "type": "object"
+      },
+      "IntakeMember": {
+        "properties": {
+          "employment": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "in_education": {
+            "type": "boolean"
+          },
+          "monthly_income": {
+            "type": "integer"
+          },
+          "relation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "full_name",
+          "relation",
+          "employment",
+          "monthly_income",
+          "in_education"
+        ],
+        "type": "object"
+      },
+      "IntakeNIKAnswer": {
+        "properties": {
+          "last4": {
+            "type": "string"
+          },
+          "used_in_period": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "used_in_period"
+        ],
+        "type": "object"
+      },
+      "IntakeSaveInput": {
+        "properties": {
+          "family_card": {
+            "nullable": true,
+            "type": "string"
+          },
+          "has_social_aid": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "household": {
+            "items": {
+              "$ref": "#/components/schemas/IntakeMember"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "housing": {
+            "nullable": true,
+            "type": "string"
+          },
+          "lock_version": {
+            "type": "integer"
+          },
+          "parent_status": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "lock_version"
+        ],
+        "type": "object"
+      },
+      "IntakeView": {
+        "properties": {
+          "consent": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntakeConsent"
+              }
+            ],
+            "nullable": true
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "has_family_card": {
+            "type": "boolean"
+          },
+          "has_social_aid": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "household": {
+            "items": {
+              "$ref": "#/components/schemas/IntakeMember"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "housing": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lock_version": {
+            "type": "integer"
+          },
+          "nik_last4": {
+            "nullable": true,
+            "type": "string"
+          },
+          "parent_status": {
+            "nullable": true,
+            "type": "string"
+          },
+          "period_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "student_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "period_id",
+          "student_id",
+          "status",
+          "round",
+          "has_family_card",
+          "lock_version",
+          "created_at",
+          "household"
+        ],
+        "type": "object"
+      },
+      "Items_Check": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewCheck"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_CheckedResult": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SurveyCheckedResult"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Event": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseflowEvent"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Formula": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScoringFormula"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Kind": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceKind"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Period": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseflowPeriod"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_ProposeResult": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionProposeResult"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Question": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SurveyQuestion"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Region": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LocationRegion"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Request": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalRequest"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Result": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionResult"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Role": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/IdentityRole"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Student": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/IdentityStudent"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_UserRow": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/IdentityUserRow"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_VisitRow": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SurveyVisitRow"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_VoteResult": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalVoteResult"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Items_Workflow": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalWorkflow"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "LocationCheck": {
+        "properties": {
+          "area_need": {
+            "nullable": true,
+            "type": "number"
+          },
+          "km_to_school": {
+            "nullable": true,
+            "type": "number"
+          },
+          "outside_village": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "pin_gap_m": {
+            "nullable": true,
+            "type": "number"
+          },
+          "weak_gps": {
+            "nullable": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "LocationHome": {
+        "properties": {
+          "accuracy_m": {
+            "nullable": true,
+            "type": "number"
+          },
+          "address": {
+            "nullable": true,
+            "type": "string"
+          },
+          "lat": {
+            "nullable": true,
+            "type": "number"
+          },
+          "lon": {
+            "nullable": true,
+            "type": "number"
+          },
+          "method": {
+            "nullable": true,
+            "type": "string"
+          },
+          "route_km": {
+            "nullable": true,
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          },
+          "village_code": {
+            "type": "string"
+          },
+          "village_name": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "village_code"
+        ],
+        "type": "object"
+      },
+      "LocationHomeInput": {
+        "properties": {
+          "accuracy_m": {
+            "nullable": true,
+            "type": "number"
+          },
+          "address": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "point": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocationPoint"
+              }
+            ],
+            "nullable": true
+          },
+          "village_code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "village_code",
+          "address",
+          "method"
+        ],
+        "type": "object"
+      },
+      "LocationPoint": {
+        "properties": {
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "type": "object"
+      },
+      "LocationReading": {
+        "properties": {
+          "accuracy_m": {
+            "nullable": true,
+            "type": "number"
+          },
+          "lat": {
+            "nullable": true,
+            "type": "number"
+          },
+          "lon": {
+            "nullable": true,
+            "type": "number"
+          },
+          "permission": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "purpose",
+          "permission",
+          "recorded_at"
+        ],
+        "type": "object"
+      },
+      "LocationReadingInput": {
+        "properties": {
+          "accuracy_m": {
+            "nullable": true,
+            "type": "number"
+          },
+          "device_time": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "permission": {
+            "type": "string"
+          },
+          "point": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocationPoint"
+              }
+            ],
+            "nullable": true
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "raw": {
+            "additionalProperties": {},
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "purpose",
+          "permission",
+          "raw"
+        ],
+        "type": "object"
+      },
+      "LocationRegion": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parent_code": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "level"
+        ],
+        "type": "object"
+      },
+      "LocationSchoolPoint": {
+        "properties": {
+          "lat": {
+            "nullable": true,
+            "type": "number"
+          },
+          "lon": {
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "LocationView": {
+        "properties": {
+          "check": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocationCheck"
+              }
+            ],
+            "nullable": true
+          },
+          "homes": {
+            "items": {
+              "$ref": "#/components/schemas/LocationHome"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "readings": {
+            "items": {
+              "$ref": "#/components/schemas/LocationReading"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "school": {
+            "$ref": "#/components/schemas/LocationSchoolPoint"
+          }
+        },
+        "required": [
+          "homes",
+          "readings",
+          "school"
+        ],
+        "type": "object"
+      },
+      "MainapproversIn": {
+        "properties": {
+          "allow_own": {
+            "type": "boolean"
+          },
+          "approvers": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "approvers",
+          "allow_own"
+        ],
+        "type": "object"
+      },
+      "MaincheckedIn": {
+        "properties": {
+          "visits": {
+            "items": {
+              "$ref": "#/components/schemas/SurveyCheckedVisit"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "visits"
+        ],
+        "type": "object"
+      },
+      "MaincodeIn": {
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "MaincodeOut": {
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "MainconfirmIn": {
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result",
+          "note"
+        ],
+        "type": "object"
+      },
+      "MainconsentOut": {
+        "properties": {
+          "text": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntakeConsentText"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "MaincurrentOut": {
+        "properties": {
+          "is_open": {
+            "type": "boolean"
+          },
+          "period": {
+            "$ref": "#/components/schemas/CaseflowPeriod"
+          }
+        },
+        "required": [
+          "period",
+          "is_open"
+        ],
+        "type": "object"
+      },
+      "MainfirstLoginIn": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "login": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "school": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "school",
+          "login",
+          "code",
+          "password"
+        ],
+        "type": "object"
+      },
+      "MainhealthOut": {
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "MainidOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "MainlockOut": {
+        "properties": {
+          "lock_version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lock_version"
+        ],
+        "type": "object"
+      },
+      "MainloginIn": {
+        "properties": {
+          "login": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "school": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "school",
+          "login",
+          "password"
+        ],
+        "type": "object"
+      },
+      "MainmineOut": {
+        "properties": {
+          "application": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntakeView"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "Mainneeded": {
+        "properties": {
+          "needed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "needed"
+        ],
+        "type": "object"
+      },
+      "MainnikIn": {
+        "properties": {
+          "nik": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "MainnikOut": {
+        "properties": {
+          "nik": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nik"
+        ],
+        "type": "object"
+      },
+      "MainotpOut": {
+        "properties": {
+          "otpauth_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "otpauth_url"
+        ],
+        "type": "object"
+      },
+      "MainpasswordIn": {
+        "properties": {
+          "current_password": {
+            "type": "string"
+          },
+          "new_password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "current_password",
+          "new_password"
+        ],
+        "type": "object"
+      },
+      "MainpickedOut": {
+        "properties": {
+          "picked": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "picked"
+        ],
+        "type": "object"
+      },
+      "MainproposalIn": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "MainproposalsIn": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionProposal"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "MainqueueOut": {
+        "properties": {
+          "counts": {
+            "items": {
+              "$ref": "#/components/schemas/CaseflowCount"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseflowQueueRow"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "counts"
+        ],
+        "type": "object"
+      },
+      "MainreasonIn": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      },
+      "MainrecoveryOut": {
+        "properties": {
+          "recovery_codes": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "recovery_codes"
+        ],
+        "type": "object"
+      },
+      "MainrolesIn": {
+        "properties": {
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "roles"
+        ],
+        "type": "object"
+      },
+      "MainrouteKmIn": {
+        "properties": {
+          "route_km": {
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "MainschoolPublic": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "nullable": true,
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "time_zone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "time_zone"
+        ],
+        "type": "object"
+      },
+      "MainsetupOut": {
+        "properties": {
+          "school_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "school_id",
+          "slug"
+        ],
+        "type": "object"
+      },
+      "MainstartIn": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "period_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "period_id"
+        ],
+        "type": "object"
+      },
+      "MainstatusOut": {
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "MainstudentsIn": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/IdentityStudentRow"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "MainvisitOut": {
+        "properties": {
+          "visit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SurveyVisitRow"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "MainvoteIn": {
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "vote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "vote",
+          "note"
+        ],
+        "type": "object"
+      },
+      "MainvoteManyIn": {
+        "properties": {
+          "ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "note": {
+            "type": "string"
+          },
+          "vote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids",
+          "vote",
+          "note"
+        ],
+        "type": "object"
+      },
+      "Problem": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "details": {},
+          "field": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "ReviewCheck": {
+        "properties": {
+          "check_code": {
+            "type": "string"
+          },
+          "checked_by_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "checker": {
+            "type": "string"
+          },
+          "checker_version": {
+            "nullable": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "document_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "output": {
+            "format": "byte",
+            "nullable": true,
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "check_code",
+          "checker",
+          "result",
+          "output",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "ReviewCheckInput": {
+        "properties": {
+          "check_code": {
+            "type": "string"
+          },
+          "document_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "check_code",
+          "result",
+          "note"
+        ],
+        "type": "object"
+      },
+      "ReviewChoice": {
+        "properties": {
+          "choice": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "ReviewCorrection": {
+        "properties": {
+          "documents": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "note",
+          "documents"
+        ],
+        "type": "object"
+      },
+      "ReviewIdentityView": {
+        "properties": {
+          "confirmed": {
+            "type": "boolean"
+          },
+          "nik_last4": {
+            "nullable": true,
+            "type": "string"
+          },
+          "nik_used_by_another_student": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "same_name": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "same_nik": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "siblings": {
+            "type": "integer"
+          },
+          "student_no": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "student_no",
+          "siblings",
+          "confirmed"
+        ],
+        "type": "object"
+      },
+      "ScoringAssessment": {
+        "properties": {
+          "assessor_reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "assessor_recommendation": {
+            "nullable": true,
+            "type": "string"
+          },
+          "final_recommendation": {
+            "type": "string"
+          },
+          "final_score": {
+            "type": "number"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "is_overridden": {
+            "type": "boolean"
+          },
+          "rubric_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "run_no": {
+            "type": "integer"
+          },
+          "scored_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "system_recommendation": {
+            "type": "string"
+          },
+          "system_score": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "rubric_id",
+          "run_no",
+          "system_score",
+          "system_recommendation",
+          "scored_at",
+          "final_score",
+          "is_overridden",
+          "final_recommendation"
+        ],
+        "type": "object"
+      },
+      "ScoringBand": {
+        "properties": {
+          "match": {
+            "type": "string"
+          },
+          "points": {
+            "type": "integer"
+          },
+          "range": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "points"
+        ],
+        "type": "object"
+      },
+      "ScoringCriterion": {
+        "properties": {
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/ScoringBand"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "code": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "weight",
+          "bands"
+        ],
+        "type": "object"
+      },
+      "ScoringFormula": {
+        "properties": {
+          "change_note": {
+            "type": "string"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/ScoringCriterion"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "poverty_line": {
+            "type": "integer"
+          },
+          "review_threshold": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "survey_threshold": {
+            "type": "number"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "version",
+          "status",
+          "poverty_line",
+          "survey_threshold",
+          "review_threshold",
+          "criteria"
+        ],
+        "type": "object"
+      },
+      "ScoringOverride": {
+        "properties": {
+          "approved_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "criterion": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "made_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "made_by_name": {
+            "type": "string"
+          },
+          "new_points": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "new_total": {
+            "nullable": true,
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "revoked_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "made_by_name",
+          "made_at"
+        ],
+        "type": "object"
+      },
+      "ScoringOverrideInput": {
+        "properties": {
+          "criterion": {
+            "nullable": true,
+            "type": "string"
+          },
+          "new_points": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "new_total": {
+            "nullable": true,
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      },
+      "ScoringPanel": {
+        "properties": {
+          "area_need": {
+            "nullable": true,
+            "type": "number"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/ScoringAssessment"
+          },
+          "formula_version": {
+            "type": "integer"
+          },
+          "km_to_school": {
+            "nullable": true,
+            "type": "number"
+          },
+          "overrides": {
+            "items": {
+              "$ref": "#/components/schemas/ScoringOverride"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "poverty_line": {
+            "type": "integer"
+          },
+          "review_threshold": {
+            "type": "number"
+          },
+          "scores": {
+            "items": {
+              "$ref": "#/components/schemas/ScoringScoreRow"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "survey_threshold": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "assessment",
+          "scores",
+          "overrides",
+          "survey_threshold",
+          "review_threshold",
+          "poverty_line",
+          "formula_version"
+        ],
+        "type": "object"
+      },
+      "ScoringScoreRow": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "criterion_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "override_points": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "points": {
+            "type": "integer"
+          },
+          "raw_value": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "weighted_score": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "criterion_id",
+          "code",
+          "weight",
+          "raw_value",
+          "points",
+          "weighted_score"
+        ],
+        "type": "object"
+      },
+      "SurveyAssignInput": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "scheduled_for": {
+            "type": "string"
+          },
+          "surveyor_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "surveyor_id",
+          "scheduled_for"
+        ],
+        "type": "object"
+      },
+      "SurveyCheckedResult": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/ContractRowProblem"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "visit_id",
+          "saved"
+        ],
+        "type": "object"
+      },
+      "SurveyCheckedVisit": {
+        "properties": {
+          "answers": {
+            "additionalProperties": {},
+            "nullable": true,
+            "type": "object"
+          },
+          "data_matches": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "visited_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "visit_id",
+          "answers",
+          "findings",
+          "recommendation",
+          "visited_at"
+        ],
+        "type": "object"
+      },
+      "SurveyQuestion": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "is_required": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "sort_no": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "kind",
+          "options",
+          "is_required",
+          "sort_no",
+          "is_active"
+        ],
+        "type": "object"
+      },
+      "SurveyRandomInput": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "period_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "scheduled_for": {
+            "type": "string"
+          },
+          "surveyors": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "period_id",
+          "count",
+          "surveyors",
+          "scheduled_for"
+        ],
+        "type": "object"
+      },
+      "SurveyVisit": {
+        "properties": {
+          "answers": {
+            "additionalProperties": {},
+            "nullable": true,
+            "type": "object"
+          },
+          "data_matches": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "visited_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answers",
+          "findings",
+          "recommendation",
+          "visited_at"
+        ],
+        "type": "object"
+      },
+      "SurveyVisitPage": {
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/SurveyQuestion"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "visit": {
+            "$ref": "#/components/schemas/SurveyVisitRow"
+          }
+        },
+        "required": [
+          "visit",
+          "questions"
+        ],
+        "type": "object"
+      },
+      "SurveyVisitRow": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "answers": {
+            "format": "byte",
+            "nullable": true,
+            "type": "string"
+          },
+          "application_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "class_name": {
+            "type": "string"
+          },
+          "data_matches": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "declared_housing": {
+            "nullable": true,
+            "type": "string"
+          },
+          "declared_parents_income": {
+            "type": "integer"
+          },
+          "declared_people": {
+            "type": "integer"
+          },
+          "filled_in": {
+            "type": "string"
+          },
+          "findings": {
+            "nullable": true,
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "recommendation": {
+            "nullable": true,
+            "type": "string"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "scheduled_for": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "selected_by": {
+            "type": "string"
+          },
+          "student_no": {
+            "type": "string"
+          },
+          "surveyor_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "surveyor_name": {
+            "type": "string"
+          },
+          "village": {
+            "type": "string"
+          },
+          "visited_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "application_id",
+          "round",
+          "surveyor_id",
+          "surveyor_name",
+          "scheduled_for",
+          "selected_by",
+          "filled_in",
+          "answers",
+          "student_no",
+          "full_name",
+          "class_name",
+          "declared_people",
+          "declared_parents_income",
+          "address",
+          "village"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "Bantuan Siswa API",
+    "version": "1"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/applications": {
+      "post": {
+        "operationId": "postApplications",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainstartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainidOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/mine": {
+      "get": {
+        "operationId": "getApplicationsMine",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainmineOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}": {
+      "get": {
+        "operationId": "getApplicationsByid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntakeView"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      },
+      "put": {
+        "operationId": "putApplicationsByid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntakeSaveInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainlockOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}/checks": {
+      "get": {
+        "operationId": "getApplicationsByidChecks",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Check"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      },
+      "post": {
+        "operationId": "postApplicationsByidChecks",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewCheckInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/applications/{id}/consent": {
+      "put": {
+        "operationId": "putApplicationsByidConsent",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntakeConsentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}/documents": {
+      "get": {
+        "operationId": "getApplicationsByidDocuments",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceAlbum"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      },
+      "post": {
+        "operationId": "postApplicationsByidDocuments",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "caption": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "reading_id": {
+                    "type": "string"
+                  },
+                  "replaces_id": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "taken_at": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceDocument"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}/history": {
+      "get": {
+        "operationId": "getApplicationsByidHistory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Event"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/applications/{id}/home": {
+      "put": {
+        "operationId": "putApplicationsByidHome",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationHomeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}/identity": {
+      "get": {
+        "operationId": "getApplicationsByidIdentity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewIdentityView"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      },
+      "post": {
+        "operationId": "postApplicationsByidIdentity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainconfirmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/applications/{id}/location": {
+      "get": {
+        "operationId": "getApplicationsByidLocation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationView"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/applications/{id}/nik": {
+      "put": {
+        "operationId": "putApplicationsByidNik",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainnikIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntakeNIKAnswer"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}/nik-check": {
+      "post": {
+        "operationId": "postApplicationsByidNikCheck",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainnikIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntakeNIKAnswer"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}/nik/open": {
+      "post": {
+        "operationId": "postApplicationsByidNikOpen",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainreasonIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainnikOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "NIK_OPEN"
+      }
+    },
+    "/applications/{id}/overrides": {
+      "post": {
+        "operationId": "postApplicationsByidOverrides",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScoringOverrideInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainidOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SCORE_OVERRIDE"
+      }
+    },
+    "/applications/{id}/proposal": {
+      "post": {
+        "operationId": "postApplicationsByidProposal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainproposalIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "RESULT_PROPOSE"
+      }
+    },
+    "/applications/{id}/readings": {
+      "post": {
+        "operationId": "postApplicationsByidReadings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationReadingInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainidOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}/recommendation": {
+      "post": {
+        "operationId": "postApplicationsByidRecommendation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/applications/{id}/reopen": {
+      "post": {
+        "operationId": "postApplicationsByidReopen",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainreasonIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "RESULT_PROPOSE"
+      }
+    },
+    "/applications/{id}/request-revision": {
+      "post": {
+        "operationId": "postApplicationsByidRequestRevision",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewCorrection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/applications/{id}/route-km": {
+      "put": {
+        "operationId": "putApplicationsByidRouteKm",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainrouteKmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/applications/{id}/score": {
+      "get": {
+        "operationId": "getApplicationsByidScore",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoringPanel"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/applications/{id}/staff-nik": {
+      "put": {
+        "operationId": "putApplicationsByidStaffNik",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainnikIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntakeNIKAnswer"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/applications/{id}/status": {
+      "get": {
+        "operationId": "getApplicationsByidStatus",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseflowStatus"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/applications/{id}/submit": {
+      "post": {
+        "operationId": "postApplicationsByidSubmit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/applications/{id}/survey": {
+      "get": {
+        "operationId": "getApplicationsByidSurvey",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainvisitOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      },
+      "post": {
+        "operationId": "postApplicationsByidSurvey",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurveyAssignInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_ASSIGN"
+      }
+    },
+    "/applications/{id}/visit-home": {
+      "put": {
+        "operationId": "putApplicationsByidVisitHome",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationHomeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      }
+    },
+    "/applications/{id}/visit-photos": {
+      "post": {
+        "operationId": "postApplicationsByidVisitPhotos",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "caption": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "reading_id": {
+                    "type": "string"
+                  },
+                  "replaces_id": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "taken_at": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceDocument"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      }
+    },
+    "/applications/{id}/visit-readings": {
+      "post": {
+        "operationId": "postApplicationsByidVisitReadings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationReadingInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainidOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      }
+    },
+    "/applications/{id}/withdraw": {
+      "post": {
+        "operationId": "postApplicationsByidWithdraw",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_FILL"
+      }
+    },
+    "/approval-requests": {
+      "get": {
+        "operationId": "getApprovalRequests",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "action",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "application",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Request"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/approval-requests/votes": {
+      "post": {
+        "operationId": "postApprovalRequestsVotes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainvoteManyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_VoteResult"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/approval-requests/{id}/votes": {
+      "post": {
+        "operationId": "postApprovalRequestsByidVotes",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainvoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainstatusOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/auth/first-login": {
+      "post": {
+        "operationId": "postAuthFirstLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainfirstLoginIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentitySignedIn"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [],
+        "x-public": true
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "postAuthLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainloginIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentitySignedIn"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [],
+        "x-public": true
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "postAuthLogout",
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [],
+        "x-public": true
+      }
+    },
+    "/auth/password": {
+      "post": {
+        "operationId": "postAuthPassword",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainpasswordIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SIGNED_IN"
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "postAuthRefresh",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentitySignedIn"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [],
+        "x-public": true
+      }
+    },
+    "/auth/second-factor": {
+      "post": {
+        "operationId": "postAuthSecondFactor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaincodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SIGNED_IN"
+      }
+    },
+    "/auth/second-factor/confirm": {
+      "post": {
+        "operationId": "postAuthSecondFactorConfirm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaincodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainrecoveryOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SIGNED_IN"
+      }
+    },
+    "/auth/second-factor/setup": {
+      "post": {
+        "operationId": "postAuthSecondFactorSetup",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainotpOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SIGNED_IN"
+      }
+    },
+    "/consent-text": {
+      "get": {
+        "operationId": "getConsentText",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainconsentOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/consent-texts": {
+      "post": {
+        "operationId": "postConsentTexts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntakeConsentText"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SETTINGS_MANAGE"
+      }
+    },
+    "/documents/{id}": {
+      "patch": {
+        "operationId": "patchDocumentsByid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/evidence-types": {
+      "get": {
+        "operationId": "getEvidenceTypes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Kind"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SETTINGS_MANAGE"
+      },
+      "post": {
+        "operationId": "postEvidenceTypes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceKind"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaincodeOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SETTINGS_MANAGE"
+      }
+    },
+    "/evidence-types/{code}": {
+      "patch": {
+        "operationId": "patchEvidenceTypesBycode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceKind"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SETTINGS_MANAGE"
+      }
+    },
+    "/files/{id}": {
+      "get": {
+        "operationId": "getFilesByid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "file"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainhealthOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [],
+        "x-public": true
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentityMe"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SIGNED_IN"
+      }
+    },
+    "/overrides/{id}/revoke": {
+      "post": {
+        "operationId": "postOverridesByidRevoke",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SCORE_OVERRIDE"
+      }
+    },
+    "/periods": {
+      "get": {
+        "operationId": "getPeriods",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Period"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "PERIOD_MANAGE"
+      },
+      "post": {
+        "operationId": "postPeriods",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseflowPeriodInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainidOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "PERIOD_MANAGE"
+      }
+    },
+    "/periods/current": {
+      "get": {
+        "operationId": "getPeriodsCurrent",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaincurrentOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/periods/{id}": {
+      "patch": {
+        "operationId": "patchPeriodsByid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseflowPeriodInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "PERIOD_MANAGE"
+      }
+    },
+    "/periods/{id}/form": {
+      "get": {
+        "operationId": "getPeriodsByidForm",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseflowForm"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/periods/{id}/numbers": {
+      "get": {
+        "operationId": "getPeriodsByidNumbers",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightNumbers"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "REPORT_READ"
+      }
+    },
+    "/periods/{id}/proposals": {
+      "get": {
+        "operationId": "getPeriodsByidProposals",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionProposals"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "RESULT_PROPOSE"
+      },
+      "post": {
+        "operationId": "postPeriodsByidProposals",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainproposalsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_ProposeResult"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "RESULT_PROPOSE"
+      }
+    },
+    "/periods/{id}/results": {
+      "get": {
+        "operationId": "getPeriodsByidResults",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Result"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "RESULT_EXPORT"
+      }
+    },
+    "/periods/{id}/results.xlsx": {
+      "get": {
+        "operationId": "getPeriodsByidResultsXlsx",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "file"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "RESULT_EXPORT"
+      }
+    },
+    "/queue": {
+      "get": {
+        "operationId": "getQueue",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "period",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "mine",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainqueueOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "CASE_CHECK"
+      }
+    },
+    "/regions": {
+      "get": {
+        "operationId": "getRegions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "parent",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Region"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/roles": {
+      "get": {
+        "operationId": "getRoles",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Role"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "ACCESS_MANAGE"
+      }
+    },
+    "/rubrics": {
+      "get": {
+        "operationId": "getRubrics",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Formula"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "FORMULA_PROPOSE"
+      },
+      "post": {
+        "operationId": "postRubrics",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScoringFormula"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainidOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "FORMULA_PROPOSE"
+      }
+    },
+    "/schools/{slug}": {
+      "get": {
+        "operationId": "getSchoolsByslug",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainschoolPublic"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [],
+        "x-public": true
+      }
+    },
+    "/setup": {
+      "get": {
+        "operationId": "getSetup",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mainneeded"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [],
+        "x-public": true
+      },
+      "post": {
+        "operationId": "postSetup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdentitySetupInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainsetupOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [],
+        "x-public": true
+      }
+    },
+    "/students": {
+      "get": {
+        "operationId": "getStudents",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Student"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "STUDENT_LIST"
+      }
+    },
+    "/students/import": {
+      "post": {
+        "operationId": "postStudentsImport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainstudentsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentityImportResult"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "STUDENT_LIST"
+      }
+    },
+    "/survey-questions": {
+      "get": {
+        "operationId": "getSurveyQuestions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "all",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Question"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      },
+      "post": {
+        "operationId": "postSurveyQuestions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurveyQuestion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaincodeOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SETTINGS_MANAGE"
+      }
+    },
+    "/survey-questions/{code}": {
+      "patch": {
+        "operationId": "patchSurveyQuestionsBycode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurveyQuestion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "SETTINGS_MANAGE"
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "getUsers",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "staff",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_UserRow"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "ACCESS_MANAGE"
+      },
+      "post": {
+        "operationId": "postUsers",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdentityNewUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentityIssuedCode"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "ACCESS_MANAGE"
+      }
+    },
+    "/users/{id}": {
+      "patch": {
+        "operationId": "patchUsersByid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdentityUserChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "ACCESS_MANAGE"
+      }
+    },
+    "/users/{id}/first-code": {
+      "post": {
+        "operationId": "postUsersByidFirstCode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentityIssuedCode"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "ACCESS_MANAGE"
+      }
+    },
+    "/users/{id}/roles": {
+      "put": {
+        "operationId": "putUsersByidRoles",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainrolesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "ACCESS_MANAGE"
+      }
+    },
+    "/villages": {
+      "get": {
+        "operationId": "getVillages",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Region"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "APPLICATION_READ"
+      }
+    },
+    "/visits": {
+      "get": {
+        "operationId": "getVisits",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "open",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_VisitRow"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      }
+    },
+    "/visits/checked": {
+      "post": {
+        "operationId": "postVisitsChecked",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaincheckedIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_CheckedResult"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      }
+    },
+    "/visits/form.xlsx": {
+      "get": {
+        "operationId": "getVisitsFormXlsx",
+        "responses": {
+          "200": {
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "file"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      }
+    },
+    "/visits/random": {
+      "post": {
+        "operationId": "postVisitsRandom",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurveyRandomInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainpickedOut"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_ASSIGN"
+      }
+    },
+    "/visits/{id}": {
+      "get": {
+        "operationId": "getVisitsByid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurveyVisitPage"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      },
+      "put": {
+        "operationId": "putVisitsByid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurveyVisit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "VISIT_RECORD"
+      }
+    },
+    "/workflows": {
+      "get": {
+        "operationId": "getWorkflows",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items_Workflow"
+                }
+              }
+            },
+            "description": "ok"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "WORKFLOW_MANAGE"
+      }
+    },
+    "/workflows/{action}": {
+      "put": {
+        "operationId": "putWorkflowsByaction",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainapproversIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "done"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "problem"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "WORKFLOW_MANAGE"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/api"
+    }
+  ]
+}

@@ -114,7 +114,6 @@ func (Store) ActiveFormula(ctx context.Context) (uuid.UUID, error) {
 	return id, err
 }
 
-// Activate makes a formula live; the trigger refuses it without an agreed request.
 func (Store) Activate(ctx context.Context, id, approver uuid.UUID) (uuid.UUID, error) {
 	var previous uuid.UUID
 	err := db.Tx(ctx).GetContext(ctx, &previous, `SELECT id FROM rubric WHERE status = 'ACTIVE' AND id <> $1

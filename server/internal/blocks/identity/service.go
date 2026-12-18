@@ -27,15 +27,13 @@ type Service struct {
 	now        contract.Clock
 	skip2FA    bool
 	attemptKey []byte
-	keys       sync.Map // key id -> raw key
+	keys       sync.Map
 }
 
 func NewService(store *Store, master *crypto.Master, tokens *web.Tokens, bus contract.Bus, now contract.Clock, skip2FA bool) *Service {
 	return &Service{store: store, master: master, tokens: tokens, bus: bus, now: now, skip2FA: skip2FA,
 		attemptKey: master.Derive("attempt-subject")}
 }
-
-// ---------- first setup ----------
 
 // PrepareSetup prints a one-time code on the server console when the server has no school yet.
 func (s *Service) PrepareSetup(ctx context.Context) (string, error) {
@@ -105,7 +103,6 @@ func keyAAD(school uuid.UUID, purpose string, version int) string {
 	return fmt.Sprintf("encryption_key|%s|%s|%d", school, purpose, version)
 }
 
-// CheckMaster refuses to start with a master key that does not open the stored keys.
 func (s *Service) CheckMaster(ctx context.Context) error {
 	keys, err := s.store.AllKeys(ctx)
 	if err != nil {
@@ -119,7 +116,6 @@ func (s *Service) CheckMaster(ctx context.Context) error {
 	return nil
 }
 
-// RelockKeys locks every key again with a new master key. No NIK has to change.
 func (s *Service) RelockKeys(ctx context.Context, next *crypto.Master) (int, error) {
 	keys, err := s.store.AllKeys(ctx)
 	if err != nil {
@@ -141,8 +137,6 @@ func (s *Service) RelockKeys(ctx context.Context, next *crypto.Master) (int, err
 	}
 	return len(keys), nil
 }
-
-// ---------- keys, NIK and family card ----------
 
 func (s *Service) key(ctx context.Context, purpose string) (uuid.UUID, []byte, error) {
 	k, err := s.store.ActiveKey(ctx, purpose)
@@ -169,7 +163,6 @@ func nikAAD(_ context.Context, p contract.NIKPlace) string {
 	return fmt.Sprintf("%s|%s|%s", p.Table, p.Row, p.Column)
 }
 
-// SealNIK is the only way a NIK is stored: encrypted for its school, table, row and column.
 func (s *Service) SealNIK(ctx context.Context, nik string, place contract.NIKPlace) (contract.SealedNIK, error) {
 	clean, err := CleanNIK(nik)
 	if err != nil {
@@ -194,7 +187,6 @@ func (s *Service) SealNIK(ctx context.Context, nik string, place contract.NIKPla
 	return contract.SealedNIK{Enc: enc, KeyID: keyID, HMAC: hash, Last4: Last4(clean)}, nil
 }
 
-// OpenNIK reads a NIK back. The caller writes the VIEW row with its reason.
 func (s *Service) OpenNIK(ctx context.Context, enc []byte, keyID uuid.UUID, place contract.NIKPlace) (string, error) {
 	k, err := s.store.KeyByID(ctx, keyID)
 	if err != nil {
@@ -241,8 +233,6 @@ func (s *Service) currentSchool(ctx context.Context) (uuid.UUID, error) {
 	return id, err
 }
 
-// ---------- sign-in ----------
-
 type SignedIn struct {
 	AccessToken  string    `json:"access_token"`
 	ExpiresAt    time.Time `json:"expires_at"`
@@ -275,7 +265,6 @@ func (s *Service) tooMany(ctx context.Context, action string, limit int, subject
 	return nil
 }
 
-// Limit counts one try of an action for a subject and refuses once the limit for this window is reached.
 func (s *Service) Limit(ctx context.Context, action, key string, limit int) error {
 	actor, _ := contract.ActorFrom(ctx)
 	subject := s.subject(strings.ToLower(action), key)
@@ -352,7 +341,6 @@ func (s *Service) startSession(ctx context.Context, school uuid.UUID, acc Accoun
 		Refresh: fmt.Sprintf("%s.%s.%s", school, sess.ID, secret), RefreshUntil: sess.ExpiresAt}, nil
 }
 
-// Refresh swaps a renewal token for a new one. Using an old one again ends the whole sign-in.
 func (s *Service) Refresh(ctx context.Context, cookie string) (SignedIn, error) {
 	parts := strings.SplitN(cookie, ".", 3)
 	if len(parts) != 3 {
@@ -412,7 +400,6 @@ func (s *Service) SignOut(ctx context.Context, cookie string) error {
 	return s.store.RevokeFamily(ctx, school, sess.FamilyID)
 }
 
-// FirstSignIn sets the first password with the code an assessor gave at the school.
 func (s *Service) FirstSignIn(ctx context.Context, slug, login, code, password, ip string) (SignedIn, error) {
 	school, err := s.enterSchool(ctx, slug)
 	if err != nil {
@@ -453,7 +440,6 @@ func (s *Service) ChangePassword(ctx context.Context, actor contract.Actor, curr
 	return s.store.SetPassword(ctx, actor.UserID, crypto.HashPassword(next))
 }
 
-// Authenticate is called on every request: the session must be live and the account active.
 func (s *Service) Authenticate(ctx context.Context, c web.Claims) (contract.Actor, error) {
 	check, err := s.store.CheckSession(ctx, c.SessionID, c.UserID)
 	if err != nil {
@@ -464,13 +450,11 @@ func (s *Service) Authenticate(ctx context.Context, c web.Claims) (contract.Acto
 	}
 	actor := contract.Actor{UserID: c.UserID, SchoolID: c.SchoolID, SessionID: c.SessionID, IsStaff: check.IsStaff}
 	if check.IsStaff && !check.SecondFactorOK && !s.skip2FA {
-		return actor, nil // only routes for setting up or giving the second factor
+		return actor, nil
 	}
 	actor.Rights, err = s.store.Rights(ctx, c.UserID)
 	return actor, err
 }
-
-// ---------- second factor ----------
 
 var totpOpts = totp.ValidateOpts{Period: 30, Skew: 0, Digits: otp.DigitsSix, Algorithm: otp.AlgorithmSHA1}
 
@@ -517,7 +501,6 @@ func (s *Service) totpSecret(ctx context.Context, acc Account) (string, error) {
 	return string(secret), err
 }
 
-// matchStep finds which 30-second step a code belongs to, one step either side for clock drift.
 func (s *Service) matchStep(secret, code string) (int64, bool) {
 	now := s.now()
 	for _, d := range []time.Duration{0, -30 * time.Second, 30 * time.Second} {
@@ -609,8 +592,6 @@ func (s *Service) useRecovery(ctx context.Context, acc Account, code string) boo
 	return false
 }
 
-// ---------- who am I ----------
-
 type Me struct {
 	User struct {
 		ID       uuid.UUID `json:"id"`
@@ -660,8 +641,6 @@ func (s *Service) School(ctx context.Context, slug string) (School, error) {
 	return s.store.SchoolBySlug(ctx, slug)
 }
 
-// ---------- people and roles ----------
-
 func (s *Service) Roles(ctx context.Context) ([]Role, error) { return s.store.Roles(ctx) }
 
 func (s *Service) Users(ctx context.Context, staffOnly bool) ([]UserRow, error) {
@@ -680,7 +659,6 @@ type IssuedCode struct {
 	ExpiresAt time.Time `json:"expires_at"`
 }
 
-// AddUser creates a staff member; they set their password with the code shown once.
 func (s *Service) AddUser(ctx context.Context, actor contract.Actor, in NewUser) (IssuedCode, error) {
 	login := NormalizeLogin(in.Login)
 	if login == "" || strings.TrimSpace(in.FullName) == "" {
@@ -772,8 +750,6 @@ func (s *Service) note(ctx context.Context, actor contract.Actor, action, subjec
 	return s.bus.Publish(ctx, contract.SchoolNoted{ActorID: actor.UserID, Action: action, Subject: subject, Detail: detail})
 }
 
-// ---------- students ----------
-
 func (s *Service) Students(ctx context.Context) ([]Student, error) { return s.store.Students(ctx) }
 
 type ImportResult struct {
@@ -781,7 +757,6 @@ type ImportResult struct {
 	Updated int `json:"updated"`
 }
 
-// ImportStudents loads the whole list or nothing. Each student gets an account with the Applicant role.
 func (s *Service) ImportStudents(ctx context.Context, actor contract.Actor, rows []StudentRow) (ImportResult, error) {
 	var res ImportResult
 	if len(rows) == 0 {
@@ -834,7 +809,6 @@ func rowProblem(i int, field string, err error) error {
 	return err
 }
 
-// StudentOf gives the student record of an applicant's account.
 func (s *Service) StudentOf(ctx context.Context, user uuid.UUID) (Student, error) {
 	return s.store.StudentByUser(ctx, user)
 }
@@ -847,12 +821,10 @@ func (s *Service) SchoolInfo(ctx context.Context, id uuid.UUID) (School, error) 
 	return s.store.SchoolByID(ctx, id)
 }
 
-// RightsOf reads a person's rights, for commands that act as a named staff member.
 func (s *Service) RightsOf(ctx context.Context, user uuid.UUID) (map[string]contract.Reach, error) {
 	return s.store.Rights(ctx, user)
 }
 
-// SetPassword sets a password directly; only the development seed uses it.
 func (s *Service) SetPassword(ctx context.Context, user uuid.UUID, password string) error {
 	return s.store.SetPassword(ctx, user, crypto.HashPassword(password))
 }

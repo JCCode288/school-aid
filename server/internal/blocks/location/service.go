@@ -39,7 +39,6 @@ func (s *Service) Regions(ctx context.Context, parent string) ([]Region, error) 
 	return s.store.Regions(ctx, parent)
 }
 
-// AddReading keeps every position the phone reports, also a refusal with its reason.
 func (s *Service) AddReading(ctx context.Context, actor contract.Actor, right string, app uuid.UUID, r ReadingInput) (uuid.UUID, error) {
 	if _, err := s.access(ctx, actor, right, app); err != nil {
 		return uuid.Nil, err
@@ -68,7 +67,6 @@ func (s *Service) SetHomeByFamily(ctx context.Context, actor contract.Actor, app
 	return s.store.SetHome(ctx, app, "FAMILY", h, actor.UserID)
 }
 
-// SetHomeByVisitor records where the assessor found the home; the family's pin stays as it was.
 func (s *Service) SetHomeByVisitor(ctx context.Context, actor contract.Actor, app uuid.UUID, h HomeInput) error {
 	if _, err := s.access(ctx, actor, "VISIT_RECORD", app); err != nil {
 		return err
@@ -117,7 +115,6 @@ func (s *Service) View(ctx context.Context, actor contract.Actor, app uuid.UUID)
 	return v, err
 }
 
-// Hints gives distance and area need for scoring and the case page; neither carries a weight yet.
 func (s *Service) Hints(ctx context.Context, app uuid.UUID) (km, need *float64, village string, err error) {
 	c, err := s.store.Check(ctx, app)
 	if err != nil {
@@ -130,7 +127,6 @@ func (s *Service) Hints(ctx context.Context, app uuid.UUID) (km, need *float64, 
 	return c.KmToSchool, c.AreaNeed, village, err
 }
 
-// Address gives where the family said it lives, for the visit list.
 func (s *Service) Address(ctx context.Context, app uuid.UUID) (string, string, error) {
 	hs, err := s.store.Homes(ctx, app)
 	if err != nil {

@@ -1,4 +1,3 @@
-// Package files keeps file bytes in S3-compatible storage. The browser never reaches it.
 package files
 
 import (
@@ -37,7 +36,6 @@ func NewS3(endpoint, region, bucket, access, secret string) *S3 {
 	return &S3{client: c, bucket: bucket}
 }
 
-// EnsureBucket creates the bucket on first start; it already existing is fine.
 func (s *S3) EnsureBucket(ctx context.Context) error {
 	_, err := s.client.HeadBucket(ctx, &s3.HeadBucketInput{Bucket: &s.bucket})
 	if err == nil {
@@ -75,7 +73,6 @@ func (s *S3) Delete(ctx context.Context, key string) error {
 	return err
 }
 
-// Memory is a Store for tests.
 type Memory struct {
 	mu    sync.Mutex
 	Files map[string][]byte

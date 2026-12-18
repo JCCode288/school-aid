@@ -1,5 +1,3 @@
-// Package jobs runs work after the request with River, stored in PostgreSQL.
-// A job is added inside the request's transaction: it runs only if the request is saved.
 package jobs
 
 import (
@@ -24,7 +22,6 @@ type Runner struct {
 
 func NewWorkers() *river.Workers { return river.NewWorkers() }
 
-// Start opens the insert client on the request pool and, when work is true, the worker client.
 func Start(ctx context.Context, pool *db.Pool, workers *river.Workers, work bool) (*Runner, error) {
 	ins, err := river.NewClient(riverdatabasesql.New(pool.SQL.DB), &river.Config{Schema: schema, Workers: workers})
 	if err != nil {
@@ -48,7 +45,6 @@ func Start(ctx context.Context, pool *db.Pool, workers *river.Workers, work bool
 	return r, nil
 }
 
-// Add enqueues a job in the current request's transaction.
 func (r *Runner) Add(ctx context.Context, args river.JobArgs) error {
 	if r == nil {
 		return nil

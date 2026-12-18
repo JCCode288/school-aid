@@ -1,4 +1,3 @@
-// Package decision owns the result: proposals against the quota, the agreed decision and the results page.
 package decision
 
 import (
@@ -26,5 +25,4 @@ func CheckProposal(p Proposal, status string) error {
 	return nil
 }
 
-// QuotaWarning is true when the approvals already given or proposed would pass the quota.
 func QuotaWarning(quota, approved, proposedApprove int) bool { return approved+proposedApprove > quota }

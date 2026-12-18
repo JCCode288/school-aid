@@ -1,5 +1,3 @@
-// Package web sets up Echo: every route names its right, runs in one transaction for one school,
-// and answers errors as codes.
 package web
 
 import (
@@ -30,16 +28,15 @@ const (
 type Route struct {
 	Method, Path, Right string
 	Handle              echo.HandlerFunc
-	MaxBody             int64    // bytes; 1 MB when zero
-	In, Out             any      // request and answer types, for the OpenAPI file
-	Query               []string // query parameters
-	Upload              bool     // multipart file upload
-	File                string   // content type of a file answer
-	Created             bool     // answers 201
-	NoBody              bool     // a POST without a body
+	MaxBody             int64
+	In, Out             any
+	Query               []string
+	Upload              bool
+	File                string
+	Created             bool
+	NoBody              bool
 }
 
-// Sessions turns valid token claims into the actor of the request; identity implements it.
 type Sessions interface {
 	Authenticate(ctx context.Context, c Claims) (contract.Actor, error)
 }
@@ -80,7 +77,6 @@ func (s *Server) Mount(routes ...Route) {
 	}
 }
 
-// CheckSpec refuses to start when the routes and the OpenAPI file disagree about any right.
 func (s *Server) CheckSpec(spec *openapi3.T) error {
 	inSpec := map[string]string{}
 	for path, item := range spec.Paths.Map() {
@@ -114,6 +110,34 @@ func (s *Server) CheckSpec(spec *openapi3.T) error {
 }
 
 func (s *Server) Rights() map[string]string { return s.mounted }
+
+type RouteType struct {
+	In, Out any
+	Query   []string
+	Upload  bool
+	File    string
+	Created bool
+	NoBody  bool
+}
+
+func (s *Server) Annotate(types map[string]RouteType) error {
+	seen := map[string]bool{}
+	for i := range s.routes {
+		r := &s.routes[i]
+		t, ok := types[r.Method+" "+r.Path]
+		if !ok {
+			continue
+		}
+		seen[r.Method+" "+r.Path] = true
+		r.In, r.Out, r.Query, r.Upload, r.File, r.Created, r.NoBody = t.In, t.Out, t.Query, t.Upload, t.File, t.Created, t.NoBody
+	}
+	for k := range types {
+		if !seen[k] {
+			return fmt.Errorf("types for a route that does not exist: %s", k)
+		}
+	}
+	return nil
+}
 
 func (s *Server) wrap(r Route) echo.HandlerFunc {
 	limit := r.MaxBody
@@ -187,8 +211,6 @@ func (s *Server) bearer(req *http.Request) (Claims, error) {
 	return c, nil
 }
 
-// bufferedWriter holds the answer until the transaction is committed, so a client never sees
-// success for a rolled-back change. Once committed (a stream calls db.CommitNow), writes pass through.
 type bufferedWriter struct {
 	inner  http.ResponseWriter
 	unit   *db.Unit
@@ -321,7 +343,6 @@ func echoPath(p string) string {
 	return b.String()
 }
 
-// ClientIP is the address used for limits on tries.
 func ClientIP(c echo.Context) string {
 	ip := c.RealIP()
 	if h, _, err := net.SplitHostPort(ip); err == nil {

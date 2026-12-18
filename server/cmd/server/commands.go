@@ -25,8 +25,6 @@ import (
 	"schoolaid/migrations"
 )
 
-// migrate applies the scripts with the owner login, then makes sure the server's own login exists
-// with only the rights it needs: SET ROLE aid_app per request, and River's job tables.
 func migrate(ctx context.Context, cfg config.Config) error {
 	if cfg.OwnerDatabaseURL == "" {
 		return errors.New("AID_OWNER_DATABASE_URL is required to migrate")
@@ -62,7 +60,6 @@ func migrate(ctx context.Context, cfg config.Config) error {
 	return nil
 }
 
-// regionsCommand loads villages and their districts, regencies and provinces from a CSV file.
 func regionsCommand(ctx context.Context, cfg config.Config, args []string) error {
 	if len(args) != 2 || args[0] != "load" {
 		return errors.New("usage: server regions load <file.csv>")
@@ -165,14 +162,12 @@ func keyCommand(ctx context.Context, cfg config.Config, args []string) error {
 	return fmt.Errorf("unknown key command %q", args[0])
 }
 
-// openOwner connects with the owner login, for commands that span every school.
 func openOwner(ctx context.Context, cfg config.Config) (*db.Pool, *crypto.Master, *files.S3, error) {
 	owner := cfg
 	owner.DatabaseURL = cfg.OwnerDatabaseURL
 	return open(ctx, owner)
 }
 
-// formulaCommand proposes a formula from a file; the formula workflow's approvers agree to it in the app.
 func formulaCommand(ctx context.Context, cfg config.Config, args []string) error {
 	fs := flag.NewFlagSet("formula", flag.ContinueOnError)
 	school := fs.String("school", "", "school address (slug)")
@@ -209,7 +204,6 @@ func formulaCommand(ctx context.Context, cfg config.Config, args []string) error
 	})
 }
 
-// asStaff runs fn for one school as one of its staff, for commands.
 func (a *App) asStaff(ctx context.Context, slug, login string, fn func(ctx context.Context, actor contract.Actor) error) error {
 	return a.Pool.Unscoped(ctx, func(ctx context.Context) error {
 		var school, user contract.ID

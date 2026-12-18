@@ -1,5 +1,3 @@
-// Package crypto locks, opens and hashes values with keys from the standard library.
-// Business code never calls it with a readable NIK directly; identity does.
 package crypto
 
 import (
@@ -20,7 +18,6 @@ import (
 	"golang.org/x/crypto/argon2"
 )
 
-// Master locks the keys in encryption_key. It comes from a file and is never stored in the database.
 type Master struct {
 	ID  string
 	key []byte
@@ -39,13 +36,11 @@ func LoadMaster(path string) (*Master, error) {
 	return &Master{ID: hex.EncodeToString(sum[:4]), key: key}, nil
 }
 
-// NewMasterHex makes a new master key for a fresh installation.
 func NewMasterHex() string { return hex.EncodeToString(Random(32)) }
 
 func (m *Master) Lock(raw []byte, aad string) ([]byte, error)      { return seal(m.key, raw, aad) }
 func (m *Master) Unlock(locked []byte, aad string) ([]byte, error) { return open(m.key, locked, aad) }
 
-// Derive gives a key for one purpose, such as signing sign-in tokens.
 func (m *Master) Derive(purpose string) []byte {
 	k, err := hkdf.Key(sha256.New, m.key, nil, purpose, 32)
 	if err != nil {
@@ -54,7 +49,6 @@ func (m *Master) Derive(purpose string) []byte {
 	return k
 }
 
-// Seal encrypts with AES-256-GCM; aad ties the value to its place, so a copied value fails to open.
 func Seal(key, plain []byte, aad string) ([]byte, error)  { return seal(key, plain, aad) }
 func Open(key, sealed []byte, aad string) ([]byte, error) { return open(key, sealed, aad) }
 

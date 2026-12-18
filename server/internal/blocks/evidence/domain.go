@@ -1,4 +1,3 @@
-// Package evidence owns the kinds of files, the albums, their captions and their limits.
 package evidence
 
 import (
@@ -27,7 +26,6 @@ type Kind struct {
 	Required       bool     `db:"-" json:"required"`
 }
 
-// Sniff reads the type from the bytes, never from the name the phone gave.
 func Sniff(head []byte) (string, error) {
 	if len(head) >= 12 && bytes.Equal(head[4:8], []byte("ftyp")) {
 		brand := string(head[8:12])
@@ -54,7 +52,6 @@ func Accepts(k Kind, mime string) bool {
 	return true
 }
 
-// Group is the kind whose limit this kind shares, for example inside and outside house photos.
 func Group(k Kind) string {
 	if k.CountsToward != nil {
 		return *k.CountsToward
@@ -62,7 +59,6 @@ func Group(k Kind) string {
 	return k.Code
 }
 
-// CheckLimit refuses a new file over the limit of its kind or its group. A retake is not counted.
 func CheckLimit(kind Kind, kinds map[string]Kind, live map[string]int, retake bool) error {
 	if retake {
 		return nil

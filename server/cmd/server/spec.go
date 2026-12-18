@@ -16,7 +16,6 @@ import (
 	"schoolaid/internal/platform/files"
 )
 
-// SpecJSON renders the OpenAPI file from the mounted routes.
 func (a *App) SpecJSON() ([]byte, error) {
 	b, err := json.MarshalIndent(a.Server.Spec("1"), "", "  ")
 	if err != nil {
@@ -25,7 +24,6 @@ func (a *App) SpecJSON() ([]byte, error) {
 	return append(b, '\n'), nil
 }
 
-// checkSpec refuses to start when the committed OpenAPI file is not the one the routes produce.
 func (a *App) checkSpec() error {
 	spec, err := openapi3.NewLoader().LoadFromData(api.Spec)
 	if err != nil {
@@ -37,7 +35,6 @@ func (a *App) checkSpec() error {
 	return nil
 }
 
-// specCommand writes api/openapi.json, or with --check fails when it is out of date.
 func specCommand(ctx context.Context, cfg config.Config, args []string) error {
 	master, _ := crypto.LoadMaster(cfg.MasterKeyFile)
 	if master == nil {

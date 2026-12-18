@@ -1,5 +1,3 @@
-// Package review confirms who the applicant is and checks the evidence: by a person now, by a machine later.
-// Every check is a strategy that saves a check_result with its version.
 package review
 
 import (
@@ -36,13 +34,11 @@ func CheckCheck(c CheckInput) error {
 	return nil
 }
 
-// Choice is what the assessor recommends after checking.
 type Choice struct {
-	Choice string `json:"choice"` // SURVEY, PROPOSE (aid without a visit) or REJECT
+	Choice string `json:"choice"`
 	Reason string `json:"reason"`
 }
 
-// CheckChoice applies the survey rule of the period and the need for a written reason.
 func CheckChoice(c Choice, surveyRule, systemRecommendation string, identityConfirmed bool) error {
 	if !identityConfirmed {
 		return contract.Conflict("identity_not_confirmed")

@@ -53,7 +53,6 @@ func (Store) AddCheck(ctx context.Context, app uuid.UUID, in CheckInput, checker
 	return err
 }
 
-// IdentityConfirmed is true when the latest identity check since the last sending passed.
 func (Store) IdentityConfirmed(ctx context.Context, app uuid.UUID, since *time.Time) (bool, error) {
 	var result *string
 	err := db.Tx(ctx).GetContext(ctx, &result, `SELECT result FROM check_result WHERE application_id = $1 AND check_code = 'IDENTITY'

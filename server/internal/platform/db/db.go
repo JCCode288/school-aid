@@ -1,4 +1,3 @@
-// Package db gives every request and job one transaction, limited to one school.
 package db
 
 import (
@@ -35,7 +34,6 @@ func (p *Pool) Close() {
 	p.PG.Close()
 }
 
-// Unit is the transaction of one request or job.
 type Unit struct {
 	Tx        *sqlx.Tx
 	committed bool
@@ -44,8 +42,6 @@ type Unit struct {
 
 type unitKey struct{}
 
-// Begin opens a transaction as aid_app. With a school, rows of other schools stay invisible;
-// without one (sign-in lookup, first setup) every school-owned table shows nothing.
 func (p *Pool) Begin(ctx context.Context, school *uuid.UUID) (context.Context, *Unit, error) {
 	tx, err := p.SQL.BeginTxx(ctx, nil)
 	if err != nil {
@@ -66,7 +62,6 @@ func (p *Pool) Begin(ctx context.Context, school *uuid.UUID) (context.Context, *
 	return ctx, u, nil
 }
 
-// SetSchool limits the open transaction to one school.
 func SetSchool(ctx context.Context, school uuid.UUID) error {
 	_, err := Tx(ctx).ExecContext(ctx, "SELECT set_config('app.school_id', $1, true)", school.String())
 	return err
@@ -95,7 +90,6 @@ func (u *Unit) Rollback() {
 
 func (u *Unit) Committed() bool { return u.committed }
 
-// Tx returns the transaction of the current request. Calling it outside one is a programming error.
 func Tx(ctx context.Context) *sqlx.Tx {
 	u, ok := ctx.Value(unitKey{}).(*Unit)
 	if !ok {
@@ -104,7 +98,6 @@ func Tx(ctx context.Context) *sqlx.Tx {
 	return u.Tx
 }
 
-// CommitNow commits before a streamed response, so the history row is saved before the bytes leave.
 func CommitNow(ctx context.Context) error {
 	u, ok := ctx.Value(unitKey{}).(*Unit)
 	if !ok {
@@ -113,13 +106,11 @@ func CommitNow(ctx context.Context) error {
 	return u.Commit()
 }
 
-// AfterCommit runs f once the transaction is saved, for example to start a job worker.
 func AfterCommit(ctx context.Context, f func()) {
 	u := ctx.Value(unitKey{}).(*Unit)
 	u.onCommit = append(u.onCommit, f)
 }
 
-// RawTx exposes the database/sql transaction, for River's InsertTx.
 func RawTx(ctx context.Context) *sql.Tx { return Tx(ctx).Tx }
 
 // InSchool runs fn in its own transaction for one school. Used by jobs and commands.
@@ -127,7 +118,6 @@ func (p *Pool) InSchool(ctx context.Context, school uuid.UUID, fn func(ctx conte
 	return p.run(ctx, &school, fn)
 }
 
-// Unscoped runs fn as aid_app with no school set: only setup and sign-in lookups use it.
 func (p *Pool) Unscoped(ctx context.Context, fn func(ctx context.Context) error) error {
 	return p.run(ctx, nil, fn)
 }
@@ -144,7 +134,6 @@ func (p *Pool) run(ctx context.Context, school *uuid.UUID, fn func(ctx context.C
 	return u.Commit()
 }
 
-// BeginOwner opens a transaction with the login's own rights, for owner commands that span every school.
 func (p *Pool) BeginOwner(ctx context.Context) (context.Context, *Unit, error) {
 	tx, err := p.SQL.BeginTxx(ctx, nil)
 	if err != nil {

@@ -13,13 +13,10 @@ import (
 	"github.com/shopspring/decimal"
 )
 
-// Items is the shape of every list answer.
 type Items[T any] struct {
 	Items []T `json:"items"`
 }
 
-// Spec builds the OpenAPI document from the mounted routes and their request and answer types.
-// The file in the repository is generated from it, and the app's types are generated from that file.
 func (s *Server) Spec(version string) *openapi3.T {
 	t := &openapi3.T{
 		OpenAPI: "3.0.3",
@@ -159,9 +156,16 @@ func (g *schemaGen) ref(t reflect.Type) *openapi3.SchemaRef {
 	case reflect.Interface:
 		return openapi3.NewSchemaRef("", openapi3.NewSchema())
 	case reflect.Struct:
+		if t.Name() == "" {
+			obj := openapi3.NewObjectSchema()
+			var required []string
+			g.fields(t, obj, &required)
+			obj.Required = required
+			return openapi3.NewSchemaRef("", obj)
+		}
 		name := schemaName(t)
 		if _, ok := g.schemas[name]; !ok {
-			g.schemas[name] = nil // stops recursion on self-referencing types
+			g.schemas[name] = nil
 			obj := openapi3.NewObjectSchema()
 			var required []string
 			g.fields(t, obj, &required)
@@ -231,7 +235,6 @@ func schemaName(t reflect.Type) string {
 	return strings.ToUpper(pkg[:1]) + pkg[1:] + clean
 }
 
-// RoutesWithoutTypes lists JSON routes that name no request or answer type; the spec test fails on them.
 func (s *Server) RoutesWithoutTypes() []string {
 	var out []string
 	for _, r := range s.routes {

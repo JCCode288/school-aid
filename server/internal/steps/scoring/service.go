@@ -9,7 +9,6 @@ import (
 	"schoolaid/internal/contract"
 )
 
-// Location gives the hints saved beside every score; they carry no weight in formula version 1.
 type Location interface {
 	Hints(ctx context.Context, app uuid.UUID) (km, need *float64, village string, err error)
 }
@@ -38,7 +37,6 @@ func NewService(location Location, approvals Approvals, bus contract.Bus) *Servi
 func (s *Service) Name() string              { return "scoring" }
 func (s *Service) Needed(contract.Case) bool { return true }
 
-// Start scores a sent form and reports that scoring is done.
 func (s *Service) Start(ctx context.Context, c contract.Case) error {
 	if err := s.Rescore(ctx, c); err != nil {
 		return err
@@ -46,7 +44,6 @@ func (s *Service) Start(ctx context.Context, c contract.Case) error {
 	return s.bus.Publish(ctx, contract.StepFinished{CaseID: c.ID, Step: "scoring", Outcome: "scored"})
 }
 
-// Rescore adds a new scoring run with the case's formula; earlier runs stay for the record.
 func (s *Service) Rescore(ctx context.Context, c contract.Case) error {
 	f, err := s.store.Formula(ctx, c.RubricID)
 	if err != nil {
@@ -77,9 +74,6 @@ func (s *Service) ActiveRubric(ctx context.Context) (uuid.UUID, error) {
 	return s.store.ActiveFormula(ctx)
 }
 
-// ---------- formula ----------
-
-// ProposeFormula saves a formula as a draft and asks the formula workflow to agree.
 func (s *Service) ProposeFormula(ctx context.Context, actor contract.Actor, f Formula) (uuid.UUID, error) {
 	if err := CheckFormula(f); err != nil {
 		return uuid.Nil, err
@@ -126,7 +120,6 @@ func (s *Service) onAgreed(ctx context.Context, a contract.Agreed) error {
 	return nil
 }
 
-// A returned override is revoked, so a corrected one can be proposed.
 func (s *Service) onReturned(ctx context.Context, r contract.Returned) error {
 	if r.Action == "SCORE_OVERRIDE" && r.OverrideID != nil {
 		return s.store.RevokeOverride(ctx, *r.OverrideID)
@@ -144,8 +137,6 @@ func (s *Service) onRecommended(ctx context.Context, r contract.Recommended) err
 	}
 	return s.store.SetRecommendation(ctx, a.ID, r.ActorID, r.Recommendation, r.Reason)
 }
-
-// ---------- the score panel ----------
 
 type Panel struct {
 	Assessment      Assessment      `json:"assessment"`
@@ -181,7 +172,6 @@ func (s *Service) Panel(ctx context.Context, app uuid.UUID) (Panel, error) {
 	return p, err
 }
 
-// Override proposes new points for one criterion or a new total; the calculated score stays visible.
 func (s *Service) Override(ctx context.Context, actor contract.Actor, app uuid.UUID, in OverrideInput) (uuid.UUID, error) {
 	if err := CheckOverride(in); err != nil {
 		return uuid.Nil, err

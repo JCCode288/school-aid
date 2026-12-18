@@ -30,7 +30,6 @@ func (Store) Regions(ctx context.Context, parent string) ([]Region, error) {
 	return rs, err
 }
 
-// Villages lists every loaded village with its district; only the districts the school serves are loaded.
 func (Store) Villages(ctx context.Context) ([]Region, error) {
 	rs := []Region{}
 	err := db.Tx(ctx).SelectContext(ctx, &rs, `SELECT v.code, v.name || ', ' || coalesce(d.name, '') AS name, v.level, v.parent_code

@@ -17,7 +17,6 @@ type Service struct {
 
 func NewService(bus contract.Bus) *Service { return &Service{bus: bus} }
 
-// Open starts a request; the database fills in the active workflow and refuses what it may not take.
 func (s *Service) Open(ctx context.Context, in OpenInput) (uuid.UUID, error) {
 	if err := CheckOpen(in); err != nil {
 		return uuid.Nil, err
@@ -50,7 +49,6 @@ type VoteResult struct {
 	Code      string    `json:"code,omitempty"`
 }
 
-// Vote records one answer; when a request closes, the modules that asked hear about it in this transaction.
 func (s *Service) Vote(ctx context.Context, actor contract.Actor, id uuid.UUID, vote, note string) (string, error) {
 	if err := CheckVote(vote, note); err != nil {
 		return "", err
@@ -81,7 +79,6 @@ func (s *Service) Vote(ctx context.Context, actor contract.Actor, id uuid.UUID, 
 	return r.Status, nil
 }
 
-// VoteMany signs a list at once; each request stands on its own, so one refusal does not undo the others.
 func (s *Service) VoteMany(ctx context.Context, actor contract.Actor, ids []uuid.UUID, vote, note string) ([]VoteResult, error) {
 	out := make([]VoteResult, 0, len(ids))
 	for _, id := range ids {
@@ -119,7 +116,6 @@ func savepoint(ctx context.Context, fn func() error) error {
 
 func (s *Service) Workflows(ctx context.Context) ([]Workflow, error) { return s.store.Workflows(ctx) }
 
-// SetApprovers makes a new version of one action's workflow with the chosen approvers.
 func (s *Service) SetApprovers(ctx context.Context, actor contract.Actor, action string, approvers []uuid.UUID, allowOwn bool) error {
 	if !slices.Contains(Actions, action) {
 		return contract.NotFound()

@@ -1,4 +1,3 @@
-// Package intake is the family's own form, from draft to sent.
 package intake
 
 import (
@@ -57,7 +56,6 @@ func CheckChoice(value *string, allowed []string, field string) error {
 	return nil
 }
 
-// ParentsIncome counts only the father, mother or guardian; other members are shown, not counted.
 func ParentsIncome(ms []Member) int64 {
 	var sum int64
 	for _, m := range ms {
@@ -68,7 +66,6 @@ func ParentsIncome(ms []Member) int64 {
 	return sum
 }
 
-// MainEmployment is the work of the parent who earns most; with no parent listed, NONE.
 func MainEmployment(ms []Member) string {
 	best, found := Member{}, false
 	for _, m := range ms {
@@ -93,7 +90,6 @@ func Facts(ms []Member, housing, parentStatus string, socialAid bool) contract.F
 		Employment: MainEmployment(ms), Housing: housing, ParentStatus: parentStatus, HasSocialAid: socialAid}
 }
 
-// CheckSend names the first thing missing before a form can be sent.
 func CheckSend(a Application, ms []Member) error {
 	if err := CheckHousehold(ms); err != nil {
 		return err
