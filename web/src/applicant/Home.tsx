@@ -50,11 +50,11 @@ export function Home() {
       }
     >
       <div>
-        <p className="muted" style={{ margin: 0 }}>{t.home2.parent}</p>
+        <p className="text-muted" style={{ margin: 0 }}>{t.home2.parent}</p>
         <h1>{me?.student?.full_name ?? me?.user.full_name}</h1>
       </div>
       {period && (
-        <div className="hero">
+        <div className="bg-brand text-on-brand rounded-2xl p-5 flex flex-col gap-2.5 [&_h1]:text-on-brand">
           <strong style={{ fontSize: 23 }}>{period.name}</strong>
           <span>
             {t.home2.openUntil}
@@ -63,24 +63,24 @@ export function Home() {
           </span>
         </div>
       )}
-      {!open && <div className="panel">{t.home2.closed}</div>}
+      {!open && <div className="bg-tint rounded-card px-3 py-2.5 text-base">{t.home2.closed}</div>}
       <h2 style={{ margin: "4px 0 0" }}>{t.home2.prepare}</h2>
-      <ul className="list">
+      <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
         {[
           [t.home2.kk, t.home2.kkWhy],
           [t.home2.athome, t.home2.athomeWhy],
           [t.home2.sktm, t.home2.sktmWhy],
         ].map(([a, b]) => (
-          <li key={a} className="box">
+          <li key={a} className="border-2 border-line rounded-card p-3 flex gap-3 items-center [&>div]:flex-1 [&>div]:min-w-0">
             <div>
               <strong>{a}</strong>
               <br />
-              <span className="muted">{b}</span>
+              <span className="text-muted">{b}</span>
             </div>
           </li>
         ))}
       </ul>
-      <div className="panel">
+      <div className="bg-tint rounded-card px-3 py-2.5 text-base">
         <strong>{t.home2.stop}</strong>
         <br />
         {t.home2.saved}

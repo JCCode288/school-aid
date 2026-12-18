@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #7a1220;
+  --brand-dark: #4f0b14;
+  --on-brand: #ffffff;
+  --tint: #fbeff0;
+  --ink: #241416;
+  --muted: #5a4649;
+  --line: #e3d3d5;
+  --border-strong: #8a7276;
+  --surface: #ffffff;
+  --focus: #e09b00;
+  --ok: #1f6b3a;
+  --ok-bg: #e4f3ea;
+  --warn: #8a5a00;
+  --warn-bg: #fff7e0;
+  --danger: #9b1c1c;
+  --danger-bg: #fdecec;
+  --disabled: #e7dedf;
+  --radius-control: 12px;
+  --radius-card: 12px;
+  --font-app: "Lexend", Verdana, system-ui, sans-serif;
+  --scale: 1;
+}
+
+[data-layout="phone"] {
+  --fs-small: calc(13px * var(--scale));
+  --fs-base: calc(15px * var(--scale));
+  --fs-btn: calc(16px * var(--scale));
+  --fs-input: calc(17px * var(--scale));
+  --fs-h2: calc(17px * var(--scale));
+  --fs-h1: calc(22px * var(--scale));
+  --h-control: 52px;
+  --h-chip: 40px;
+  --btn-w: 100%;
+  --input-w: 100%;
+}
+
+[data-layout="office"] {
+  --fs-small: calc(13px * var(--scale));
+  --fs-base: calc(14px * var(--scale));
+  --fs-btn: calc(14px * var(--scale));
+  --fs-input: calc(14px * var(--scale));
+  --fs-h2: calc(18px * var(--scale));
+  --fs-h1: calc(24px * var(--scale));
+  --h-control: 34px;
+  --h-chip: 32px;
+  --btn-w: auto;
+  --input-w: auto;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-on-brand: var(--on-brand);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-strong: var(--border-strong);
+  --color-surface: var(--surface);
+  --color-focus: var(--focus);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-disabled: var(--disabled);
+  --font-sans: var(--font-app);
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+  --text-sm: var(--fs-small);
+  --text-sm--line-height: 1.4;
+  --text-base: var(--fs-base);
+  --text-base--line-height: 1.45;
+  --text-lg: var(--fs-btn);
+  --text-lg--line-height: 1.25;
+  --text-input: var(--fs-input);
+  --text-input--line-height: 1.25;
+  --text-xl: var(--fs-h2);
+  --text-xl--line-height: 1.3;
+  --text-2xl: var(--fs-h1);
+  --text-2xl--line-height: 1.2;
+}
+
+@utility min-h-control {
+  min-height: var(--h-control);
+}
+
+@utility min-h-chip {
+  min-height: var(--h-chip);
+}
+
+@utility w-btn {
+  width: var(--btn-w);
+}
+
+@utility w-input {
+  width: var(--input-w);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-app);
+    color: var(--ink);
+    background: var(--surface);
+  }
+  body {
+    margin: 0;
+  }
+  h1 {
+    font-size: var(--fs-h1);
+    line-height: 1.2;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    margin: 1.5rem 0 0.5rem;
+  }
+  h3 {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    margin: 1rem 0 0.4rem;
+  }
+  p {
+    line-height: 1.45;
+  }
+  a {
+    color: var(--brand);
+  }
+  a:hover {
+    color: var(--brand-dark);
+  }
+  :focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 3px;
+  }
+  label,
+  legend {
+    font-weight: 700;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]),
+  select,
+  textarea {
+    width: var(--input-w);
+    min-height: var(--h-control);
+    padding: 0 0.75rem;
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-input);
+    font-weight: 700;
+  }
+  [data-layout="office"] :is(input, select, textarea) {
+    border-width: 1px;
+    font-weight: 400;
+  }
+  select {
+    font-size: var(--fs-base);
+    font-weight: 400;
+  }
+  textarea {
+    padding: 0.6rem 0.75rem;
+    min-height: 5.5rem;
+    font-size: var(--fs-base);
+    font-weight: 400;
+    width: 100%;
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--fs-base);
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    background: var(--tint);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+}

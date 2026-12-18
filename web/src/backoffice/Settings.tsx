@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { chipFilled } from "../theme/classes";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import { $api, list, type Schemas } from "../shared/api/client";
 import { Button, Check, Field, Spinner, TextField } from "../shared/ui/kit";
@@ -19,10 +20,10 @@ export function Settings() {
   return (
     <>
       <h1>Pengaturan</h1>
-      <div className="chips">
+      <div className="flex flex-wrap gap-2 my-3">
         {shown.map(([to, label]) => (
           <NavLink key={to} to={`/pengaturan/${to}`} style={{ textDecoration: "none" }}>
-            {({ isActive }) => <button className={isActive ? "on" : ""} type="button">{label}</button>}
+            {({ isActive }) => <button className={chipFilled(isActive)} type="button">{label}</button>}
           </NavLink>
         ))}
       </div>
@@ -54,7 +55,7 @@ function Users() {
   return (
     <>
       <Section title="Tambah petugas">
-        <div className="row">
+        <div className="flex flex-wrap items-center gap-3">
           <TextField id="login" label="Nama pengguna" value={form.login} onChange={(e) => setForm({ ...form, login: e.target.value })} />
           <TextField id="fn" label="Nama lengkap" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} />
           <Field label="Peran" htmlFor="role">
@@ -64,7 +65,7 @@ function Users() {
           </Field>
           <Button busy={act.busy} disabled={!form.login || !form.full_name} onClick={async () => { const out = await act.run(() => add.mutateAsync({ body: form })); if (out) { setIssued(out); setForm({ login: "", full_name: "", role: "ASSESSOR" }); } }}>Tambah</Button>
         </div>
-        {issued && <p className="panel">Kode masuk pertama untuk orang ini: <strong style={{ fontSize: 22 }}>{issued.code}</strong>. Hanya ditampilkan sekali, berlaku sampai {dateLong(issued.expires_at)}. Berikan langsung kepada orangnya.</p>}
+        {issued && <p className="bg-tint rounded-card px-3 py-2.5 text-base">Kode masuk pertama untuk orang ini: <strong style={{ fontSize: 22 }}>{issued.code}</strong>. Hanya ditampilkan sekali, berlaku sampai {dateLong(issued.expires_at)}. Berikan langsung kepada orangnya.</p>}
         {act.box}
       </Section>
       <Section title="Petugas">
@@ -74,9 +75,9 @@ function Users() {
             <tbody>
               {list(users.data).map((u) => (
                 <tr key={u.id}>
-                  <td>{u.full_name} {!u.is_active && <span className="tag warn">nonaktif</span>}</td>
+                  <td>{u.full_name} {!u.is_active && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">nonaktif</span>}</td>
                   <td>{u.login}</td><td>{(u.roles ?? []).join(", ")}</td><td>{u.second_factor ? "Aktif" : "Belum"}</td>
-                  <td className="row">
+                  <td className="flex flex-wrap items-center gap-3">
                     <Button variant="secondary" onClick={async () => { const out = await act.run(() => code.mutateAsync({ params: { path: { id: u.id } } })); if (out) setIssued(out); }}>Kode masuk baru</Button>
                     <Button variant="secondary" onClick={() => void act.run(() => patch.mutateAsync({ params: { path: { id: u.id } }, body: { is_active: !u.is_active, full_name: null } }))}>{u.is_active ? "Nonaktifkan" : "Aktifkan"}</Button>
                   </td>
@@ -100,12 +101,12 @@ function Students() {
   return (
     <>
       <Section title="Muat daftar siswa dari Excel">
-        <p className="muted">Kolom: NIS, Nama lengkap, Tanggal lahir, Kelas, NIK (boleh kosong). File dibaca di peramban dan diperiksa dulu; hanya data yang sudah benar yang dikirim.</p>
+        <p className="text-muted">Kolom: NIS, Nama lengkap, Tanggal lahir, Kelas, NIK (boleh kosong). File dibaca di peramban dan diperiksa dulu; hanya data yang sudah benar yang dikirim.</p>
         <StudentImport onDone={() => void students.refetch()} />
       </Section>
       <Section title={`Siswa (${list(students.data).length})`}>
         <input aria-label="Cari siswa" placeholder="Cari nama atau NIS" value={q} onChange={(e) => setQ(e.target.value)} />
-        {issued && <p className="panel">Kode masuk pertama untuk {issued.name}: <strong style={{ fontSize: 22 }}>{issued.code}</strong> (sekali tampil, sampai {issued.until}). Berikan langsung kepada orang tua atau siswa.</p>}
+        {issued && <p className="bg-tint rounded-card px-3 py-2.5 text-base">Kode masuk pertama untuk {issued.name}: <strong style={{ fontSize: 22 }}>{issued.code}</strong> (sekali tampil, sampai {issued.until}). Berikan langsung kepada orang tua atau siswa.</p>}
         {act.box}
         <table>
           <thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>NIK</th><th>Kata sandi</th><th /></tr></thead>
@@ -135,7 +136,7 @@ function Periods() {
   return (
     <>
       <Section title="Buka periode baru">
-        <div className="row">
+        <div className="flex flex-wrap items-center gap-3">
           <TextField id="pn" label="Nama periode" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
           <TextField id="po" type="date" label="Dibuka" value={f.opens} onChange={(e) => setF({ ...f, opens: e.target.value })} />
           <TextField id="pc" type="date" label="Ditutup" value={f.closes} onChange={(e) => setF({ ...f, closes: e.target.value })} />
@@ -182,8 +183,8 @@ function EvidenceKinds() {
   return (
     <>
       <Section title="Tambah jenis bukti">
-        <p className="muted">Jenis bukti baru langsung muncul di formulir keluarga, tanpa versi aplikasi baru.</p>
-        <div className="row">
+        <p className="text-muted">Jenis bukti baru langsung muncul di formulir keluarga, tanpa versi aplikasi baru.</p>
+        <div className="flex flex-wrap items-center gap-3">
           <TextField id="kc" label="Kode (huruf besar)" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, "") })} />
           <TextField id="kl" label="Nama untuk keluarga" value={f.label} onChange={(e) => setF({ ...f, label: e.target.value })} />
           <TextField id="km" label="Jumlah paling banyak" type="number" value={f.max_files} onChange={(e) => setF({ ...f, max_files: Number(e.target.value) })} />
@@ -222,8 +223,8 @@ function Questions() {
   return (
     <>
       <Section title="Tambah pertanyaan">
-        <p className="muted">Formulir di situs dan file Excel kunjungan sama-sama mengikuti daftar ini.</p>
-        <div className="row">
+        <p className="text-muted">Formulir di situs dan file Excel kunjungan sama-sama mengikuti daftar ini.</p>
+        <div className="flex flex-wrap items-center gap-3">
           <TextField id="qc" label="Kode" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, "") })} />
           <TextField id="ql" label="Pertanyaan" value={f.label} onChange={(e) => setF({ ...f, label: e.target.value })} />
           <Field label="Jenis jawaban" htmlFor="qk"><select id="qk" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="TEXT">Teks</option><option value="NUMBER">Angka</option><option value="YES_NO">Ya atau Tidak</option><option value="CHOICE">Pilihan</option></select></Field>
@@ -261,17 +262,17 @@ function Workflows() {
   const people = list(staff.data).filter((u) => u.is_active);
   return (
     <Section title="Siapa yang menyetujui apa">
-      <p className="muted">Setiap perubahan membuat versi alur baru. Bila hanya ada satu petugas, penyetuju harus boleh menyetujui usulannya sendiri, dan pemeriksaan kedua hilang.</p>
+      <p className="text-muted">Setiap perubahan membuat versi alur baru. Bila hanya ada satu petugas, penyetuju harus boleh menyetujui usulannya sendiri, dan pemeriksaan kedua hilang.</p>
       {list(wf.data).map((w) => {
         const cur = edit[w.action] ?? { ids: (w.approvers ?? []).map((a) => a.id), own: w.allow_own };
         return (
-          <div key={w.id} className="card">
-            <h3>{actionLabel[w.action] ?? w.action} <span className="muted">versi {w.version}</span></h3>
+          <div key={w.id} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
+            <h3>{actionLabel[w.action] ?? w.action} <span className="text-muted">versi {w.version}</span></h3>
             {people.map((u) => (
               <Check key={u.id} checked={cur.ids.includes(u.id)} onChange={(on) => setEdit({ ...edit, [w.action]: { ...cur, ids: on ? [...cur.ids, u.id] : cur.ids.filter((x) => x !== u.id) } })}>{u.full_name}</Check>
             ))}
             <Check checked={cur.own} onChange={(v) => setEdit({ ...edit, [w.action]: { ...cur, own: v } })}>Penyetuju boleh menyetujui usulannya sendiri</Check>
-            {people.length <= 1 && <p className="error">Hanya ada satu petugas aktif: centang kotak di atas.</p>}
+            {people.length <= 1 && <p className="mt-1 text-sm font-bold">Hanya ada satu petugas aktif: centang kotak di atas.</p>}
             <Button busy={act.busy} disabled={!edit[w.action] || cur.ids.length === 0} onClick={() => void act.run(() => put.mutateAsync({ params: { path: { action: w.action } }, body: { approvers: cur.ids, allow_own: cur.own } }))}>Simpan versi baru</Button>
           </div>
         );
@@ -289,7 +290,7 @@ function Formulas() {
   return (
     <>
       <Section title="Usulkan rumus baru">
-        <p className="muted">Pilih file JSON rumus (bobot, pita nilai, garis kemiskinan, batas). Rumus baru berlaku setelah disetujui penyetuju rumus.</p>
+        <p className="text-muted">Pilih file JSON rumus (bobot, pita nilai, garis kemiskinan, batas). Rumus baru berlaku setelah disetujui penyetuju rumus.</p>
         <input type="file" accept="application/json,.json" onChange={async (e) => {
           setError(null);
           const file = e.target.files?.[0];
@@ -302,15 +303,15 @@ function Formulas() {
             setError("File tidak dapat dibaca sebagai rumus.");
           }
         }} />
-        {error && <p className="error">{error}</p>}
+        {error && <p className="mt-1 text-sm font-bold">{error}</p>}
         {act.box}
       </Section>
       <Section title="Rumus">
         {list(formulas.data).map((f) => (
-          <div key={f.id} className="card">
-            <strong>{f.name} versi {f.version}</strong> <span className="tag">{f.status}</span>
+          <div key={f.id} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
+            <strong>{f.name} versi {f.version}</strong> <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{f.status}</span>
             <p>Garis kemiskinan {rupiah(f.poverty_line)} · batas kunjungan {f.survey_threshold} · batas baca {f.review_threshold}</p>
-            <p className="muted">{(f.criteria ?? []).map((c) => `${c.code} ${c.weight}`).join(" · ")}</p>
+            <p className="text-muted">{(f.criteria ?? []).map((c) => `${c.code} ${c.weight}`).join(" · ")}</p>
           </div>
         ))}
       </Section>
@@ -327,10 +328,10 @@ function ConsentTexts() {
   return (
     <>
       <Section title="Teks yang berlaku">
-        {text ? <><p><strong>Versi {text.version}</strong></p><div className="consent-body">{text.summary}</div></> : <p className="muted">Belum ada.</p>}
+        {text ? <><p><strong>Versi {text.version}</strong></p><div className="whitespace-pre-wrap max-h-[50dvh] overflow-auto text-sm border-2 border-line rounded-card p-3">{text.summary}</div></> : <p className="text-muted">Belum ada.</p>}
       </Section>
       <Section title="Terbitkan versi baru">
-        <p className="muted">Keluarga yang sudah setuju tetap tercatat dengan versi yang mereka lihat.</p>
+        <p className="text-muted">Keluarga yang sudah setuju tetap tercatat dengan versi yang mereka lihat.</p>
         <TextField id="cv" label="Nomor versi, misalnya 2027-02-v1" value={f.version} onChange={(e) => setF({ ...f, version: e.target.value })} />
         <Field label="Ringkasan (tampil pertama di HP)" htmlFor="cs"><textarea id="cs" value={f.summary} onChange={(e) => setF({ ...f, summary: e.target.value })} /></Field>
         <Field label="Teks lengkap" htmlFor="cb"><textarea id="cb" style={{ minHeight: 200 }} value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} /></Field>

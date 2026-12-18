@@ -43,7 +43,7 @@ export function Approvals() {
   return (
     <>
       <h1>{t.office.approvals}</h1>
-      {items.length === 0 && <p className="muted">Tidak ada usulan yang menunggu.</p>}
+      {items.length === 0 && <p className="text-muted">Tidak ada usulan yang menunggu.</p>}
       {items.length > 0 && (
         <table>
           <thead><tr><th /><th>Usulan</th><th>Siswa</th><th>Skor</th><th>Kunjungan</th><th>Alasan</th><th>Diusulkan</th><th /></tr></thead>
@@ -52,34 +52,34 @@ export function Approvals() {
               <tr key={r.id}>
                 <td>{r.can_vote && <input type="checkbox" aria-label={`Pilih ${r.student_name ?? r.action}`} checked={picked.has(r.id)} onChange={() => toggle(r.id)} />}</td>
                 <td><strong>{actionLabel[r.action] ?? r.action}</strong>{r.proposal !== "CHANGE" && <><br />{r.proposal === "APPROVED" ? "Diterima" : "Tidak diterima"}</>}</td>
-                <td>{r.student_name ? <>{r.student_name}<br /><span className="muted">{r.class_name}</span></> : "—"}</td>
+                <td>{r.student_name ? <>{r.student_name}<br /><span className="text-muted">{r.class_name}</span></> : "—"}</td>
                 <td><Score value={r.final_score} /></td>
                 <td>{r.visited_at ? (r.visit_result === "ELIGIBLE" ? "Sesuai" : "Tidak sesuai") : r.application_id ? "Tidak dikunjungi" : "—"}</td>
                 <td>{r.reason}</td>
-                <td>{r.requested_by_name}<br /><span className="muted">{dateTime(r.created_at, zone)}</span></td>
-                <td>{r.application_id && <Link to={`/kasus/${r.application_id}`}>Lihat bukti</Link>}{!r.can_vote && <><br /><span className="muted">{r.allow_own ? "Bukan penyetuju Anda" : "Anda bukan penyetuju, atau ini usulan Anda"}</span></>}</td>
+                <td>{r.requested_by_name}<br /><span className="text-muted">{dateTime(r.created_at, zone)}</span></td>
+                <td>{r.application_id && <Link to={`/kasus/${r.application_id}`}>Lihat bukti</Link>}{!r.can_vote && <><br /><span className="text-muted">{r.allow_own ? "Bukan penyetuju Anda" : "Anda bukan penyetuju, atau ini usulan Anda"}</span></>}</td>
               </tr>
             ))}
           </tbody>
         </table>
       )}
       {chosen.length > 0 && (
-        <div className="row" style={{ position: "sticky", bottom: 0, background: "#fff", padding: 12, borderTop: "1px solid var(--line)" }}>
-          <strong className="grow">{chosen.length} dipilih{approvals + rejections > 0 ? `: ${approvals} diterima, ${rejections} tidak diterima` : ""}</strong>
+        <div className="flex flex-wrap items-center gap-3" style={{ position: "sticky", bottom: 0, background: "#fff", padding: 12, borderTop: "1px solid var(--line)" }}>
+          <strong className="flex-1">{chosen.length} dipilih{approvals + rejections > 0 ? `: ${approvals} diterima, ${rejections} tidak diterima` : ""}</strong>
           <Button variant="secondary" onClick={() => setReturning(true)}>Kembalikan</Button>
           <Button onClick={() => setConfirm(true)}>Setujui</Button>
         </div>
       )}
       {act.box}
-      {results.filter((r) => r.code).map((r) => <p key={r.request_id} className="error">{errorText(r.code)}</p>)}
-      {results.length > 0 && <p className="tag ok">{results.filter((r) => !r.code).length} usulan diproses.</p>}
+      {results.filter((r) => r.code).map((r) => <p key={r.request_id} className="mt-1 text-sm font-bold">{errorText(r.code)}</p>)}
+      {results.length > 0 && <p className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-ok-bg text-ok">{results.filter((r) => !r.code).length} usulan diproses.</p>}
       <Modal open={confirm} title={`Setujui ${chosen.length} usulan ini?`} onClose={() => setConfirm(false)}>
         <p>{approvals} diterima, {rejections} tidak diterima. Keluarga akan melihat hasilnya.</p>
-        <div className="row"><Button variant="secondary" onClick={() => setConfirm(false)}>Batal</Button><Button busy={act.busy} onClick={() => void vote("AGREE")}>Ya, setujui</Button></div>
+        <div className="flex flex-wrap items-center gap-3"><Button variant="secondary" onClick={() => setConfirm(false)}>Batal</Button><Button busy={act.busy} onClick={() => void vote("AGREE")}>Ya, setujui</Button></div>
       </Modal>
       <Modal open={returning} title={`Catatan untuk ${chosen.length} usulan yang dikembalikan`} onClose={() => setReturning(false)}>
         <Field label="Catatan" htmlFor="note"><textarea id="note" value={note} onChange={(e) => setNote(e.target.value)} /></Field>
-        <div className="row"><Button variant="secondary" onClick={() => setReturning(false)}>Batal</Button><Button busy={act.busy} disabled={!note.trim()} onClick={() => void vote("RETURN")}>Kembalikan</Button></div>
+        <div className="flex flex-wrap items-center gap-3"><Button variant="secondary" onClick={() => setReturning(false)}>Batal</Button><Button busy={act.busy} disabled={!note.trim()} onClick={() => void vote("RETURN")}>Kembalikan</Button></div>
       </Modal>
     </>
   );

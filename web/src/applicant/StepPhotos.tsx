@@ -85,11 +85,11 @@ function Album({ app, kind, kinds, docs }: { app: StepData["app"]; kind: Kind; k
   return (
     <section>
       <h2 style={{ margin: "8px 0" }}>{kind.label}</h2>
-      {kind.instructions && <p className="muted">{kind.instructions}</p>}
-      <p className="muted">{t.photos.count(counts.group, counts.max)}</p>
-      <div className="album">
+      {kind.instructions && <p className="text-muted">{kind.instructions}</p>}
+      <p className="text-muted">{t.photos.count(counts.group, counts.max)}</p>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
         {live.map((d) => (
-          <div key={d.id} className="photo">
+          <div key={d.id} className="border-2 border-line rounded-card p-1.5 flex flex-col gap-1.5 [&_input]:min-h-11 [&_input]:text-sm [&_input]:font-normal">
             <SecureFile id={d.id} preview mime={d.mime_type} alt={d.caption ?? kind.label} />
             {kind.caption_rule !== "OFF" && (
               <input
@@ -100,24 +100,24 @@ function Album({ app, kind, kinds, docs }: { app: StepData["app"]; kind: Kind; k
               />
             )}
             {kind.caption_rule !== "OFF" && !d.caption && (
-              <div className="quick">
+              <div className="flex flex-wrap gap-1.5">
                 {(kind.quick_captions ?? []).map((q) => (
-                  <button key={q} type="button" className="chip" onClick={() => void edit(d.id, { caption: q })}>{q}</button>
+                  <button key={q} type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => void edit(d.id, { caption: q })}>{q}</button>
                 ))}
               </div>
             )}
-            <div className="row">
-              <button type="button" className="chip" onClick={() => { retakeOf.current = d.id; input.current?.click(); }}>{t.photos.retake}</button>
-              <button type="button" className="chip" onClick={() => void edit(d.id, { remove: true })}>{t.photos.remove}</button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => { retakeOf.current = d.id; input.current?.click(); }}>{t.photos.retake}</button>
+              <button type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => void edit(d.id, { remove: true })}>{t.photos.remove}</button>
             </div>
           </div>
         ))}
         {pending.map((p) => (
-          <div key={p.id} className="photo">
-            <div className="progress"><i style={{ width: `${Math.round(p.progress * 100)}%` }} /></div>
-            <span className="muted">{p.error ? t.photos.failed : t.photos.uploading}</span>
+          <div key={p.id} className="border-2 border-line rounded-card p-1.5 flex flex-col gap-1.5 [&_input]:min-h-11 [&_input]:text-sm [&_input]:font-normal">
+            <div className="h-2 bg-line rounded overflow-hidden [&>i]:block [&>i]:h-full [&>i]:bg-brand"><i style={{ width: `${Math.round(p.progress * 100)}%` }} /></div>
+            <span className="text-muted">{p.error ? t.photos.failed : t.photos.uploading}</span>
             {p.error ? <ErrorBox error={p.error} /> : null}
-            {p.error ? <button type="button" className="chip" onClick={p.retry}>{t.retry}</button> : null}
+            {p.error ? <button type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={p.retry}>{t.retry}</button> : null}
           </div>
         ))}
       </div>
@@ -151,13 +151,13 @@ export function StepPhotos({ app, docs, kinds, go, house }: StepData & { house?:
   return (
     <>
       <h1>{house ? t.photos.title : t.sktm.title}</h1>
-      <p className="muted">{hint}</p>
-      {!house && <div className="panel">{t.sktm.optional}</div>}
+      <p className="text-muted">{hint}</p>
+      {!house && <div className="bg-tint rounded-card px-3 py-2.5 text-base">{t.sktm.optional}</div>}
       {shown.map((k) => (
         <Album key={k.code} app={app} kind={k} kinds={kinds} docs={docs} />
       ))}
       {missing.map((k) => (
-        <p key={k.code} className="error">{t.photos.missing(k.label)}</p>
+        <p key={k.code} className="mt-1 text-sm font-bold">{t.photos.missing(k.label)}</p>
       ))}
       <Button disabled={missing.length > 0} onClick={() => go(house ? 5 : 6)}>
         {house ? t.next : live.some((d) => d.type === "SKTM") ? t.next : t.sktm.none}

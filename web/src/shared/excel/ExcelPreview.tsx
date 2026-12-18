@@ -1,4 +1,5 @@
 import { useReducer, useRef, useState } from "react";
+import { card } from "../../theme/classes";
 import { $api, list, toApiError, type Schemas } from "../api/client";
 import { Button, Check, ErrorBox } from "../ui/kit";
 import { errorText } from "../text/id";
@@ -89,13 +90,13 @@ export function StudentImport({ onDone }: { onDone: () => void }) {
           <p>
             <strong>{name}</strong>: {check.rows.length} siswa dibaca, {rows.length} baris bermasalah.
           </p>
-          {check.fileProblems.map((p) => <p key={p} className="error">{fileProblem(p)}</p>)}
+          {check.fileProblems.map((p) => <p key={p} className="mt-1 text-sm font-bold">{fileProblem(p)}</p>)}
           {rows.length > 0 && (
             <table>
               <thead><tr><th>Baris</th><th>Kolom</th><th>Masalah</th></tr></thead>
               <tbody>
                 {check.problems.slice(0, 200).map((p, i) => (
-                  <tr key={i} className="red"><td>{p.row}</td><td>{p.field}</td><td>{errorText(p.code) === errorText(undefined) ? p.code : errorText(p.code)}</td></tr>
+                  <tr key={i} className="bg-danger-bg"><td>{p.row}</td><td>{p.field}</td><td>{errorText(p.code) === errorText(undefined) ? p.code : errorText(p.code)}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -107,7 +108,7 @@ export function StudentImport({ onDone }: { onDone: () => void }) {
               <Button busy={send.isPending} disabled={!sure} onClick={() => void submit()}>Kirim daftar siswa</Button>
             </>
           )}
-          {blocked && <p className="error">Perbaiki file di Excel, lalu pilih filenya lagi.</p>}
+          {blocked && <p className="mt-1 text-sm font-bold">Perbaiki file di Excel, lalu pilih filenya lagi.</p>}
         </div>
       )}
     </div>
@@ -194,16 +195,16 @@ export function VisitPreview({ onDone }: { onDone: () => void }) {
   return (
     <div>
       <FilePicker onFile={(f) => void pick(f)} label="Pilih file Excel kunjungan" />
-      {problems.map((p) => <p key={p} className="error">{fileProblem(p)}</p>)}
+      {problems.map((p) => <p key={p} className="mt-1 text-sm font-bold">{fileProblem(p)}</p>)}
       {loaded && (
         <>
-          <p className="muted">Baca setiap kunjungan, lalu centang “Sudah saya periksa”. Belum ada yang tersimpan.</p>
+          <p className="text-muted">Baca setiap kunjungan, lalu centang “Sudah saya periksa”. Belum ada yang tersimpan.</p>
           {drafts.map((d) => (
             <VisitCard key={`${d.rowNo}-${d.id}`} draft={d} questions={questions} dispatch={dispatch} now={state.now} />
           ))}
-          <div className="row" style={{ position: "sticky", bottom: 0, background: "#fff", padding: "10px 0" }}>
-            <span className="grow">
-              <strong>{ticked.length} dari {drafts.filter((d) => !d.grey).length} kunjungan sudah dicentang.</strong> {waiting > 0 && <span className="muted">{waiting} belum dikirim.</span>}
+          <div className="flex flex-wrap items-center gap-3" style={{ position: "sticky", bottom: 0, background: "#fff", padding: "10px 0" }}>
+            <span className="flex-1">
+              <strong>{ticked.length} dari {drafts.filter((d) => !d.grey).length} kunjungan sudah dicentang.</strong> {waiting > 0 && <span className="text-muted">{waiting} belum dikirim.</span>}
             </span>
             <Button busy={send.isPending} disabled={ticked.length === 0} onClick={() => void submit()}>Kirim yang sudah diperiksa</Button>
           </div>
@@ -211,7 +212,7 @@ export function VisitPreview({ onDone }: { onDone: () => void }) {
       )}
       <ErrorBox error={error} />
       {results.filter((r) => !r.saved).map((r) => (
-        <p key={r.visit_id} className="error">Ditolak server: {errorText(r.code)}</p>
+        <p key={r.visit_id} className="mt-1 text-sm font-bold">Ditolak server: {errorText(r.code)}</p>
       ))}
     </div>
   );
@@ -225,37 +226,37 @@ function VisitCard({ draft: d, questions, dispatch, now }: { draft: VisitDraft; 
   const edit = (field: string, value: unknown) => dispatch({ type: "edit", id: d.id, field, value });
   const note = (field: string) => found.filter((i) => i.field === field).map((i) => issueText[i.code] ?? i.code);
   return (
-    <div className={`card ${tone}`} style={tone === "red" ? { borderColor: "#c33" } : tone === "yellow" ? { borderColor: "#c90" } : undefined}>
-      <div className="row">
-        <h3 className="grow" style={{ margin: 0 }}>{d.name || "Kunjungan tidak dikenal"} <span className="muted">· baris {d.rowNo}</span></h3>
-        {d.grey && <span className="tag">{d.grey === "duplicate_row" ? "Baris ganda, dilewati" : "Bukan kunjungan Anda atau sudah tercatat, dilewati"}</span>}
+    <div className={`${card} ${tone === "red" ? "border-danger" : tone === "yellow" ? "border-warn" : tone === "grey" ? "opacity-70" : ""}`}>
+      <div className="flex flex-wrap items-center gap-3">
+        <h3 className="flex-1" style={{ margin: 0 }}>{d.name || "Kunjungan tidak dikenal"} <span className="text-muted">· baris {d.rowNo}</span></h3>
+        {d.grey && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{d.grey === "duplicate_row" ? "Baris ganda, dilewati" : "Bukan kunjungan Anda atau sudah tercatat, dilewati"}</span>}
       </div>
       {!d.grey && (
         <>
           {d.declared && (
-            <p className="muted">
+            <p className="text-muted">
               Ditulis keluarga: {d.declared.people} orang, penghasilan orang tua Rp{d.declared.income.toLocaleString("id-ID")}{d.declared.housing ? `, rumah ${d.declared.housing}` : ""}.
             </p>
           )}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
             {questions.map((q) => (
-              <label key={q.code} className="field">
+              <label key={q.code} className="flex flex-col gap-2">
                 <span>{q.label}</span>
                 <Input q={q} value={d.values[q.code]} onChange={(v) => edit(q.code, v)} />
-                {note(q.code).map((n) => <small key={n} className="error">{n}</small>)}
+                {note(q.code).map((n) => <small key={n} className="mt-1 text-sm font-bold">{n}</small>)}
               </label>
             ))}
-            <label className="field"><span>Data keluarga sesuai?</span><Input q={{ kind: "YES_NO", options: [] }} value={d.values.data_matches} onChange={(v) => edit("data_matches", v)} />{note("data_matches").map((n) => <small key={n} className="error">{n}</small>)}</label>
-            <label className="field"><span>Layak dibantu?</span>
+            <label className="flex flex-col gap-2"><span>Data keluarga sesuai?</span><Input q={{ kind: "YES_NO", options: [] }} value={d.values.data_matches} onChange={(v) => edit("data_matches", v)} />{note("data_matches").map((n) => <small key={n} className="mt-1 text-sm font-bold">{n}</small>)}</label>
+            <label className="flex flex-col gap-2"><span>Layak dibantu?</span>
               <select value={String(d.values.recommendation ?? "")} onChange={(e) => edit("recommendation", e.target.value || null)}>
                 <option value="">—</option><option value="ELIGIBLE">Layak</option><option value="NOT_ELIGIBLE">Tidak layak</option>
               </select>
-              {note("recommendation").map((n) => <small key={n} className="error">{n}</small>)}
+              {note("recommendation").map((n) => <small key={n} className="mt-1 text-sm font-bold">{n}</small>)}
             </label>
-            <label className="field"><span>Tanggal kunjungan</span><input type="date" value={String(d.values.visited_at ?? "")} onChange={(e) => edit("visited_at", e.target.value)} />{note("visited_at").map((n) => <small key={n} className="error">{n}</small>)}</label>
-            <label className="field"><span>Temuan</span><input value={String(d.values.findings ?? "")} onChange={(e) => edit("findings", e.target.value)} /></label>
+            <label className="flex flex-col gap-2"><span>Tanggal kunjungan</span><input type="date" value={String(d.values.visited_at ?? "")} onChange={(e) => edit("visited_at", e.target.value)} />{note("visited_at").map((n) => <small key={n} className="mt-1 text-sm font-bold">{n}</small>)}</label>
+            <label className="flex flex-col gap-2"><span>Temuan</span><input value={String(d.values.findings ?? "")} onChange={(e) => edit("findings", e.target.value)} /></label>
           </div>
-          {d.formulaFields.length > 0 && <p className="error">Sel berisi rumus: {d.formulaFields.join(", ")}. Isi ulang di sini.</p>}
+          {d.formulaFields.length > 0 && <p className="mt-1 text-sm font-bold">Sel berisi rumus: {d.formulaFields.join(", ")}. Isi ulang di sini.</p>}
           {yellow.length > 0 && (
             <Check checked={d.acknowledged} onChange={(on) => dispatch({ type: "acknowledge", id: d.id, on })}>
               {yellow.map((y) => issueText[y.code]).join(" ")} Ya, sudah saya lihat.
@@ -263,7 +264,7 @@ function VisitCard({ draft: d, questions, dispatch, now }: { draft: VisitDraft; 
           )}
           <Check checked={d.ticked} onChange={(on) => dispatch({ type: "tick", id: d.id, on })}>
             <strong>Sudah saya periksa</strong>
-            {red.length > 0 && <span className="error"> · perbaiki {red.length} masalah dulu ({dateLong(now)})</span>}
+            {red.length > 0 && <span className="mt-1 text-sm font-bold"> · perbaiki {red.length} masalah dulu ({dateLong(now)})</span>}
           </Check>
         </>
       )}

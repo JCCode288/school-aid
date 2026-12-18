@@ -29,27 +29,27 @@ export function Results() {
 
   return (
     <>
-      <div className="row"><h1 className="grow">{t.office.results}</h1>{picker}</div>
+      <div className="flex flex-wrap items-center gap-3"><h1 className="flex-1">{t.office.results}</h1>{picker}</div>
       {n && (
-        <div className="row" role="list" aria-label="Angka periode">
+        <div className="flex flex-wrap items-center gap-3" role="list" aria-label="Angka periode">
           {[
             ["Pengajuan", n.applications], ["Menunggu", n.waiting], ["Diterima", n.given], ["Tidak diterima", n.rejected], ["Skor disesuaikan", n.overridden],
             ["Salah sasaran (dari kunjungan)", `${n.given_wrongly} dari ${n.given_visited}`], ["Terlewat (kunjungan acak)", `${n.missed} dari ${n.random_visited}`],
           ].map(([label, value]) => (
-            <div key={String(label)} className="card" role="listitem" style={{ minWidth: 150 }}><small className="muted">{label}</small><br /><strong style={{ fontSize: 22 }}>{value}</strong></div>
+            <div key={String(label)} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface" role="listitem" style={{ minWidth: 150 }}><small className="text-muted">{label}</small><br /><strong style={{ fontSize: 22 }}>{value}</strong></div>
           ))}
         </div>
       )}
       {can("RESULT_PROPOSE") && proposals.data && (
         <Section title="Usulan hasil" aside={q && <span>Kuota terpakai: <strong>{q.approved + q.proposed_approve} dari {q.quota}</strong></span>}>
-          {proposals.data.over_quota && <p className="error">Usulan diterima melebihi kuota. Periksa sebelum mengirim.</p>}
+          {proposals.data.over_quota && <p className="mt-1 text-sm font-bold">Usulan diterima melebihi kuota. Periksa sebelum mengirim.</p>}
           <Field label="Alasan untuk semua yang dipilih" htmlFor="why"><input id="why" value={reason} onChange={(e) => setReason(e.target.value)} /></Field>
           <table>
             <thead><tr><th>Siswa</th><th>Skor</th><th>Saran</th><th>Kunjungan</th><th>Usulkan</th></tr></thead>
             <tbody>
               {(proposals.data.candidates ?? []).map((c) => (
                 <tr key={c.application_id}>
-                  <td><Link to={`/kasus/${c.application_id}`}>{c.full_name}</Link><br /><span className="muted">{c.class_name}</span></td>
+                  <td><Link to={`/kasus/${c.application_id}`}>{c.full_name}</Link><br /><span className="text-muted">{c.class_name}</span></td>
                   <td><Score value={c.final_score} /></td>
                   <td>{c.final_recommendation ? t.recommendation[c.final_recommendation] : "—"}</td>
                   <td>{c.visited_at ? "Sudah" : "Belum"}</td>
@@ -63,8 +63,8 @@ export function Results() {
             </tbody>
           </table>
           {chosen.length > 0 && (
-            <div className="row" style={{ marginTop: 10 }}>
-              <span className="grow">{chosen.length} dipilih, {wantApprove} diterima.</span>
+            <div className="flex flex-wrap items-center gap-3" style={{ marginTop: 10 }}>
+              <span className="flex-1">{chosen.length} dipilih, {wantApprove} diterima.</span>
               <Button busy={act.busy} disabled={reason.trim().length < 5} onClick={async () => {
                 const out = await act.run(() => many.mutateAsync({ params: { path: { id } }, body: { items: chosen.map(([application_id, result]) => ({ application_id, result, reason })) } }));
                 if (out) { setOutcome(list(out)); setPicked({}); }
@@ -72,7 +72,7 @@ export function Results() {
             </div>
           )}
           {act.box}
-          {outcome.filter((o) => o.code).map((o) => <p key={o.application_id} className="error">{errorText(o.code)}</p>)}
+          {outcome.filter((o) => o.code).map((o) => <p key={o.application_id} className="mt-1 text-sm font-bold">{errorText(o.code)}</p>)}
         </Section>
       )}
       <Section
@@ -86,11 +86,11 @@ export function Results() {
           <thead><tr><th>Siswa</th><th>Hasil</th><th>Alasan</th><th>Tanggal</th></tr></thead>
           <tbody>
             {list(results.data).map((r) => (
-              <tr key={r.application_id}><td>{r.full_name}<br /><span className="muted">{r.class_name} · {r.student_no}</span></td><td>{r.result === "APPROVED" ? "Diterima" : "Tidak diterima"}</td><td>{r.reason}</td><td>{dateLong(r.decided_at, zone)}</td></tr>
+              <tr key={r.application_id}><td>{r.full_name}<br /><span className="text-muted">{r.class_name} · {r.student_no}</span></td><td>{r.result === "APPROVED" ? "Diterima" : "Tidak diterima"}</td><td>{r.reason}</td><td>{dateLong(r.decided_at, zone)}</td></tr>
             ))}
           </tbody>
         </table>
-        <p className="muted">File hanya berisi nomor induk, nama, kelas, hasil, alasan dan tanggal.</p>
+        <p className="text-muted">File hanya berisi nomor induk, nama, kelas, hasil, alasan dan tanggal.</p>
       </Section>
     </>
   );

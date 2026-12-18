@@ -33,7 +33,7 @@ export function Login({ staff }: { staff: boolean }) {
   }
 
   const body = (
-    <form onSubmit={submit} className="phone-main" style={{ padding: 0 }}>
+    <form onSubmit={submit} className="flex-1 flex flex-col gap-3.5 px-4 pt-2 pb-4" style={{ padding: 0 }}>
       <p style={{ fontWeight: 700, margin: 0 }}>{info.data?.name}</p>
       <h1>{first ? t.login.firstSubmit : t.login.title}</h1>
       <TextField
@@ -46,10 +46,10 @@ export function Login({ staff }: { staff: boolean }) {
         onChange={(e) => setLogin(staff ? e.target.value : digitsOnly(e.target.value, 20))}
       />
       {first && <TextField id="code" label={t.login.firstCode} autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} />}
-      <div className="field">
-        <div className="row" style={{ justifyContent: "space-between" }}>
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-3" style={{ justifyContent: "space-between" }}>
           <label htmlFor="password">{first ? t.login.newPassword : t.login.password}</label>
-          <button type="button" className="chip" onClick={() => setShowPassword(!showPassword)}>
+          <button type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => setShowPassword(!showPassword)}>
             {showPassword ? t.hide : t.show}
           </button>
         </div>
@@ -60,7 +60,7 @@ export function Login({ staff }: { staff: boolean }) {
         {first ? t.login.firstSubmit : t.login.submit}
       </Button>
       {!first && (
-        <div className="panel">
+        <div className="bg-tint rounded-card px-3 py-2.5 text-base">
           <p style={{ margin: "0 0 10px" }}>
             <strong>{t.login.firstTitle}</strong>
             <br />
@@ -122,7 +122,7 @@ export function SecondFactor({ mode }: { mode: "SETUP" | "REQUIRED" }) {
     return (
       <PhonePage title={t.login.secondFactorSetup}>
         <p>{t.login.recovery}</p>
-        <pre className="panel">{recovery.join("\n")}</pre>
+        <pre className="bg-tint rounded-card px-3 py-2.5 text-base">{recovery.join("\n")}</pre>
         <Button onClick={reloadMe}>{t.login.done}</Button>
       </PhonePage>
     );

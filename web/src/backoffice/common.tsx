@@ -35,7 +35,7 @@ export function usePeriod() {
   const chosen = params.get("periode") ?? items[0]?.id ?? "";
   const period = items.find((p) => p.id === chosen) ?? items[0];
   const picker = (
-    <label className="row">
+    <label className="flex flex-wrap items-center gap-3">
       <span>Periode bantuan</span>
       <select
         value={chosen}
@@ -57,9 +57,9 @@ export function usePeriod() {
 
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="card">
-      <div className="row">
-        <h2 className="grow">{title}</h2>
+    <section className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 className="flex-1">{title}</h2>
         {aside}
       </div>
       {children}
@@ -68,9 +68,9 @@ export function Section({ title, children, aside }: { title: string; children: R
 }
 
 export function Score({ value }: { value: number | null | undefined }) {
-  if (value == null) return <span className="muted">—</span>;
+  if (value == null) return <span className="text-muted">—</span>;
   return (
-    <span className="score-bar">
+    <span className="flex items-center gap-2 [&>i]:block [&>i]:h-2 [&>i]:bg-brand [&>i]:rounded">
       <i style={{ width: `${Math.max(2, value * 0.8)}px` }} />
       {value.toFixed(2).replace(".", ",")}
     </span>

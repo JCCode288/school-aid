@@ -102,14 +102,14 @@ export function MapPin({ value, center, onChange, readOnly }: { value: Pin | nul
 
   return (
     <div>
-      {mapReady !== false && <div ref={box} className="pin-map" aria-label="Peta letak rumah" />}
-      {mapReady === false && !readOnly && <p className="muted">{t.home.noMap}</p>}
+      {mapReady !== false && <div ref={box} className="h-70 rounded-card border-2 border-line overflow-hidden" aria-label="Peta letak rumah" />}
+      {mapReady === false && !readOnly && <p className="text-muted">{t.home.noMap}</p>}
       {(mapReady === false || !readOnly) && (
-        <div className="row" style={{ marginTop: 10 }}>
-          <div className="grow">
+        <div className="flex flex-wrap items-center gap-3" style={{ marginTop: 10 }}>
+          <div className="flex-1">
             <TextField id="lat" label={t.home.lat} inputMode="decimal" value={lat} readOnly={readOnly} onChange={(e) => typed(e.target.value, lon)} />
           </div>
-          <div className="grow">
+          <div className="flex-1">
             <TextField id="lon" label={t.home.lon} inputMode="decimal" value={lon} readOnly={readOnly} onChange={(e) => typed(lat, e.target.value)} />
           </div>
         </div>

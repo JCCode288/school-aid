@@ -28,7 +28,7 @@ export function Case() {
   const history = $api.useQuery("get", "/applications/{id}/history", path);
   const requests = $api.useQuery("get", "/approval-requests", { params: { query: { application: id } } });
   if (app.isLoading) return <Spinner />;
-  if (!app.data) return <p className="error">{errorText("not_found")}</p>;
+  if (!app.data) return <p className="mt-1 text-sm font-bold">{errorText("not_found")}</p>;
   const a = app.data;
   const members = a.household ?? [];
   const name = members.find((m) => m.relation === "APPLICANT")?.full_name ?? "";
@@ -42,27 +42,27 @@ export function Case() {
   return (
     <>
       <p><Link to="/antrean">‹ {t.office.queue}</Link></p>
-      <div className="row">
-        <h1 className="grow">{name} <span className="tag">{t.staffStatus[a.status]}</span>{a.round > 1 && <span className="tag warn">putaran {a.round}</span>}</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="flex-1">{name} <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{t.staffStatus[a.status]}</span>{a.round > 1 && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">putaran {a.round}</span>}</h1>
       </div>
       {open.map((r) => (
-        <div key={r.id} className="panel" style={{ marginBottom: 12 }}>
+        <div key={r.id} className="bg-tint rounded-card px-3 py-2.5 text-base" style={{ marginBottom: 12 }}>
           Menunggu persetujuan: <strong>{r.action}</strong>{r.proposal !== "CHANGE" ? ` (${r.proposal === "APPROVED" ? "diterima" : "tidak diterima"})` : ""} dari {r.requested_by_name}. Alasan: {r.reason}
         </div>
       ))}
-      <div className="cols">
+      <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-6 items-start max-[960px]:grid-cols-1">
         <div>
           <Section title="1. Foto rumah">
-            <div className="album">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
               {docs.filter((d) => !d.removed_at && !d.replaced_by).map((d) => {
                 const h = hints.find((x) => x.document_id === d.id);
                 return (
-                  <div key={d.id} className="photo">
+                  <div key={d.id} className="border-2 border-line rounded-card p-1.5 flex flex-col gap-1.5 [&_input]:min-h-11 [&_input]:text-sm [&_input]:font-normal">
                     <SecureFile id={d.id} preview mime={d.mime_type} alt={d.caption ?? d.type} />
                     <small><strong>{d.caption ?? d.type}</strong> · {d.review_status}</small>
                     {h?.metres_from_home != null && <small>Diambil {Math.round(h.metres_from_home)} m dari titik rumah</small>}
-                    {h?.not_taken_in_app && <small className="tag warn">bukan dari kamera aplikasi</small>}
-                    {h?.file_used_elsewhere && <small className="tag warn">file dipakai di pengajuan lain</small>}
+                    {h?.not_taken_in_app && <small className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">bukan dari kamera aplikasi</small>}
+                    {h?.file_used_elsewhere && <small className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">file dipakai di pengajuan lain</small>}
                     <DocReview id={id} docId={d.id} />
                   </div>
                 );
@@ -77,19 +77,19 @@ export function Case() {
                 {home.lat != null && home.lon != null && (
                   <>
                     <MapPin value={{ lat: home.lat, lon: home.lon }} readOnly />
-                    <p><a href={mapsLink(home.lat, home.lon)} target="_blank" rel="noreferrer">Buka di Google Maps</a> <span className="muted">(hanya koordinat yang dikirim)</span></p>
+                    <p><a href={mapsLink(home.lat, home.lon)} target="_blank" rel="noreferrer">Buka di Google Maps</a> <span className="text-muted">(hanya koordinat yang dikirim)</span></p>
                   </>
                 )}
                 <p>
                   Jarak ke sekolah: <strong>{decimal(location.data?.check?.km_to_school, 1)} km</strong>
-                  {location.data?.check?.weak_gps && <span className="tag warn">GPS kurang tepat</span>}
-                  {location.data?.check?.outside_village && <span className="tag warn">di luar batas desa</span>}
-                  {visited && location.data?.check?.pin_gap_m != null && <span className="tag">selisih dengan kunjungan {Math.round(location.data.check.pin_gap_m)} m</span>}
+                  {location.data?.check?.weak_gps && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">GPS kurang tepat</span>}
+                  {location.data?.check?.outside_village && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">di luar batas desa</span>}
+                  {visited && location.data?.check?.pin_gap_m != null && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">selisih dengan kunjungan {Math.round(location.data.check.pin_gap_m)} m</span>}
                 </p>
-                {(location.data?.readings ?? []).some((r) => r.permission !== "GRANTED") && <p className="tag warn">Keluarga menolak atau tidak bisa memberi posisi HP.</p>}
+                {(location.data?.readings ?? []).some((r) => r.permission !== "GRANTED") && <p className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">Keluarga menolak atau tidak bisa memberi posisi HP.</p>}
                 {can("CASE_CHECK") && <RouteKm id={id} />}
               </>
-            ) : <p className="muted">Belum ada.</p>}
+            ) : <p className="text-muted">Belum ada.</p>}
           </Section>
 
           <Section title="3. Siapa pemohonnya">
@@ -106,13 +106,13 @@ export function Case() {
               </tbody>
             </table>
             <p>Penghasilan orang tua: <strong>{rupiah(parentsIncome)}</strong> · {members.length} orang · Rumah: {a.housing ? t.housing[a.housing] : "—"} · Orang tua: {a.parent_status ? t.parentStatus[a.parent_status] : "—"} · KIP/PKH/KKS: {a.has_social_aid ? "Ya" : "Tidak"} · SKTM: {docs.some((d) => d.type === "SKTM" && !d.removed_at) ? "Ada" : "Tidak ada, dan tidak wajib"}</p>
-            {a.consent && <p className="muted">Persetujuan oleh {a.consent.guardian_name} ({a.consent.relation}), teks {a.consent.text_version}{a.consent.allows_training ? ", foto boleh disimpan lebih lama" : ""}.</p>}
+            {a.consent && <p className="text-muted">Persetujuan oleh {a.consent.guardian_name} ({a.consent.relation}), teks {a.consent.text_version}{a.consent.allows_training ? ", foto boleh disimpan lebih lama" : ""}.</p>}
           </Section>
 
           <Section title="Riwayat">
-            <ul className="list">
+            <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
               {list(history.data).map((e, i) => (
-                <li key={i} className="muted">
+                <li key={i} className="text-muted">
                   {dateTime(e.occurred_at, zone)} · {e.action}{e.to_status ? ` → ${t.staffStatus[e.to_status] ?? e.to_status}` : ""}{e.actor_name ? ` · ${e.actor_name}` : ""}{e.reason ? ` · ${e.reason}` : ""}
                 </li>
               ))}
@@ -122,7 +122,7 @@ export function Case() {
 
         <div>
           <Section title="Skor">
-            {score.data ? <ScorePanel id={id} panel={score.data} canOverride={can("SCORE_OVERRIDE")} /> : <p className="muted">Belum dihitung.</p>}
+            {score.data ? <ScorePanel id={id} panel={score.data} canOverride={can("SCORE_OVERRIDE")} /> : <p className="text-muted">Belum dihitung.</p>}
           </Section>
           {survey.data?.visit && <VisitResult visit={survey.data.visit} />}
           <Actions id={id} status={a.status} />
@@ -140,14 +140,14 @@ function DocReview({ id, docId }: { id: string; docId: string }) {
   const send = (result: string, n: string) => act.run(() => add.mutateAsync({ params: { path: { id } }, body: { check_code: "DOC_REVIEW", document_id: docId, result, note: n } }));
   return (
     <div>
-      <div className="row">
-        <button className="chip" onClick={() => void send("PASS", "")}>Terima</button>
-        <button className="chip" onClick={() => setAsking(!asking)}>Minta ulang</button>
+      <div className="flex flex-wrap items-center gap-3">
+        <button className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => void send("PASS", "")}>Terima</button>
+        <button className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => setAsking(!asking)}>Minta ulang</button>
       </div>
       {asking && (
         <div>
           <input aria-label="Catatan" placeholder="Catatan untuk keluarga" value={note} onChange={(e) => setNote(e.target.value)} />
-          <button className="chip" disabled={!note.trim()} onClick={() => void send("FAIL", note)}>Simpan</button>
+          <button className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" disabled={!note.trim()} onClick={() => void send("FAIL", note)}>Simpan</button>
         </div>
       )}
       {act.box}
@@ -160,7 +160,7 @@ function RouteKm({ id }: { id: string }) {
   const put = $api.useMutation("put", "/applications/{id}/route-km");
   const [km, setKm] = useState("");
   return (
-    <div className="row">
+    <div className="flex flex-wrap items-center gap-3">
       <TextField id="km" label="Jarak jalan (km), bila jauh lebih panjang dari garis lurus" inputMode="decimal" value={km} onChange={(e) => setKm(e.target.value)} />
       <Button variant="secondary" disabled={!km} busy={act.busy} onClick={() => void act.run(() => put.mutateAsync({ params: { path: { id } }, body: { route_km: Number(km.replace(",", ".")) } }))}>Simpan</Button>
       {act.box}
@@ -179,26 +179,26 @@ function Identity({ id, identity, appNik, canOpen }: { id: string; identity: Sch
   const [shown, setShown] = useState<string | null>(null);
   const [nik, setNikValue] = useState("");
   if (!identity) return <Spinner />;
-  const mark = (v: boolean | null | undefined, ok: string, bad: string, unknown: string) => (v == null ? <span className="tag">{unknown}</span> : v ? <span className="tag ok">{ok}</span> : <span className="tag warn">{bad}</span>);
+  const mark = (v: boolean | null | undefined, ok: string, bad: string, unknown: string) => (v == null ? <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{unknown}</span> : v ? <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-ok-bg text-ok">{ok}</span> : <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">{bad}</span>);
   return (
     <>
-      <ul className="list">
+      <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
         <li>NIS: <strong>{identity.student_no}</strong></li>
         <li>Nama: {mark(identity.same_name, "sama dengan daftar siswa", "berbeda dari daftar siswa", "tidak dapat dibandingkan")}</li>
-        <li>NIK: {appNik ? `…${appNik}` : "tidak diisi"} {mark(identity.same_nik, "sama dengan daftar siswa", "berbeda dari daftar siswa (hanya peringatan)", appNik ? "daftar siswa tanpa NIK" : "")} {identity.nik_used_by_another_student && <span className="tag warn">NIK ini juga ada pada siswa lain</span>}</li>
-        <li>Kartu Keluarga: {identity.siblings > 0 ? <span className="tag">{identity.siblings} saudara mendaftar dengan KK yang sama</span> : "belum ada saudara yang mendaftar"}</li>
+        <li>NIK: {appNik ? `…${appNik}` : "tidak diisi"} {mark(identity.same_nik, "sama dengan daftar siswa", "berbeda dari daftar siswa (hanya peringatan)", appNik ? "daftar siswa tanpa NIK" : "")} {identity.nik_used_by_another_student && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-warn-bg text-warn">NIK ini juga ada pada siswa lain</span>}</li>
+        <li>Kartu Keluarga: {identity.siblings > 0 ? <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">{identity.siblings} saudara mendaftar dengan KK yang sama</span> : "belum ada saudara yang mendaftar"}</li>
       </ul>
       {canOpen && appNik && <Button variant="secondary" onClick={() => setModal(true)}>Lihat NIK lengkap</Button>}
       {!appNik && canOpen && (
-        <div className="row">
+        <div className="flex flex-wrap items-center gap-3">
           <TextField id="staffnik" label="Tambah NIK dari kartu keluarga" inputMode="numeric" value={nik} onChange={(e) => setNikValue(e.target.value.replace(/\D/g, "").slice(0, 16))} />
           <Button variant="secondary" disabled={nik.length !== 16} onClick={() => void act.run(() => setNik.mutateAsync({ params: { path: { id } }, body: { nik, reason: "NIK ditambahkan dari kartu keluarga yang ditunjukkan keluarga" } }))}>Simpan NIK</Button>
         </div>
       )}
-      {identity.confirmed ? <p className="tag ok">Identitas sudah dikonfirmasi</p> : (
+      {identity.confirmed ? <p className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-ok-bg text-ok">Identitas sudah dikonfirmasi</p> : (
         <>
           <TextField id="idnote" label="Catatan pemeriksaan" value={note} onChange={(e) => setNote(e.target.value)} />
-          <div className="row">
+          <div className="flex flex-wrap items-center gap-3">
             <Button busy={act.busy} onClick={() => void act.run(() => confirm.mutateAsync({ params: { path: { id } }, body: { result: "PASS", note } }))}>Identitas cocok</Button>
             <Button variant="secondary" disabled={!note.trim()} onClick={() => void act.run(() => confirm.mutateAsync({ params: { path: { id } }, body: { result: "FLAG", note } }))}>Ragu</Button>
             <Button variant="danger" disabled={!note.trim()} onClick={() => void act.run(() => confirm.mutateAsync({ params: { path: { id } }, body: { result: "FAIL", note } }))}>Tidak cocok</Button>
@@ -234,9 +234,9 @@ function ScorePanel({ id, panel, canOverride }: { id: string; panel: Schemas["Sc
     <>
       <p style={{ fontSize: 22 }}>
         <Score value={a.final_score} />
-        {a.is_overridden && <span className="muted"> (dihitung {decimal(a.system_score)})</span>}
+        {a.is_overridden && <span className="text-muted"> (dihitung {decimal(a.system_score)})</span>}
       </p>
-      <p>Saran sistem: <strong>{t.recommendation[a.final_recommendation]}</strong>. <span className="muted">Anda yang memutuskan. Batas kunjungan {decimal(panel.survey_threshold, 0)}, batas baca {decimal(panel.review_threshold, 0)}, rumus versi {panel.formula_version}.</span></p>
+      <p>Saran sistem: <strong>{t.recommendation[a.final_recommendation]}</strong>. <span className="text-muted">Anda yang memutuskan. Batas kunjungan {decimal(panel.survey_threshold, 0)}, batas baca {decimal(panel.review_threshold, 0)}, rumus versi {panel.formula_version}.</span></p>
       <table>
         <thead><tr><th>Bagian</th><th>Nilai</th><th>Poin</th><th>Skor</th></tr></thead>
         <tbody>
@@ -250,11 +250,11 @@ function ScorePanel({ id, panel, canOverride }: { id: string; panel: Schemas["Sc
           ))}
         </tbody>
       </table>
-      <p className="muted">Jarak {decimal(panel.km_to_school, 1)} km dan kebutuhan wilayah {panel.area_need == null ? "—" : decimal(panel.area_need)} hanya petunjuk; belum diberi bobot.</p>
+      <p className="text-muted">Jarak {decimal(panel.km_to_school, 1)} km dan kebutuhan wilayah {panel.area_need == null ? "—" : decimal(panel.area_need)} hanya petunjuk; belum diberi bobot.</p>
       {(panel.overrides ?? []).map((o) => (
-        <p key={o.id} className="panel">
+        <p key={o.id} className="bg-tint rounded-card px-3 py-2.5 text-base">
           Penyesuaian {o.criterion ? criterionLabel[o.criterion] : "skor total"}: {o.criterion ? `${o.new_points} poin` : decimal(o.new_total)} · {o.reason} · {o.made_by_name} · {o.revoked_at ? "dicabut" : o.approved_at ? "disetujui" : "menunggu persetujuan"}
-          {!o.revoked_at && canOverride && <> <button className="chip" onClick={() => void act.run(() => revoke.mutateAsync({ params: { path: { id: o.id } } }))}>Cabut</button></>}
+          {!o.revoked_at && canOverride && <> <button className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => void act.run(() => revoke.mutateAsync({ params: { path: { id: o.id } } }))}>Cabut</button></>}
         </p>
       ))}
       {canOverride && (
@@ -279,7 +279,7 @@ function ScorePanel({ id, panel, canOverride }: { id: string; panel: Schemas["Sc
 function VisitResult({ visit }: { visit: Schemas["SurveyVisitRow"] }) {
   return (
     <Section title="Kunjungan rumah">
-      <p>Petugas: {visit.surveyor_name} · {visit.visited_at ? "sudah dikunjungi" : `dijadwalkan ${visit.scheduled_for?.slice(0, 10)}`} {visit.selected_by === "RANDOM_CHECK" && <span className="tag">pemeriksaan acak</span>}</p>
+      <p>Petugas: {visit.surveyor_name} · {visit.visited_at ? "sudah dikunjungi" : `dijadwalkan ${visit.scheduled_for?.slice(0, 10)}`} {visit.selected_by === "RANDOM_CHECK" && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">pemeriksaan acak</span>}</p>
       {visit.visited_at && (
         <>
           <p>Data keluarga sesuai: <strong>{visit.data_matches ? "Ya" : "Tidak"}</strong> · Hasil: <strong>{visit.recommendation === "ELIGIBLE" ? "Layak" : "Tidak layak"}</strong> · Diisi lewat {visit.filled_in === "EXCEL" ? "Excel" : "situs"}</p>
@@ -348,7 +348,7 @@ function Actions({ id, status }: { id: string; status: string }) {
           <Button busy={act.busy} disabled={reason.trim().length < 10} onClick={() => void act.run(() => reopen.mutateAsync({ ...path, body: { reason } }))}>Buka kembali pengajuan</Button>
         </>
       )}
-      {["DECIDING", "APPROVED", "WITHDRAWN", "REVISION", "SUBMITTED", "DRAFT"].includes(status) && <p className="muted">Tidak ada yang perlu Anda lakukan pada status ini.</p>}
+      {["DECIDING", "APPROVED", "WITHDRAWN", "REVISION", "SUBMITTED", "DRAFT"].includes(status) && <p className="text-muted">Tidak ada yang perlu Anda lakukan pada status ini.</p>}
       {act.box}
     </Section>
   );

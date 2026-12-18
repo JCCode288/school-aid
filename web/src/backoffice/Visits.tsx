@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { btn } from "../theme/classes";
 import { Link, useParams } from "react-router-dom";
 import { $api, download, list, toApiError, upload } from "../shared/api/client";
 import { Button, Choice, ErrorBox, Field, Spinner, TextField } from "../shared/ui/kit";
@@ -24,7 +25,7 @@ export function Visits() {
   return (
     <>
       <h1>{t.office.visits}</h1>
-      <div className="row">
+      <div className="flex flex-wrap items-center gap-3">
         <Button onClick={async () => { setError(null); try { await download("/visits/form.xlsx", "formulir-kunjungan-rumah.xlsx"); } catch (e) { setError(toApiError(e)); } }}>Unduh formulir kunjungan rumah (Excel)</Button>
         <Button variant="secondary" onClick={() => setPreview(!preview)}>Pratinjau data Excel</Button>
         {can("VISIT_ASSIGN") && periods.data && (
@@ -34,16 +35,16 @@ export function Visits() {
       <ErrorBox error={error} />
       {act.box}
       {preview && <Section title="Pratinjau data Excel"><VisitPreview onDone={() => void visits.refetch()} /></Section>}
-      {visits.isLoading ? <Spinner /> : items.length === 0 ? <p className="muted">Tidak ada kunjungan yang menunggu.</p> : (
+      {visits.isLoading ? <Spinner /> : items.length === 0 ? <p className="text-muted">Tidak ada kunjungan yang menunggu.</p> : (
         <table>
           <thead><tr><th>Siswa</th><th>Alamat</th><th>Tanggal</th><th /></tr></thead>
           <tbody>
             {items.map((v) => (
               <tr key={v.id}>
-                <td><strong>{v.full_name}</strong><br /><span className="muted">{v.class_name}</span></td>
-                <td>{v.address}<br /><span className="muted">{v.village}</span></td>
-                <td>{dateLong(v.scheduled_for, zone)} {v.selected_by === "RANDOM_CHECK" && <span className="tag">acak</span>}</td>
-                <td><Link className="btn btn-primary" to={`/kunjungan/${v.id}`}>Isi di situs</Link></td>
+                <td><strong>{v.full_name}</strong><br /><span className="text-muted">{v.class_name}</span></td>
+                <td>{v.address}<br /><span className="text-muted">{v.village}</span></td>
+                <td>{dateLong(v.scheduled_for, zone)} {v.selected_by === "RANDOM_CHECK" && <span className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-tint text-brand">acak</span>}</td>
+                <td><Link className={btn("primary")} to={`/kunjungan/${v.id}`}>Isi di situs</Link></td>
               </tr>
             ))}
           </tbody>
@@ -68,7 +69,7 @@ export function VisitForm() {
   const [photoError, setPhotoError] = useState<unknown>(null);
   const [photos, setPhotos] = useState<string[]>([]);
   if (page.isLoading) return <Spinner />;
-  if (!page.data) return <p className="error">{errorText("not_found")}</p>;
+  if (!page.data) return <p className="mt-1 text-sm font-bold">{errorText("not_found")}</p>;
   const { visit, questions } = page.data;
   const qs = (questions ?? []).filter((q) => q.is_active);
   const problems = qs.map((q) => answerProblem({ code: q.code, kind: q.kind as never, options: q.options ?? [], is_required: q.is_required }, answers[q.code])).filter(Boolean);
@@ -106,18 +107,18 @@ export function VisitForm() {
       <p><Link to="/kunjungan">‹ {t.office.visits}</Link></p>
       <h1>{visit.full_name}</h1>
       <p>{visit.address}, {visit.village}</p>
-      <p className="muted">Ditulis keluarga: {visit.declared_people} orang, penghasilan orang tua Rp{visit.declared_parents_income.toLocaleString("id-ID")}.</p>
+      <p className="text-muted">Ditulis keluarga: {visit.declared_people} orang, penghasilan orang tua Rp{visit.declared_parents_income.toLocaleString("id-ID")}.</p>
       {qs.map((q, i) => {
         const p = answerProblem({ code: q.code, kind: q.kind as never, options: q.options ?? [], is_required: q.is_required }, answers[q.code]);
         const set = (v: unknown) => setAnswers({ ...answers, [q.code]: v });
         return (
-          <div key={q.code} className="card">
-            <p className="muted">Pertanyaan {i + 1} dari {qs.length}</p>
+          <div key={q.code} className="border border-line rounded-card px-4 py-3.5 mb-4 bg-surface">
+            <p className="text-muted">Pertanyaan {i + 1} dari {qs.length}</p>
             {q.kind === "YES_NO" && <Choice legend={q.label} columns value={answers[q.code] === true ? "ya" : answers[q.code] === false ? "tidak" : null} onChange={(v) => set(v === "ya")} options={[{ value: "ya", label: "Ya" }, { value: "tidak", label: "Tidak" }]} />}
             {q.kind === "CHOICE" && <Choice legend={q.label} columns value={(answers[q.code] as string) ?? null} onChange={set} options={(q.options ?? []).map((o) => ({ value: o, label: o }))} />}
             {q.kind === "NUMBER" && <TextField id={q.code} label={q.label} inputMode="numeric" value={answers[q.code] == null ? "" : String(answers[q.code])} onChange={(e) => set(e.target.value === "" ? null : Number(e.target.value.replace(/\D/g, "")))} />}
             {q.kind === "TEXT" && <TextField id={q.code} label={q.label} value={(answers[q.code] as string) ?? ""} onChange={(e) => set(e.target.value)} />}
-            {p === "required" && answers[q.code] !== undefined && <p className="error">{errorText("required")}</p>}
+            {p === "required" && answers[q.code] !== undefined && <p className="mt-1 text-sm font-bold">{errorText("required")}</p>}
           </div>
         );
       })}
@@ -134,9 +135,9 @@ export function VisitForm() {
           <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(e) => e.target.files?.[0] && void photo(e.target.files[0])} />
         </Field>
         <ErrorBox error={photoError} />
-        <div className="album">{photos.map((p) => <div key={p} className="photo"><SecureFile id={p} preview alt="Foto kunjungan" /></div>)}</div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">{photos.map((p) => <div key={p} className="border-2 border-line rounded-card p-1.5 flex flex-col gap-1.5 [&_input]:min-h-11 [&_input]:text-sm [&_input]:font-normal"><SecureFile id={p} preview alt="Foto kunjungan" /></div>)}</div>
       </Section>
-      {act.ok && <p className="tag ok">Kunjungan tersimpan.</p>}
+      {act.ok && <p className="inline-block px-2 py-0.5 rounded-[10px] text-sm font-bold bg-ok-bg text-ok">Kunjungan tersimpan.</p>}
       {act.box}
       <Button busy={act.busy} disabled={!ready} onClick={() => void act.run(() => save.mutateAsync({ params: { path: { id } }, body: { answers: answers as never, data_matches: matches, findings, recommendation: rec!, visited_at: new Date(`${day}T12:00:00`).toISOString() } }))}>Simpan kunjungan</Button>
     </>

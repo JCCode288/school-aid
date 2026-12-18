@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { btn } from "../../theme/classes";
 import { Link } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { errorText, t } from "../text/id";
@@ -7,7 +8,7 @@ type Variant = "primary" | "secondary" | "quiet" | "danger";
 
 export function Button({ variant = "primary", busy, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; busy?: boolean }) {
   return (
-    <button type="button" {...rest} className={`btn btn-${variant} ${rest.className ?? ""}`} disabled={rest.disabled || busy}>
+    <button type="button" {...rest} className={btn(variant, rest.className)} disabled={rest.disabled || busy}>
       {busy ? t.loading : children}
     </button>
   );
@@ -15,7 +16,7 @@ export function Button({ variant = "primary", busy, children, ...rest }: ButtonH
 
 export function LinkButton({ to, variant = "primary", children }: { to: string; variant?: Variant; children: ReactNode }) {
   return (
-    <Link to={to} className={`btn btn-${variant}`}>
+    <Link to={to} className={btn(variant)}>
       {children}
     </Link>
   );
@@ -23,12 +24,12 @@ export function LinkButton({ to, variant = "primary", children }: { to: string; 
 
 export function Field({ label, hint, error, children, htmlFor }: { label: string; hint?: string; error?: string | null; children: ReactNode; htmlFor?: string }) {
   return (
-    <div className="field">
+    <div className="flex flex-col gap-2">
       <label htmlFor={htmlFor}>{label}</label>
       {children}
-      {hint && <p className="hint">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
       {error && (
-        <p className="error" role="alert">
+        <p className="mt-1 text-sm font-bold" role="alert">
           {error}
         </p>
       )}
@@ -46,10 +47,10 @@ export function TextField({ label, hint, error, id, ...rest }: InputHTMLAttribut
 
 export function Choice<T extends string>({ legend, value, options, onChange, columns }: { legend: string; value: T | null | undefined; options: { value: T; label: string; hint?: string }[]; onChange: (v: T) => void; columns?: boolean }) {
   return (
-    <fieldset className={`choice ${columns ? "choice-row" : ""}`}>
+    <fieldset className={`flex gap-2.5 ${columns ? "flex-row flex-wrap [&>legend]:w-full" : "flex-col"}`}>
       <legend>{legend}</legend>
       {options.map((o) => (
-        <label key={o.value} className={`card-option ${value === o.value ? "on" : ""}`}>
+        <label key={o.value} className={`flex items-center gap-3 min-h-control px-3 py-2 border-2 rounded-control cursor-pointer [&_input]:size-6 [&_input]:accent-brand [&_input]:shrink-0 [&_small]:block [&_small]:text-muted [&_small]:text-sm ${columns ? "flex-1" : ""} ${value === o.value ? "border-brand bg-tint" : "border-strong"}`}>
           <input type="radio" name={legend} checked={value === o.value} onChange={() => onChange(o.value)} />
           <span>
             <strong>{o.label}</strong>
@@ -63,7 +64,7 @@ export function Choice<T extends string>({ legend, value, options, onChange, col
 
 export function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
   return (
-    <label className="check">
+    <label className="flex items-start gap-3 min-h-11 cursor-pointer text-base [&_input]:size-6 [&_input]:accent-brand [&_input]:shrink-0 [&_input]:m-0">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>{children}</span>
     </label>
@@ -75,7 +76,7 @@ export function ErrorBox({ error }: { error: unknown }) {
   const e = error as ApiError;
   const text = errorText(e.code) + (e.field && e.code === "required" ? "" : "");
   return (
-    <div className="error-box" role="alert">
+    <div className="bg-tint border-2 border-brand rounded-card px-3 py-2.5 my-2.5 text-base" role="alert">
       {text}
       {Array.isArray(e.details) && (
         <ul>
@@ -92,7 +93,7 @@ export function ErrorBox({ error }: { error: unknown }) {
 }
 
 export function Spinner() {
-  return <p className="muted">{t.loading}</p>;
+  return <p className="text-muted">{t.loading}</p>;
 }
 
 export function Modal({ open, title, onClose, children }: { open: boolean; title: string; onClose: () => void; children: ReactNode }) {
@@ -104,7 +105,7 @@ export function Modal({ open, title, onClose, children }: { open: boolean; title
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <dialog ref={ref} onClose={onClose} className="modal">
+    <dialog ref={ref} onClose={onClose} className="rounded-[14px] p-5 max-w-[560px] w-[calc(100%-32px)] border-0">
       <h2>{title}</h2>
       {children}
     </dialog>
@@ -127,14 +128,14 @@ export function useOnline() {
 }
 
 export function OfflineBanner() {
-  return useOnline() ? null : <div className="banner">{t.offline}</div>;
+  return useOnline() ? null : <div className="bg-warn text-on-brand py-2 px-4 text-center">{t.offline}</div>;
 }
 
 export function StepBar({ step, total }: { step: number; total: number }) {
   return (
-    <div aria-hidden="true" className="stepbar">
+    <div aria-hidden="true" className="flex gap-1.5">
       {Array.from({ length: total }, (_, i) => (
-        <i key={i} className={i < step ? "on" : ""} />
+        <i key={i} className={`flex-1 h-2 rounded-full ${i < step ? "bg-brand" : "bg-line"}`} />
       ))}
     </div>
   );

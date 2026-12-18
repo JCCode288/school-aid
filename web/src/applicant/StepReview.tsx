@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { btn, button, chip } from "../theme/classes";
 import { Link, useNavigate } from "react-router-dom";
 import { $api } from "../shared/api/client";
 import { Button, Check, ErrorBox, Modal, TextField } from "../shared/ui/kit";
@@ -57,12 +58,12 @@ export function StepReview({ app, consent, live }: StepData) {
       <h1>{t.review.title}</h1>
       <div>
         {rows.map(([label, value, to]) => (
-          <div key={label} className="stat">
+          <div key={label} className="flex items-center gap-3 py-2.5 border-b border-line [&>div]:flex-1 [&>div]:min-w-0 [&>div]:text-base [&_small]:block [&_small]:text-muted [&_small]:text-sm">
             <div>
               <small>{label}</small>
               <strong>{value}</strong>
             </div>
-            <Link className="btn btn-quiet small" to={to} aria-label={`${t.review.change} ${label}`}>
+            <Link className={btn("quiet", button.small)} to={to} aria-label={`${t.review.change} ${label}`}>
               {t.review.change}
             </Link>
           </div>
@@ -71,23 +72,23 @@ export function StepReview({ app, consent, live }: StepData) {
       {consent && (
         <section>
           <h2>{t.consent.title}</h2>
-          <div className="consent-body">{consent.summary}</div>
+          <div className="whitespace-pre-wrap max-h-[50dvh] overflow-auto text-sm border-2 border-line rounded-card p-3">{consent.summary}</div>
           <p>
-            <button type="button" className="chip" onClick={() => setFull(true)}>{t.consent.full}</button> <span className="muted">{t.consent.version(consent.version)}</span>
+            <button type="button" className="min-h-chip px-3 rounded-full border-2 text-sm font-normal cursor-pointer bg-surface border-line" onClick={() => setFull(true)}>{t.consent.full}</button> <span className="text-muted">{t.consent.version(consent.version)}</span>
           </p>
           <Check checked={agree} onChange={setAgree}><strong>{t.consent.agree}</strong></Check>
           <Check checked={training} onChange={setTraining}>{t.consent.training}</Check>
           <TextField id="guardian" label={t.consent.name} value={name} onChange={(e) => setName(e.target.value)} />
-          <div className="quick">
+          <div className="flex flex-wrap gap-1.5">
             {t.consent.relations.map((r) => (
-              <button key={r} type="button" className={`chip ${relation === r ? "on" : ""}`} aria-pressed={relation === r} onClick={() => setRelation(r)} style={relation === r ? { background: "var(--tint)", borderColor: "var(--brand)" } : undefined}>
+              <button key={r} type="button" className={chip(relation === r)} aria-pressed={relation === r} onClick={() => setRelation(r)}>
                 {r}
               </button>
             ))}
           </div>
           <Check checked={truth} onChange={setTruth}>{t.consent.statement}</Check>
           <Modal open={full} title={t.consent.title} onClose={() => setFull(false)}>
-            <div className="consent-body">{consent.body}</div>
+            <div className="whitespace-pre-wrap max-h-[50dvh] overflow-auto text-sm border-2 border-line rounded-card p-3">{consent.body}</div>
             <Button variant="secondary" onClick={() => setFull(false)}>{t.back}</Button>
           </Modal>
         </section>

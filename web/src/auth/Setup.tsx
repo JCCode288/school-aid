@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { btn } from "../theme/classes";
 import { Link } from "react-router-dom";
 import { $api, toApiError, fetchClient } from "../shared/api/client";
 import { useSession } from "../shared/session";
@@ -35,11 +36,11 @@ export function Setup() {
   if (needed.data && !needed.data.needed && !done) {
     return <PhonePage title={t.setup.title}><p>Server ini sudah punya sekolah.</p><Link to="/petugas">{t.login.staffLink}</Link></PhonePage>;
   }
-  if (done) return <PhonePage title={t.setup.title}><p>{t.setup.done}</p><Link className="btn btn-primary" to="/petugas">{t.login.submit}</Link></PhonePage>;
+  if (done) return <PhonePage title={t.setup.title}><p>{t.setup.done}</p><Link className={btn("primary")} to="/petugas">{t.login.submit}</Link></PhonePage>;
 
   return (
     <PhonePage title={t.setup.title}>
-      <form onSubmit={submit} className="phone-main" style={{ padding: 0 }}>
+      <form onSubmit={submit} className="flex-1 flex flex-col gap-3.5 px-4 pt-2 pb-4" style={{ padding: 0 }}>
         <TextField id="code" label={t.setup.code} value={v.code} onChange={set("code")} />
         <TextField id="npsn" label={t.setup.npsn} value={v.npsn} onChange={set("npsn")} />
         <TextField id="name" label={t.setup.name} value={v.name} onChange={set("name")} />

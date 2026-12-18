@@ -41,9 +41,9 @@ export function StepNik({ app, go }: StepData) {
   return (
     <>
       <h1>{t.nik.title.replace("anak", me?.student?.full_name.split(" ")[0] ?? "anak")}</h1>
-      <p className="muted">{t.nik.hint}</p>
+      <p className="text-muted">{t.nik.hint}</p>
       {stored && (
-        <div className="panel">
+        <div className="bg-tint rounded-card px-3 py-2.5 text-base">
           NIK tersimpan, berakhiran <strong>…{app.nik_last4}</strong>. Isi di bawah hanya bila ingin mengubahnya.
         </div>
       )}
@@ -56,7 +56,7 @@ export function StepNik({ app, go }: StepData) {
         onChange={(e) => setNik(digitsOnly(e.target.value))}
       />
       {complete ? <strong>✓ {t.nik.complete}</strong> : nik.length > 0 && <strong>{t.nik.left(16 - nik.length)}</strong>}
-      {used && <div className="error-box" role="alert">{t.nik.used}</div>}
+      {used && <div className="bg-tint border-2 border-brand rounded-card px-3 py-2.5 my-2.5 text-base" role="alert">{t.nik.used}</div>}
       <ErrorBox error={error} />
       <Button busy={check.isPending || save.isPending} disabled={!stored && !complete} onClick={() => void next(false)}>
         {t.next}

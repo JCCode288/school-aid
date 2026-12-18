@@ -33,7 +33,7 @@ export function StatusPage() {
   if (st.status === "APPROVED") {
     return (
       <PhonePage foot={<SchoolCall />}>
-        <div className="hero">
+        <div className="bg-brand text-on-brand rounded-2xl p-5 flex flex-col gap-2.5 [&_h1]:text-on-brand">
           <span style={{ fontSize: 48 }}>✓</span>
           <h1>{first} {t.after.approved}</h1>
           <span>{first} {t.after.approvedBody}</span>
@@ -42,7 +42,7 @@ export function StatusPage() {
           <h2 style={{ marginTop: 0 }}>{t.after.next}</h2>
           {t.after.nextBody}
         </div>
-        <p className="muted">{t.after.decidedOn} {decided}</p>
+        <p className="text-muted">{t.after.decidedOn} {decided}</p>
       </PhonePage>
     );
   }
@@ -52,7 +52,7 @@ export function StatusPage() {
       <PhonePage foot={<SchoolCall />}>
         <h1>{first} {t.after.rejected}</h1>
         {st.reason && (
-          <div className="panel">
+          <div className="bg-tint rounded-card px-3 py-2.5 text-base">
             <strong>{t.after.reason}</strong>
             <br />
             {st.reason}
@@ -62,7 +62,7 @@ export function StatusPage() {
           <h2 style={{ marginTop: 0 }}>{t.after.whatYouCan}</h2>
           {t.after.talk}
         </div>
-        <p className="muted">{t.after.decidedOn} {decided}</p>
+        <p className="text-muted">{t.after.decidedOn} {decided}</p>
       </PhonePage>
     );
   }
@@ -73,7 +73,7 @@ export function StatusPage() {
     return (
       <PhonePage foot={<Button onClick={() => nav("/isi/1")}>{t.after.fix}</Button>}>
         <h1>{t.after.revisionTitle}</h1>
-        <div className="panel">
+        <div className="bg-tint rounded-card px-3 py-2.5 text-base">
           <strong>{t.after.revisionNote}</strong>
           <br />
           {st.reason ?? "Ada isian yang perlu diperbaiki."}
@@ -93,25 +93,25 @@ export function StatusPage() {
     <PhonePage foot={<Button variant="quiet" onClick={() => setAsk(true)}>{t.after.withdraw}</Button>}>
       <div>
         <h1>{t.status[st.status] ?? t.after.sent}</h1>
-        <p className="muted">{t.after.noMore}</p>
+        <p className="text-muted">{t.after.noMore}</p>
       </div>
-      <ol className="timeline">
+      <ol className="list-none p-0 m-0 flex flex-col gap-3.5 [&>li]:flex [&>li]:gap-3.5 [&>li]:items-start">
         {steps.map((s) => (
           <li key={s.title}>
-            <span className={`dot ${s.on ? "on" : ""}`} />
+            <span className={`size-7 rounded-full border-[3px] border-brand shrink-0 mt-0.5 ${s.on ? "bg-brand" : ""}`} />
             <span>
               <strong>{s.title}</strong>
               <br />
-              <span className="muted">{s.body}</span>
+              <span className="text-muted">{s.body}</span>
             </span>
           </li>
         ))}
       </ol>
-      <p className="muted">{t.after.keepOpen}</p>
+      <p className="text-muted">{t.after.keepOpen}</p>
       <ErrorBox error={error} />
       <Modal open={ask} title={t.after.withdraw} onClose={() => setAsk(false)}>
         <p>{t.after.withdrawAsk}</p>
-        <div className="row">
+        <div className="flex flex-wrap items-center gap-3">
           <Button variant="secondary" onClick={() => setAsk(false)}>{t.cancel}</Button>
           <Button
             variant="danger"

@@ -96,7 +96,7 @@ export function StepHome({ app, go }: StepData) {
         </select>
       </Field>
       <TextField id="address" label={t.home.address} value={address} onChange={(e) => setAddress(e.target.value)} />
-      <div className="panel">
+      <div className="bg-tint rounded-card px-3 py-2.5 text-base">
         <strong>{t.home.permissionTitle}</strong>
         <br />
         {t.home.permissionBody}
@@ -104,8 +104,8 @@ export function StepHome({ app, go }: StepData) {
       <Button variant="secondary" busy={gps === "wait"} onClick={() => void useGps()}>
         {t.home.useGps}
       </Button>
-      {gps === "denied" && <div className="panel">{t.home.gpsDenied}</div>}
-      {gps === "weak" && <div className="panel">{t.home.gpsWeak}</div>}
+      {gps === "denied" && <div className="bg-tint rounded-card px-3 py-2.5 text-base">{t.home.gpsDenied}</div>}
+      {gps === "weak" && <div className="bg-tint rounded-card px-3 py-2.5 text-base">{t.home.gpsWeak}</div>}
       <p style={{ margin: 0, fontWeight: 700 }}>{t.home.confirm}</p>
       <MapPin
         value={pin}
