@@ -42,7 +42,8 @@ function Get-Port($name, $default) { $v = [Environment]::GetEnvironmentVariable(
 function New-Secret([int]$bytes = 24) {
   $b = New-Object byte[] $bytes
   [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
-  ([Convert]::ToBase64String($b) -replace '[+/=]', '').Substring(0, [Math]::Min(32, $bytes * 4 / 3))
+  $s = [Convert]::ToBase64String($b) -replace '[+/=]', ''
+  $s.Substring(0, [Math]::Min(32, $s.Length))
 }
 
 function Invoke-Native([string]$exe, [string[]]$arguments, [string]$dir = $Root) {
