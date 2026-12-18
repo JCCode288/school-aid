@@ -42,7 +42,7 @@ func LoadMaster(path string) (*Master, error) {
 // NewMasterHex makes a new master key for a fresh installation.
 func NewMasterHex() string { return hex.EncodeToString(Random(32)) }
 
-func (m *Master) Lock(raw []byte, aad string) ([]byte, error)    { return seal(m.key, raw, aad) }
+func (m *Master) Lock(raw []byte, aad string) ([]byte, error)      { return seal(m.key, raw, aad) }
 func (m *Master) Unlock(locked []byte, aad string) ([]byte, error) { return open(m.key, locked, aad) }
 
 // Derive gives a key for one purpose, such as signing sign-in tokens.
@@ -55,7 +55,7 @@ func (m *Master) Derive(purpose string) []byte {
 }
 
 // Seal encrypts with AES-256-GCM; aad ties the value to its place, so a copied value fails to open.
-func Seal(key, plain []byte, aad string) ([]byte, error) { return seal(key, plain, aad) }
+func Seal(key, plain []byte, aad string) ([]byte, error)  { return seal(key, plain, aad) }
 func Open(key, sealed []byte, aad string) ([]byte, error) { return open(key, sealed, aad) }
 
 func seal(key, plain []byte, aad string) ([]byte, error) {

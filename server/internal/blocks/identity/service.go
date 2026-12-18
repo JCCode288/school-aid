@@ -656,13 +656,17 @@ func (s *Service) Me(ctx context.Context, actor contract.Actor) (Me, error) {
 	return me, nil
 }
 
-func (s *Service) School(ctx context.Context, slug string) (School, error) { return s.store.SchoolBySlug(ctx, slug) }
+func (s *Service) School(ctx context.Context, slug string) (School, error) {
+	return s.store.SchoolBySlug(ctx, slug)
+}
 
 // ---------- people and roles ----------
 
 func (s *Service) Roles(ctx context.Context) ([]Role, error) { return s.store.Roles(ctx) }
 
-func (s *Service) Users(ctx context.Context, staffOnly bool) ([]UserRow, error) { return s.store.Users(ctx, staffOnly) }
+func (s *Service) Users(ctx context.Context, staffOnly bool) ([]UserRow, error) {
+	return s.store.Users(ctx, staffOnly)
+}
 
 type NewUser struct {
 	Login    string `json:"login"`
@@ -831,13 +835,17 @@ func rowProblem(i int, field string, err error) error {
 }
 
 // StudentOf gives the student record of an applicant's account.
-func (s *Service) StudentOf(ctx context.Context, user uuid.UUID) (Student, error) { return s.store.StudentByUser(ctx, user) }
+func (s *Service) StudentOf(ctx context.Context, user uuid.UUID) (Student, error) {
+	return s.store.StudentByUser(ctx, user)
+}
 
 func (s *Service) StudentNIKHash(ctx context.Context, student uuid.UUID) ([]byte, error) {
 	return s.store.StudentNIKHash(ctx, student)
 }
 
-func (s *Service) SchoolInfo(ctx context.Context, id uuid.UUID) (School, error) { return s.store.SchoolByID(ctx, id) }
+func (s *Service) SchoolInfo(ctx context.Context, id uuid.UUID) (School, error) {
+	return s.store.SchoolByID(ctx, id)
+}
 
 // RightsOf reads a person's rights, for commands that act as a named staff member.
 func (s *Service) RightsOf(ctx context.Context, user uuid.UUID) (map[string]contract.Reach, error) {

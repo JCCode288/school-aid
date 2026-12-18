@@ -88,12 +88,12 @@ const (
 )
 
 type PeriodInput struct {
-	Name             string    `json:"name"`
-	OpensAt          time.Time `json:"opens_at"`
-	ClosesAt         time.Time `json:"closes_at"`
-	Quota            int       `json:"quota"`
-	SurveyRule       string    `json:"survey_rule"`
-	RequiredEvidence []string  `json:"required_evidence"`
+	Name             string      `json:"name"`
+	OpensAt          time.Time   `json:"opens_at"`
+	ClosesAt         time.Time   `json:"closes_at"`
+	Quota            int         `json:"quota"`
+	SurveyRule       string      `json:"survey_rule"`
+	RequiredEvidence []string    `json:"required_evidence"`
 	RubricID         contract.ID `json:"rubric_id"`
 }
 

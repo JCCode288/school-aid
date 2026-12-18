@@ -13,16 +13,16 @@ type ID = uuid.UUID
 
 // Facts are what the family declared, already calculated from the household list.
 type Facts struct {
-	ParentsIncome     int64
-	HouseholdSize     int
-	InEducation       int
-	Employment        string
-	Housing           string
-	ParentStatus      string
-	HasSocialAid      bool
-	VillageCode       string
-	DistanceKm        *float64
-	AreaNeed          *float64
+	ParentsIncome int64
+	HouseholdSize int
+	InEducation   int
+	Employment    string
+	Housing       string
+	ParentStatus  string
+	HasSocialAid  bool
+	VillageCode   string
+	DistanceKm    *float64
+	AreaNeed      *float64
 }
 
 type Case struct {
@@ -69,7 +69,9 @@ func (a Actor) Reach(right string) Reach { return a.Rights[right] }
 
 type actorKey struct{}
 
-func WithActor(ctx context.Context, a Actor) context.Context { return context.WithValue(ctx, actorKey{}, a) }
+func WithActor(ctx context.Context, a Actor) context.Context {
+	return context.WithValue(ctx, actorKey{}, a)
+}
 
 func ActorFrom(ctx context.Context) (Actor, bool) {
 	a, ok := ctx.Value(actorKey{}).(Actor)
@@ -117,12 +119,14 @@ func (SchoolNoted) EventName() string { return "SchoolNoted" }
 
 func (p *Problem) Error() string { return p.Code }
 
-func Invalid(code, field string) *Problem { return &Problem{Status: http.StatusUnprocessableEntity, Code: code, Field: field} }
-func Conflict(code string) *Problem       { return &Problem{Status: http.StatusConflict, Code: code} }
-func NotFound() *Problem                  { return &Problem{Status: http.StatusNotFound, Code: "not_found"} }
-func Forbidden(code string) *Problem      { return &Problem{Status: http.StatusForbidden, Code: code} }
-func Unauthorized(code string) *Problem   { return &Problem{Status: http.StatusUnauthorized, Code: code} }
-func TooMany(code string) *Problem        { return &Problem{Status: http.StatusTooManyRequests, Code: code} }
+func Invalid(code, field string) *Problem {
+	return &Problem{Status: http.StatusUnprocessableEntity, Code: code, Field: field}
+}
+func Conflict(code string) *Problem     { return &Problem{Status: http.StatusConflict, Code: code} }
+func NotFound() *Problem                { return &Problem{Status: http.StatusNotFound, Code: "not_found"} }
+func Forbidden(code string) *Problem    { return &Problem{Status: http.StatusForbidden, Code: code} }
+func Unauthorized(code string) *Problem { return &Problem{Status: http.StatusUnauthorized, Code: code} }
+func TooMany(code string) *Problem      { return &Problem{Status: http.StatusTooManyRequests, Code: code} }
 
 // Clock lets domain code stay free of time.Now.
 type Clock func() time.Time
@@ -159,7 +163,7 @@ type Recommended struct {
 func (Recommended) EventName() string { return "Recommended" }
 
 type VisitRecorded struct {
-	ApplicationID, SurveyID ID
+	ApplicationID, SurveyID    ID
 	Recommendation, SelectedBy string
 }
 
@@ -167,10 +171,10 @@ func (VisitRecorded) EventName() string { return "VisitRecorded" }
 
 // Approval events carry the action so each module picks its own.
 type Agreed struct {
-	RequestID, ActorID                   ID
-	Action, Proposal, Reason             string
-	ApplicationID, OverrideID, RubricID  *ID
-	Round                                int
+	RequestID, ActorID                  ID
+	Action, Proposal, Reason            string
+	ApplicationID, OverrideID, RubricID *ID
+	Round                               int
 }
 
 func (Agreed) EventName() string { return "Agreed" }

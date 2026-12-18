@@ -1,7 +1,11 @@
 -- River's job tables, from `river migrate-get --all --exclude-version 1 --up --schema river`. Regenerate only for a River upgrade, as a new file.
+-- One block per River version, outside a transaction: a new enum value cannot be used in the transaction that adds it.
+-- +goose NO TRANSACTION
 -- +goose Up
 -- +goose StatementBegin
 CREATE SCHEMA river;
+-- +goose StatementEnd
+-- +goose StatementBegin
 -- River main migration 002 [up]
 CREATE TYPE river.river_job_state AS ENUM(
   'available',
@@ -100,11 +104,15 @@ CREATE UNLOGGED TABLE river.river_leader(
     CONSTRAINT leader_id_length CHECK (char_length(leader_id) > 0 AND char_length(leader_id) < 128)
 );
 
+-- +goose StatementEnd
+-- +goose StatementBegin
 -- River main migration 003 [up]
 ALTER TABLE river.river_job ALTER COLUMN tags SET DEFAULT '{}';
 UPDATE river.river_job SET tags = '{}' WHERE tags IS NULL;
 ALTER TABLE river.river_job ALTER COLUMN tags SET NOT NULL;
 
+-- +goose StatementEnd
+-- +goose StatementBegin
 -- River main migration 004 [up]
 -- The args column never had a NOT NULL constraint or default value at the
 -- database level, though we tried to ensure one at the application level.
@@ -152,6 +160,8 @@ ALTER TABLE river.river_leader
     DROP CONSTRAINT name_length,
     ADD CONSTRAINT name_length CHECK (name = 'default');
 
+-- +goose StatementEnd
+-- +goose StatementBegin
 -- River main migration 005 [up]
 --
 -- Rebuild the migration table so it's based on `(line, version)`.
@@ -233,6 +243,8 @@ CREATE UNLOGGED TABLE river.river_client_queue (
     CONSTRAINT num_jobs_running_zero_or_positive CHECK (num_jobs_running >= 0)
 );
 
+-- +goose StatementEnd
+-- +goose StatementBegin
 -- River main migration 006 [up]
 CREATE OR REPLACE FUNCTION river.river_job_state_in_bitmask(bitmask BIT(8), state river.river_job_state)
 RETURNS boolean
@@ -275,6 +287,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS river_job_unique_idx ON river.river_job (uniqu
 -- unique_states).
 DROP INDEX river.river_job_kind_unique_key_idx;
 
+-- +goose StatementEnd
+-- +goose StatementBegin
 -- River main migration 007 [up]
 --
 -- Notification outbox.
@@ -321,6 +335,8 @@ ALTER TABLE river.river_job
 ALTER TABLE river.river_queue
     ALTER COLUMN updated_at SET DEFAULT CURRENT_TIMESTAMP;
 
+-- +goose StatementEnd
+-- +goose StatementBegin
 -- River main migration 008 [up]
 -- No-op. Postgres sequences already prevent automatically generated job IDs
 -- from being reused.

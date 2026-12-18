@@ -134,7 +134,11 @@ func (s *Service) SetApprovers(ctx context.Context, actor contract.Actor, action
 	if n != len(approvers) {
 		return contract.Invalid("approver_unknown", "approvers")
 	}
-	if len(approvers) == 1 && approvers[0] == actor.UserID && !allowOwn {
+	staff, err := s.store.ActiveAssessors(ctx)
+	if err != nil {
+		return err
+	}
+	if staff <= 1 && !allowOwn {
 		return contract.Invalid("single_approver_needs_own", "allow_own")
 	}
 	if err := s.store.NewVersion(ctx, action, approvers, allowOwn); err != nil {

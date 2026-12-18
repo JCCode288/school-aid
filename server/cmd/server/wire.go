@@ -107,5 +107,7 @@ type formParts struct {
 	intake   *intake.Service
 }
 
-func (f formParts) Kinds(ctx context.Context, required []string) (any, error) { return f.evidence.Kinds(ctx, required) }
-func (f formParts) ConsentText(ctx context.Context) (any, error)              { return f.intake.ConsentText(ctx) }
+func (f formParts) Kinds(ctx context.Context, required []string) (any, error) {
+	return f.evidence.Kinds(ctx, required)
+}
+func (f formParts) ConsentText(ctx context.Context) (any, error) { return f.intake.ConsentText(ctx) }

@@ -100,12 +100,12 @@ func (Store) AddSchoolEvent(ctx context.Context, n contract.SchoolNoted) error {
 }
 
 type Event struct {
-	Action     string     `db:"action" json:"action"`
-	FromStatus *string    `db:"from_status" json:"from_status"`
-	ToStatus   *string    `db:"to_status" json:"to_status"`
-	ActorName  *string    `db:"actor_name" json:"actor_name"`
-	Reason     *string    `db:"reason" json:"reason"`
-	OccurredAt time.Time  `db:"occurred_at" json:"occurred_at"`
+	Action     string    `db:"action" json:"action"`
+	FromStatus *string   `db:"from_status" json:"from_status"`
+	ToStatus   *string   `db:"to_status" json:"to_status"`
+	ActorName  *string   `db:"actor_name" json:"actor_name"`
+	Reason     *string   `db:"reason" json:"reason"`
+	OccurredAt time.Time `db:"occurred_at" json:"occurred_at"`
 }
 
 func (Store) History(ctx context.Context, app uuid.UUID) ([]Event, error) {
@@ -136,13 +136,13 @@ type QueueRow struct {
 }
 
 type QueueFilter struct {
-	Period  uuid.UUID
-	Status  []string
-	Search  string
-	Mine    *uuid.UUID
-	Sort    string
-	Limit   int
-	Offset  int
+	Period uuid.UUID
+	Status []string
+	Search string
+	Mine   *uuid.UUID
+	Sort   string
+	Limit  int
+	Offset int
 }
 
 func (Store) Queue(ctx context.Context, f QueueFilter) ([]QueueRow, error) {

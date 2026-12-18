@@ -37,7 +37,9 @@ func (s *Service) Start(context.Context, contract.Case) error { return nil }
 
 // ---------- questions ----------
 
-func (s *Service) Questions(ctx context.Context, all bool) ([]Question, error) { return s.store.Questions(ctx, all) }
+func (s *Service) Questions(ctx context.Context, all bool) ([]Question, error) {
+	return s.store.Questions(ctx, all)
+}
 
 func (s *Service) SaveQuestion(ctx context.Context, actor contract.Actor, q Question, create bool) error {
 	if q.Options == nil {

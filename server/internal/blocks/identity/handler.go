@@ -15,7 +15,9 @@ type Handler struct {
 	secureCookie bool
 }
 
-func NewHandler(svc *Service, secureCookie bool) *Handler { return &Handler{svc: svc, secureCookie: secureCookie} }
+func NewHandler(svc *Service, secureCookie bool) *Handler {
+	return &Handler{svc: svc, secureCookie: secureCookie}
+}
 
 func (h *Handler) cookieName() string {
 	if h.secureCookie {

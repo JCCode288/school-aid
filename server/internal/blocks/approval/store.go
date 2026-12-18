@@ -142,6 +142,13 @@ func (Store) NewVersion(ctx context.Context, action string, approvers []uuid.UUI
 	return nil
 }
 
+// ActiveAssessors counts people who can check cases now; with one, the workflow must let them approve their own.
+func (Store) ActiveAssessors(ctx context.Context) (int, error) {
+	var n int
+	err := db.Tx(ctx).GetContext(ctx, &n, `SELECT count(DISTINCT user_id) FROM user_right WHERE permission = 'CASE_CHECK'`)
+	return n, err
+}
+
 func (Store) ActiveStaff(ctx context.Context, ids []uuid.UUID) (int, error) {
 	var n int
 	err := db.Tx(ctx).GetContext(ctx, &n, `SELECT count(*) FROM user_account WHERE id = ANY($1) AND is_active`, pq.Array(ids))

@@ -29,8 +29,8 @@ func NewService(approvals Approvals, bus contract.Bus) *Service {
 	return s
 }
 
-func (s *Service) Name() string                         { return "decision" }
-func (s *Service) Needed(contract.Case) bool            { return true }
+func (s *Service) Name() string                               { return "decision" }
+func (s *Service) Needed(contract.Case) bool                  { return true }
 func (s *Service) Start(context.Context, contract.Case) error { return nil }
 
 type ProposeResult struct {
@@ -109,9 +109,9 @@ func (s *Service) onReturned(ctx context.Context, r contract.Returned) error {
 }
 
 type Proposals struct {
-	Quota        Quota       `json:"quota"`
-	OverQuota    bool        `json:"over_quota"`
-	Candidates   []Candidate `json:"candidates"`
+	Quota      Quota       `json:"quota"`
+	OverQuota  bool        `json:"over_quota"`
+	Candidates []Candidate `json:"candidates"`
 }
 
 func (s *Service) Proposals(ctx context.Context, period uuid.UUID) (Proposals, error) {
@@ -123,7 +123,9 @@ func (s *Service) Proposals(ctx context.Context, period uuid.UUID) (Proposals, e
 	return Proposals{Quota: q, OverQuota: QuotaWarning(q.Quota, q.Approved, q.ProposedApprove), Candidates: cs}, err
 }
 
-func (s *Service) Results(ctx context.Context, period uuid.UUID) ([]Result, error) { return s.store.Results(ctx, period) }
+func (s *Service) Results(ctx context.Context, period uuid.UUID) ([]Result, error) {
+	return s.store.Results(ctx, period)
+}
 
 var months = []string{"Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"}
 

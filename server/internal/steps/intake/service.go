@@ -362,7 +362,9 @@ func (s *Service) SetStatus(ctx context.Context, id uuid.UUID, from, to string, 
 	return s.store.SetStatus(ctx, id, from, to, nextRound)
 }
 
-func (s *Service) ConsentText(ctx context.Context) (any, error) { return s.store.CurrentConsentText(ctx) }
+func (s *Service) ConsentText(ctx context.Context) (any, error) {
+	return s.store.CurrentConsentText(ctx)
+}
 
 func (s *Service) AddConsentText(ctx context.Context, actor contract.Actor, t ConsentText) error {
 	if strings.TrimSpace(t.Version) == "" || strings.TrimSpace(t.Summary) == "" || strings.TrimSpace(t.Body) == "" {
@@ -376,4 +378,6 @@ func (s *Service) AddConsentText(ctx context.Context, actor contract.Actor, t Co
 }
 
 // HouseholdOf gives the declared household, for the case page and the visit form.
-func (s *Service) HouseholdOf(ctx context.Context, id uuid.UUID) ([]Member, error) { return s.store.Household(ctx, id) }
+func (s *Service) HouseholdOf(ctx context.Context, id uuid.UUID) ([]Member, error) {
+	return s.store.Household(ctx, id)
+}

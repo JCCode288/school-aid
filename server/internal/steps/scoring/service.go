@@ -29,12 +29,14 @@ func NewService(location Location, approvals Approvals, bus contract.Bus) *Servi
 	s := &Service{location: location, approvals: approvals, bus: bus}
 	bus.Subscribe("Agreed", func(ctx context.Context, e contract.Event) error { return s.onAgreed(ctx, e.(contract.Agreed)) })
 	bus.Subscribe("Returned", func(ctx context.Context, e contract.Event) error { return s.onReturned(ctx, e.(contract.Returned)) })
-	bus.Subscribe("Recommended", func(ctx context.Context, e contract.Event) error { return s.onRecommended(ctx, e.(contract.Recommended)) })
+	bus.Subscribe("Recommended", func(ctx context.Context, e contract.Event) error {
+		return s.onRecommended(ctx, e.(contract.Recommended))
+	})
 	return s
 }
 
-func (s *Service) Name() string               { return "scoring" }
-func (s *Service) Needed(contract.Case) bool  { return true }
+func (s *Service) Name() string              { return "scoring" }
+func (s *Service) Needed(contract.Case) bool { return true }
 
 // Start scores a sent form and reports that scoring is done.
 func (s *Service) Start(ctx context.Context, c contract.Case) error {
@@ -71,7 +73,9 @@ func (s *Service) Rescore(ctx context.Context, c contract.Case) error {
 		PovertyLine: f.PovertyLine, Facts: c.Facts, DistrictCode: district})
 }
 
-func (s *Service) ActiveRubric(ctx context.Context) (uuid.UUID, error) { return s.store.ActiveFormula(ctx) }
+func (s *Service) ActiveRubric(ctx context.Context) (uuid.UUID, error) {
+	return s.store.ActiveFormula(ctx)
+}
 
 // ---------- formula ----------
 
@@ -144,15 +148,15 @@ func (s *Service) onRecommended(ctx context.Context, r contract.Recommended) err
 // ---------- the score panel ----------
 
 type Panel struct {
-	Assessment      Assessment       `json:"assessment"`
-	Scores          []ScoreRow       `json:"scores"`
-	Overrides       []Override       `json:"overrides"`
-	SurveyThreshold decimal.Decimal  `json:"survey_threshold"`
-	ReviewThreshold decimal.Decimal  `json:"review_threshold"`
-	PovertyLine     int64            `json:"poverty_line"`
-	FormulaVersion  int              `json:"formula_version"`
-	KmToSchool      *float64         `json:"km_to_school"`
-	AreaNeed        *float64         `json:"area_need"`
+	Assessment      Assessment      `json:"assessment"`
+	Scores          []ScoreRow      `json:"scores"`
+	Overrides       []Override      `json:"overrides"`
+	SurveyThreshold decimal.Decimal `json:"survey_threshold"`
+	ReviewThreshold decimal.Decimal `json:"review_threshold"`
+	PovertyLine     int64           `json:"poverty_line"`
+	FormulaVersion  int             `json:"formula_version"`
+	KmToSchool      *float64        `json:"km_to_school"`
+	AreaNeed        *float64        `json:"area_need"`
 }
 
 func (s *Service) Panel(ctx context.Context, app uuid.UUID) (Panel, error) {

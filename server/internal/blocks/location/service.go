@@ -35,7 +35,9 @@ func (s *Service) access(ctx context.Context, actor contract.Actor, right string
 
 func (s *Service) Villages(ctx context.Context) ([]Region, error) { return s.store.Villages(ctx) }
 
-func (s *Service) Regions(ctx context.Context, parent string) ([]Region, error) { return s.store.Regions(ctx, parent) }
+func (s *Service) Regions(ctx context.Context, parent string) ([]Region, error) {
+	return s.store.Regions(ctx, parent)
+}
 
 // AddReading keeps every position the phone reports, also a refusal with its reason.
 func (s *Service) AddReading(ctx context.Context, actor contract.Actor, right string, app uuid.UUID, r ReadingInput) (uuid.UUID, error) {

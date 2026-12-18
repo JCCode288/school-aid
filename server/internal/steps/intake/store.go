@@ -16,23 +16,23 @@ import (
 type Store struct{}
 
 type Application struct {
-	ID             uuid.UUID  `db:"id" json:"id"`
-	PeriodID       uuid.UUID  `db:"period_id" json:"period_id"`
-	StudentID      uuid.UUID  `db:"student_id" json:"student_id"`
-	Status         string     `db:"status" json:"status"`
-	Round          int        `db:"round" json:"round"`
-	Housing        *string    `db:"housing" json:"housing"`
-	ParentStatus   *string    `db:"parent_status" json:"parent_status"`
-	HasSocialAid   *bool      `db:"has_social_aid" json:"has_social_aid"`
-	NIKLast4       *string    `db:"nik_last4" json:"nik_last4"`
-	HasFamilyCard  bool       `db:"has_family_card" json:"has_family_card"`
-	SubmittedAt    *time.Time `db:"submitted_at" json:"submitted_at"`
-	LockVersion    int        `db:"lock_version" json:"lock_version"`
-	CreatedAt      time.Time  `db:"created_at" json:"created_at"`
+	ID            uuid.UUID  `db:"id" json:"id"`
+	PeriodID      uuid.UUID  `db:"period_id" json:"period_id"`
+	StudentID     uuid.UUID  `db:"student_id" json:"student_id"`
+	Status        string     `db:"status" json:"status"`
+	Round         int        `db:"round" json:"round"`
+	Housing       *string    `db:"housing" json:"housing"`
+	ParentStatus  *string    `db:"parent_status" json:"parent_status"`
+	HasSocialAid  *bool      `db:"has_social_aid" json:"has_social_aid"`
+	NIKLast4      *string    `db:"nik_last4" json:"nik_last4"`
+	HasFamilyCard bool       `db:"has_family_card" json:"has_family_card"`
+	SubmittedAt   *time.Time `db:"submitted_at" json:"submitted_at"`
+	LockVersion   int        `db:"lock_version" json:"lock_version"`
+	CreatedAt     time.Time  `db:"created_at" json:"created_at"`
 	NIKEnc        []byte     `db:"nik_enc" json:"-"`
-	NIKKeyID       *uuid.UUID `db:"nik_key_id" json:"-"`
-	NIKHMAC        []byte     `db:"nik_hmac" json:"-"`
-	HouseholdID    *uuid.UUID `db:"household_id" json:"-"`
+	NIKKeyID      *uuid.UUID `db:"nik_key_id" json:"-"`
+	NIKHMAC       []byte     `db:"nik_hmac" json:"-"`
+	HouseholdID   *uuid.UUID `db:"household_id" json:"-"`
 }
 
 const appColumns = `a.id, a.period_id, a.student_id, a.status, a.round, a.housing, a.parent_status, a.has_social_aid,

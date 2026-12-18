@@ -61,7 +61,9 @@ func FirstCode(random []byte) string {
 
 func FirstCodeLength() time.Duration { return 7 * 24 * time.Hour }
 
-func NormalizeCode(s string) string { return strings.ToUpper(strings.ReplaceAll(strings.TrimSpace(s), " ", "")) }
+func NormalizeCode(s string) string {
+	return strings.ToUpper(strings.ReplaceAll(strings.TrimSpace(s), " ", ""))
+}
 
 var nikPattern = regexp.MustCompile(`^\d{16}$`)
 

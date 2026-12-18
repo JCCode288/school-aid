@@ -57,11 +57,11 @@ func (s *Store) SetSetupCode(ctx context.Context, hash []byte, expires time.Time
 }
 
 type Registration struct {
-	Code, NPSN, Name, Slug       string
-	Lon, Lat                     float64
-	AdminLogin, AdminName        string
-	AdminHash, TimeZone          string
-	Phone                        *string
+	Code, NPSN, Name, Slug string
+	Lon, Lat               float64
+	AdminLogin, AdminName  string
+	AdminHash, TimeZone    string
+	Phone                  *string
 }
 
 func (s *Store) Register(ctx context.Context, r Registration) (school, admin uuid.UUID, err error) {
@@ -121,19 +121,19 @@ func (s *Store) Relock(ctx context.Context, id uuid.UUID, locked []byte, master 
 }
 
 type Account struct {
-	ID              uuid.UUID  `db:"id"`
-	Login           string     `db:"login"`
-	FullName        string     `db:"full_name"`
-	PasswordHash    *string    `db:"password_hash"`
-	IsActive        bool       `db:"is_active"`
-	FirstCodeHash   *string    `db:"first_code_hash"`
-	FirstCodeExpiry *time.Time `db:"first_code_expires_at"`
-	TOTPEnc         []byte     `db:"totp_secret_enc"`
-	TOTPKeyID       *uuid.UUID `db:"totp_key_id"`
-	TOTPEnabledAt   *time.Time `db:"totp_enabled_at"`
-	TOTPLastStep    *int64     `db:"totp_last_step"`
+	ID              uuid.UUID      `db:"id"`
+	Login           string         `db:"login"`
+	FullName        string         `db:"full_name"`
+	PasswordHash    *string        `db:"password_hash"`
+	IsActive        bool           `db:"is_active"`
+	FirstCodeHash   *string        `db:"first_code_hash"`
+	FirstCodeExpiry *time.Time     `db:"first_code_expires_at"`
+	TOTPEnc         []byte         `db:"totp_secret_enc"`
+	TOTPKeyID       *uuid.UUID     `db:"totp_key_id"`
+	TOTPEnabledAt   *time.Time     `db:"totp_enabled_at"`
+	TOTPLastStep    *int64         `db:"totp_last_step"`
 	RecoveryHashes  pq.StringArray `db:"recovery_hashes"`
-	IsStaff         bool       `db:"is_staff"`
+	IsStaff         bool           `db:"is_staff"`
 }
 
 const accountColumns = `a.id, a.login, a.full_name, a.password_hash, a.is_active, a.first_code_hash,

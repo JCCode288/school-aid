@@ -41,8 +41,15 @@ import (
 
 // Fixture files, written by seed/generate_fixtures.py.
 type seedSchool struct {
-	Key, Npsn, Name, Slug, TimeZone, Phone, DistrictCode string
-	Lon, Lat                                             float64
+	Key          string  `json:"key"`
+	Npsn         string  `json:"npsn"`
+	Name         string  `json:"name"`
+	Slug         string  `json:"slug"`
+	TimeZone     string  `json:"time_zone"`
+	Phone        string  `json:"phone"`
+	DistrictCode string  `json:"district_code"`
+	Lon          float64 `json:"lon"`
+	Lat          float64 `json:"lat"`
 }
 
 type seedStaff struct {
@@ -56,12 +63,12 @@ type seedStaff struct {
 
 type seedApp struct {
 	Key, School, Status, Scenario string
-	StudentNIS                    string         `json:"student_nis"`
-	NIK                           *string        `json:"nik"`
-	FamilyCard                    string         `json:"family_card"`
-	Housing                       string         `json:"housing"`
-	ParentStatus                  string         `json:"parent_status"`
-	HasSocialAid                  bool           `json:"has_social_aid"`
+	StudentNIS                    string          `json:"student_nis"`
+	NIK                           *string         `json:"nik"`
+	FamilyCard                    string          `json:"family_card"`
+	Housing                       string          `json:"housing"`
+	ParentStatus                  string          `json:"parent_status"`
+	HasSocialAid                  bool            `json:"has_social_aid"`
 	Household                     []intake.Member `json:"household"`
 	Location                      struct {
 		VillageCode   string   `json:"village_code"`
@@ -71,11 +78,11 @@ type seedApp struct {
 		Address       string   `json:"address"`
 		RefusedReason string   `json:"refused_reason"`
 	} `json:"location"`
-	Photos   map[string]int `json:"photos"`
-	Retakes  int            `json:"retakes"`
-	SKTM     bool           `json:"sktm"`
-	Consent  intake.ConsentInput `json:"consent"`
-	Visit    *struct {
+	Photos  map[string]int      `json:"photos"`
+	Retakes int                 `json:"retakes"`
+	SKTM    bool                `json:"sktm"`
+	Consent intake.ConsentInput `json:"consent"`
+	Visit   *struct {
 		ID       uuid.UUID `json:"id"`
 		Assessor string    `json:"assessor"`
 	} `json:"visit"`
@@ -309,7 +316,7 @@ func (s *seeder) workflows(ctx context.Context, admin contract.Actor, staff []se
 
 func (s *seeder) studentsAndFormula(ctx context.Context, sc seedSchool, admin contract.Actor, staff []seedStaff) error {
 	var rows []identity.StudentRow
-	if err := readJSON(s.dir, "students-"+sc.Slug+".json", &rows); err != nil {
+	if err := readStudents(s.dir, sc.Slug, &rows); err != nil {
 		return err
 	}
 	for i := range rows {
@@ -351,9 +358,11 @@ func (s *seeder) studentsAndFormula(ctx context.Context, sc seedSchool, admin co
 	}
 
 	var periods []struct {
-		School, Name, OpensAt, ClosesAt, SurveyRule string
-		Quota                                       int
-		RequiredEvidence                            []string `json:"required_evidence"`
+		School           string   `json:"school"`
+		Name             string   `json:"name"`
+		SurveyRule       string   `json:"survey_rule"`
+		Quota            int      `json:"quota"`
+		RequiredEvidence []string `json:"required_evidence"`
 	}
 	if err := readJSON(s.dir, "periods.json", &periods); err != nil {
 		return err
@@ -532,7 +541,9 @@ func (s *seeder) upload(ctx context.Context, actor contract.Actor, app uuid.UUID
 func (s *seeder) advance(ctx context.Context, id uuid.UUID, a seedApp) error {
 	checker, approver := s.checker, s.approver
 	cctx, cActor := s.as(ctx, checker)
-	confirm := func() error { return s.app.Review.ConfirmIdentity(cctx, cActor, id, "PASS", "Dicocokkan dengan kartu pelajar dan KK") }
+	confirm := func() error {
+		return s.app.Review.ConfirmIdentity(cctx, cActor, id, "PASS", "Dicocokkan dengan kartu pelajar dan KK")
+	}
 	recommend := func(choice string) error {
 		return s.app.Review.Recommend(cctx, cActor, id, review.Choice{Choice: choice, Reason: "Sesuai bukti dan skor pada formulir"})
 	}
@@ -643,7 +654,7 @@ func (s *seeder) recordVisit(ctx context.Context, actor contract.Actor, visitID 
 // randomApplicants adds believable sent forms from the seed number, beside the fixed cases.
 func (s *seeder) randomApplicants(ctx context.Context, sc seedSchool, n int) error {
 	var rows []identity.StudentRow
-	if err := readJSON(s.dir, "students-"+sc.Slug+".json", &rows); err != nil {
+	if err := readStudents(s.dir, sc.Slug, &rows); err != nil {
 		return err
 	}
 	var used []string
@@ -746,4 +757,23 @@ func placeholderPDF() []byte {
 	}
 	fmt.Fprintf(&b, "trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", len(objs)+1, xref)
 	return b.Bytes()
+}
+
+// readStudents reads the fixture, which names the student number "nis".
+func readStudents(dir, slug string, rows *[]identity.StudentRow) error {
+	var raw []struct {
+		NIS       string  `json:"nis"`
+		FullName  string  `json:"full_name"`
+		BirthDate string  `json:"birth_date"`
+		ClassName string  `json:"class_name"`
+		NIK       *string `json:"nik"`
+	}
+	if err := readJSON(dir, "students-"+slug+".json", &raw); err != nil {
+		return err
+	}
+	for _, r := range raw {
+		*rows = append(*rows, identity.StudentRow{StudentNo: r.NIS, FullName: r.FullName, BirthDate: r.BirthDate,
+			ClassName: r.ClassName, NIK: r.NIK})
+	}
+	return nil
 }

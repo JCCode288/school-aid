@@ -131,8 +131,12 @@ type Service struct{ store Store }
 func NewService(bus contract.Bus) *Service {
 	s := &Service{}
 	bus.Subscribe("Scored", func(ctx context.Context, e contract.Event) error { return s.store.SaveCase(ctx, e.(contract.Scored)) })
-	bus.Subscribe("VisitRecorded", func(ctx context.Context, e contract.Event) error { return s.store.SaveVisit(ctx, e.(contract.VisitRecorded)) })
-	bus.Subscribe("Decided", func(ctx context.Context, e contract.Event) error { return s.store.SaveResult(ctx, e.(contract.Decided)) })
+	bus.Subscribe("VisitRecorded", func(ctx context.Context, e contract.Event) error {
+		return s.store.SaveVisit(ctx, e.(contract.VisitRecorded))
+	})
+	bus.Subscribe("Decided", func(ctx context.Context, e contract.Event) error {
+		return s.store.SaveResult(ctx, e.(contract.Decided))
+	})
 	return s
 }
 

@@ -19,7 +19,9 @@ type Service struct {
 	bus      contract.Bus
 }
 
-func NewService(evidence Evidence, bus contract.Bus) *Service { return &Service{evidence: evidence, bus: bus} }
+func NewService(evidence Evidence, bus contract.Bus) *Service {
+	return &Service{evidence: evidence, bus: bus}
+}
 
 func (s *Service) Name() string              { return "review" }
 func (s *Service) Needed(contract.Case) bool { return true }
@@ -33,7 +35,9 @@ func (s *Service) Start(ctx context.Context, c contract.Case) error {
 		map[string]any{"round": c.Round})
 }
 
-func (s *Service) Checks(ctx context.Context, app uuid.UUID) ([]Check, error) { return s.store.Checks(ctx, app) }
+func (s *Service) Checks(ctx context.Context, app uuid.UUID) ([]Check, error) {
+	return s.store.Checks(ctx, app)
+}
 
 // SaveCheck adds a person's answer; a new check never replaces an old one.
 func (s *Service) SaveCheck(ctx context.Context, actor contract.Actor, app uuid.UUID, in CheckInput) error {

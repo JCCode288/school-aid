@@ -12,22 +12,22 @@ import (
 
 // Constraint names that mean something a person can act on.
 var constraintCodes = map[string]string{
-	"one_nik_per_period_idx":        "nik_used_in_period",
-	"one_open_application_idx":      "second_open_application",
-	"application_period_id_student_id_key": "already_applied_in_period",
-	"one_open_request_idx":          "request_already_open",
-	"one_live_override_idx":         "override_already_open",
-	"student_school_id_nik_hmac_key": "nik_on_two_students",
-	"student_school_id_student_no_key": "student_no_used",
-	"user_account_school_id_login_key": "login_used",
-	"school_npsn_key":               "school_already_registered",
-	"school_slug_key":               "school_address_used",
-	"aid_period_school_id_name_key": "period_name_used",
-	"survey_application_id_round_key": "visit_already_assigned",
+	"one_nik_per_period_idx":                    "nik_used_in_period",
+	"one_open_application_idx":                  "second_open_application",
+	"application_period_id_student_id_key":      "already_applied_in_period",
+	"one_open_request_idx":                      "request_already_open",
+	"one_live_override_idx":                     "override_already_open",
+	"student_school_id_nik_hmac_key":            "nik_on_two_students",
+	"student_school_id_student_no_key":          "student_no_used",
+	"user_account_school_id_login_key":          "login_used",
+	"school_npsn_key":                           "school_already_registered",
+	"school_slug_key":                           "school_address_used",
+	"aid_period_school_id_name_key":             "period_name_used",
+	"survey_application_id_round_key":           "visit_already_assigned",
 	"survey_school_id_application_id_round_key": "visit_already_assigned",
-	"excel_is_checked":              "visit_not_checked",
-	"user_role_school_id_role_fkey": "role_unknown",
-	"home_location_point_check":     "position_outside_indonesia",
+	"excel_is_checked":                          "visit_not_checked",
+	"user_role_school_id_role_fkey":             "role_unknown",
+	"home_location_point_check":                 "position_outside_indonesia",
 }
 
 // Messages raised by the schema's triggers, matched by their start. Each is covered by a store test.

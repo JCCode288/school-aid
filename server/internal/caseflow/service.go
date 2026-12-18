@@ -192,7 +192,9 @@ func savepoint(ctx context.Context, fn func() error) error {
 }
 
 // Case gives a case with its period's survey rule, for steps that act on one.
-func (s *Service) Case(ctx context.Context, app uuid.UUID) (contract.Case, error) { return s.loadCase(ctx, app) }
+func (s *Service) Case(ctx context.Context, app uuid.UUID) (contract.Case, error) {
+	return s.loadCase(ctx, app)
+}
 
 func (s *Service) note(ctx context.Context, n contract.Noted) error {
 	var actor *uuid.UUID
@@ -206,7 +208,9 @@ func (s *Service) note(ctx context.Context, n contract.Noted) error {
 
 func (s *Service) Periods(ctx context.Context) ([]Period, error) { return s.store.Periods(ctx) }
 
-func (s *Service) Period(ctx context.Context, id uuid.UUID) (Period, error) { return s.store.Period(ctx, id) }
+func (s *Service) Period(ctx context.Context, id uuid.UUID) (Period, error) {
+	return s.store.Period(ctx, id)
+}
 
 func (s *Service) AddPeriod(ctx context.Context, actor contract.Actor, in PeriodInput) (uuid.UUID, error) {
 	if in.RubricID == uuid.Nil {
@@ -314,11 +318,11 @@ func (s *Service) Submit(ctx context.Context, actor contract.Actor, app uuid.UUI
 }
 
 type Status struct {
-	Status   string     `json:"status"`
-	Round    int        `json:"round"`
-	Reason   *string    `json:"reason"`
-	Since    *time.Time `json:"since"`
-	Steps    []Event    `json:"steps"`
+	Status string     `json:"status"`
+	Round  int        `json:"round"`
+	Reason *string    `json:"reason"`
+	Since  *time.Time `json:"since"`
+	Steps  []Event    `json:"steps"`
 }
 
 // Status is what the family sees: the status, when it changed and the reason given to them.
