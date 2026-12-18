@@ -99,7 +99,7 @@ function Album({ app, kind, kinds, docs }: { app: StepData["app"]; kind: Kind; k
                 onBlur={(e) => e.target.value !== (d.caption ?? "") && void edit(d.id, { caption: e.target.value })}
               />
             )}
-            {kind.caption_rule !== "OFF" && (
+            {kind.caption_rule !== "OFF" && !d.caption && (
               <div className="quick">
                 {(kind.quick_captions ?? []).map((q) => (
                   <button key={q} type="button" className="chip" onClick={() => void edit(d.id, { caption: q })}>{q}</button>

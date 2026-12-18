@@ -1,0 +1,97 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { $api, download, list, toApiError } from "../shared/api/client";
+import { Button, ErrorBox, Field, Spinner } from "../shared/ui/kit";
+import { dateLong } from "../shared/format";
+import { useSession } from "../shared/session";
+import { errorText, t } from "../shared/text/id";
+import { Score, Section, usePeriod, useAction } from "./common";
+
+export function Results() {
+  const { me, can } = useSession();
+  const zone = me?.school.time_zone ?? "Asia/Jakarta";
+  const { period, picker, loading } = usePeriod();
+  const id = period?.id ?? "";
+  const numbers = $api.useQuery("get", "/periods/{id}/numbers", { params: { path: { id } } }, { enabled: !!id });
+  const proposals = $api.useQuery("get", "/periods/{id}/proposals", { params: { path: { id } } }, { enabled: !!id && can("RESULT_PROPOSE") });
+  const results = $api.useQuery("get", "/periods/{id}/results", { params: { path: { id } } }, { enabled: !!id });
+  const many = $api.useMutation("post", "/periods/{id}/proposals");
+  const act = useAction();
+  const [picked, setPicked] = useState<Record<string, "APPROVED" | "REJECTED">>({});
+  const [reason, setReason] = useState("");
+  const [error, setError] = useState<unknown>(null);
+  const [outcome, setOutcome] = useState<{ application_id: string; code?: string }[]>([]);
+  if (loading) return <Spinner />;
+  const n = numbers.data;
+  const q = proposals.data?.quota;
+  const chosen = Object.entries(picked);
+  const wantApprove = chosen.filter(([, r]) => r === "APPROVED").length;
+
+  return (
+    <>
+      <div className="row"><h1 className="grow">{t.office.results}</h1>{picker}</div>
+      {n && (
+        <div className="row" role="list" aria-label="Angka periode">
+          {[
+            ["Pengajuan", n.applications], ["Menunggu", n.waiting], ["Diterima", n.given], ["Tidak diterima", n.rejected], ["Skor disesuaikan", n.overridden],
+            ["Salah sasaran (dari kunjungan)", `${n.given_wrongly} dari ${n.given_visited}`], ["Terlewat (kunjungan acak)", `${n.missed} dari ${n.random_visited}`],
+          ].map(([label, value]) => (
+            <div key={String(label)} className="card" role="listitem" style={{ minWidth: 150 }}><small className="muted">{label}</small><br /><strong style={{ fontSize: 22 }}>{value}</strong></div>
+          ))}
+        </div>
+      )}
+      {can("RESULT_PROPOSE") && proposals.data && (
+        <Section title="Usulan hasil" aside={q && <span>Kuota terpakai: <strong>{q.approved + q.proposed_approve} dari {q.quota}</strong></span>}>
+          {proposals.data.over_quota && <p className="error">Usulan diterima melebihi kuota. Periksa sebelum mengirim.</p>}
+          <Field label="Alasan untuk semua yang dipilih" htmlFor="why"><input id="why" value={reason} onChange={(e) => setReason(e.target.value)} /></Field>
+          <table>
+            <thead><tr><th>Siswa</th><th>Skor</th><th>Saran</th><th>Kunjungan</th><th>Usulkan</th></tr></thead>
+            <tbody>
+              {(proposals.data.candidates ?? []).map((c) => (
+                <tr key={c.application_id}>
+                  <td><Link to={`/kasus/${c.application_id}`}>{c.full_name}</Link><br /><span className="muted">{c.class_name}</span></td>
+                  <td><Score value={c.final_score} /></td>
+                  <td>{c.final_recommendation ? t.recommendation[c.final_recommendation] : "—"}</td>
+                  <td>{c.visited_at ? "Sudah" : "Belum"}</td>
+                  <td>
+                    <select aria-label={`Usulan untuk ${c.full_name}`} value={picked[c.application_id] ?? ""} onChange={(e) => setPicked((p) => { const next = { ...p }; if (e.target.value) next[c.application_id] = e.target.value as "APPROVED"; else delete next[c.application_id]; return next; })}>
+                      <option value="">—</option><option value="APPROVED">Diterima</option><option value="REJECTED">Tidak diterima</option>
+                    </select>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {chosen.length > 0 && (
+            <div className="row" style={{ marginTop: 10 }}>
+              <span className="grow">{chosen.length} dipilih, {wantApprove} diterima.</span>
+              <Button busy={act.busy} disabled={reason.trim().length < 5} onClick={async () => {
+                const out = await act.run(() => many.mutateAsync({ params: { path: { id } }, body: { items: chosen.map(([application_id, result]) => ({ application_id, result, reason })) } }));
+                if (out) { setOutcome(list(out)); setPicked({}); }
+              }}>Usulkan ke penyetuju</Button>
+            </div>
+          )}
+          {act.box}
+          {outcome.filter((o) => o.code).map((o) => <p key={o.application_id} className="error">{errorText(o.code)}</p>)}
+        </Section>
+      )}
+      <Section
+        title="Hasil yang sudah diputuskan"
+        aside={can("RESULT_EXPORT") && (
+          <Button variant="secondary" onClick={async () => { setError(null); try { await download(`/periods/${id}/results.xlsx`, "hasil.xlsx"); } catch (e) { setError(toApiError(e)); } }}>Unduh hasil (Excel)</Button>
+        )}
+      >
+        <ErrorBox error={error} />
+        <table>
+          <thead><tr><th>Siswa</th><th>Hasil</th><th>Alasan</th><th>Tanggal</th></tr></thead>
+          <tbody>
+            {list(results.data).map((r) => (
+              <tr key={r.application_id}><td>{r.full_name}<br /><span className="muted">{r.class_name} · {r.student_no}</span></td><td>{r.result === "APPROVED" ? "Diterima" : "Tidak diterima"}</td><td>{r.reason}</td><td>{dateLong(r.decided_at, zone)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="muted">File hanya berisi nomor induk, nama, kelas, hasil, alasan dan tanggal.</p>
+      </Section>
+    </>
+  );
+}

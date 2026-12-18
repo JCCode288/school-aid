@@ -96,6 +96,11 @@ export function StepHome({ app, go }: StepData) {
         </select>
       </Field>
       <TextField id="address" label={t.home.address} value={address} onChange={(e) => setAddress(e.target.value)} />
+      <div className="panel">
+        <strong>{t.home.permissionTitle}</strong>
+        <br />
+        {t.home.permissionBody}
+      </div>
       <Button variant="secondary" busy={gps === "wait"} onClick={() => void useGps()}>
         {t.home.useGps}
       </Button>

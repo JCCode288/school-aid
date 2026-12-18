@@ -128,6 +128,7 @@ export interface PreviewState {
 }
 
 export type PreviewAction =
+  | { type: "load"; drafts: VisitDraft[]; questions: Question[]; now: Date }
   | { type: "edit"; id: string; field: string; value: unknown }
   | { type: "tick"; id: string; on: boolean }
   | { type: "acknowledge"; id: string; on: boolean }
@@ -136,6 +137,8 @@ export type PreviewAction =
 export function previewReducer(state: PreviewState, action: PreviewAction): PreviewState {
   const map = (id: string, f: (d: VisitDraft) => VisitDraft) => ({ ...state, drafts: state.drafts.map((d) => (d.id === id && !d.grey ? f(d) : d)) });
   switch (action.type) {
+    case "load":
+      return { drafts: action.drafts, questions: action.questions, now: action.now };
     case "edit":
       return map(action.id, (d) => ({
         ...d,

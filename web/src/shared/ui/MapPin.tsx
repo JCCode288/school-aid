@@ -77,13 +77,11 @@ export function MapPin({ value, center, onChange, readOnly }: { value: Pin | nul
       dead = true;
       cleanup();
     };
-    // the map is created once; later changes of the pin are moved through the handle
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (value) handle.current?.move(value);
-  }, [value?.lat, value?.lon]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [value?.lat, value?.lon]);
 
   const [lat, setLat] = useState(value ? String(value.lat) : "");
   const [lon, setLon] = useState(value ? String(value.lon) : "");
@@ -92,7 +90,7 @@ export function MapPin({ value, center, onChange, readOnly }: { value: Pin | nul
       setLat(String(value.lat));
       setLon(String(value.lon));
     }
-  }, [value?.lat, value?.lon]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [value?.lat, value?.lon]);
 
   function typed(nextLat: string, nextLon: string) {
     setLat(nextLat);

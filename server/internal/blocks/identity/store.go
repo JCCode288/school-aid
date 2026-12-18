@@ -345,7 +345,7 @@ func (s *Store) Users(ctx context.Context, staffOnly bool) ([]UserRow, error) {
 		a.password_hash IS NOT NULL AS has_password, a.totp_enabled_at IS NOT NULL AS second_factor
 		FROM user_account a LEFT JOIN user_role ur ON ur.school_id = a.school_id AND ur.user_id = a.id
 		LEFT JOIN role r ON r.school_id = ur.school_id AND r.code = ur.role
-		GROUP BY a.id
+		GROUP BY a.school_id, a.id
 		HAVING NOT $1 OR bool_or(r.kind = 'STAFF')
 		ORDER BY a.full_name`, staffOnly)
 	return us, err

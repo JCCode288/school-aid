@@ -252,6 +252,8 @@ export const t = {
     where: "Di mana rumah Anda?",
     village: "Desa atau kelurahan",
     address: "Alamat",
+    permissionTitle: "HP akan bertanya. Tekan “Izinkan”.",
+    permissionBody: "Dengan begitu kami tahu letak rumah Anda, tanpa Anda mengetik alamat panjang. Hanya petugas sekolah yang bisa melihat letak rumah Anda. Bila tidak mau, tandai rumah di peta.",
     useGps: "Pakai posisi HP",
     gpsWait: "Mencari posisi…",
     gpsDenied: "Posisi HP tidak diizinkan. Tandai rumah di peta atau isi koordinat.",

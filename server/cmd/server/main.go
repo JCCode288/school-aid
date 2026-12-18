@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/labstack/echo/v4"
+	"github.com/shopspring/decimal"
 	_ "time/tzdata" // the container has no zone files; WIB, WITA and WIT must not become UTC
 
 	"schoolaid/internal/platform/config"
@@ -23,6 +24,7 @@ import (
 )
 
 func main() {
+	decimal.MarshalJSONWithoutQuotes = true
 	if len(os.Args) < 2 {
 		fmt.Fprintln(os.Stderr, "usage: server serve|migrate|seed|formula|regions|key")
 		os.Exit(2)
