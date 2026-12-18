@@ -4,7 +4,7 @@ A school decides which students receive financial aid. Applicants send their dat
 
 **What the app is for.** Aid must reach the right students, and the school must stop running the process in Excel. Excel can be loaded in. It comes out only from the results page, and as the form for home visits. Build for choosing the right students first. Charts of improvement by household and area come in release 3; until then, only keep the data they need.
 
-**Status: design only. No code exists yet.** The layout, commands and services below are the plan to follow when building starts.
+**Status (19 December 2026): the server is built, the web app is not.** All phase 1 modules, migrations 1 to 10, the seed command and Docker Compose exist and run against a real database. Still missing: typed routes for the OpenAPI file (so `serve` cannot start yet), the whole `web/` app, and the tests. See "What is built" in `docs/development-plan.md`.
 
 ## Read first
 
@@ -28,7 +28,7 @@ If a request contradicts the design, say so and ask before writing code. Update 
 | Background jobs | River, stored in PostgreSQL |
 | Files | SeaweedFS through the S3 protocol |
 | App | React PWA, TypeScript, Vite, MapLibre |
-| API contract | OpenAPI; generate the Go and TypeScript types |
+| API contract | OpenAPI, **generated from the server's routes** (`server spec`) into `server/api/openapi.json`; the TypeScript types are generated from that file. The server refuses to start when a route and the file disagree about its right |
 | Hosting | School server with Docker Compose; applicant app also on Firebase Hosting |
 
 Do not add MinIO (its free server is archived), MongoDB, a graph database, an ORM or a separate service without a decision recorded in the design document.
@@ -36,11 +36,14 @@ Do not add MinIO (its free server is archived), MongoDB, a graph database, an OR
 ## Layout
 
 ```text
-compose.yaml
+compose.yaml             profiles: none/dev (database and files), stack, school
+deploy/                  Caddyfile, backup script, SeaweedFS start script, map file folder
+scripts/                 dev.ps1 and dev.sh (tasks), seed-local.ps1
 docs/
 server/
-  cmd/server/            starts the program, connects the modules
-  migrations/            database scripts, in order, never edited once applied
+  api/                   openapi.json, generated, committed
+  cmd/server/            starts the program, connects the modules; commands serve, migrate, seed, formula, regions, key, spec
+  migrations/            goose scripts, embedded in the binary, in order, never edited once applied
   seed/                  mock school inputs and their README; development only
   internal/
     platform/            database, files, messages, web
@@ -60,17 +63,19 @@ Every module has the same four files: `domain.go` (rules and types), `service.go
 
 | Module | Owns these tables |
 | --- | --- |
-| `caseflow` | aid_period, application_event |
-| `intake` | application, household_member, consent, application_snapshot |
+| `caseflow` | aid_period, application_event, school_event |
+| `intake` | application, household_member, consent, consent_text, application_snapshot |
 | `scoring` | rubric, rubric_criterion, criterion_band, assessment, assessment_score, score_override |
 | `review` | check_result, step_policy |
 | `survey` | survey, survey_question |
 | `decision` | decision |
-| `identity` | school, user_account, role, role_permission, user_role, student, installation, encryption_key |
+| `identity` | school, user_account, role, role_permission, user_role, user_session, attempt, student, installation, encryption_key |
 | `evidence` | evidence_type, document |
 | `location` | region, home_location, location_reading, area_index |
 | `approval` | approval_workflow, approval_step, approval_step_user, approval_request, approval_vote |
 | `insight` | import_batch, import_row, case_feature, case_outcome, suggestion_model, suggestion |
+
+Prepared read-only views that cross modules (script 9): `case_queue` (the assessor's queue), `application_access` (who may reach an application: owner, assigned visitors, period rules), `declared_facts` (what the family declared, for visits) and `approval_inbox` (requests with what an approver needs). A building block checks reach through `application_access`, never by reading a step's table. The application's own routes (`POST /applications`, `submit`, `status`) sit in `caseflow`, because only it changes status.
 
 ## Architecture rules
 
@@ -187,17 +192,30 @@ Use the same word everywhere:
 - Keep a test that reads and writes as school A and proves school B stays invisible.
 - Reference score: income Rp 480,000 per person against a poverty line of Rp 669,235, two children in education, informal work, rented house, KIP holder, both parents living. Expected score: **83.75**.
 
-## Planned commands
+## Commands
+
+Development runs the Go server and the web app on your machine, and only the database and file storage in Docker. Run from the repository root.
 
 | Task | Command |
 | --- | --- |
-| Start everything for development | `docker compose --profile dev up` |
-| Fill the development database with mock data | `docker compose run --rm server seed` |
+| First time: `.env` with random passwords, a development master key, web packages | `.\scripts\dev.ps1 setup` (`scripts/dev.sh setup` on macOS or Linux) |
+| Start the database and file storage | `.\scripts\dev.ps1 up` |
+| Apply database scripts | `.\scripts\dev.ps1 migrate` |
+| Fill an empty database with mock data | `.\scripts\dev.ps1 seed` |
+| Reset, migrate and seed in one go | `.\scripts\seed-local.ps1` |
+| Run the server / the app | `.\scripts\dev.ps1 server` / `.\scripts\dev.ps1 web` |
+| Everything for development | `.\scripts\dev.ps1 dev` |
+| Regenerate the OpenAPI file and the app's types | `.\scripts\dev.ps1 spec` |
+| Format, vet, build, spec up to date | `.\scripts\dev.ps1 check` |
+| Server tests / app tests | `cd server && go test ./...` / `cd web && npm test` |
+| Run the built images like the school server, over http | `.\scripts\dev.ps1 stack` |
 | Start on the school server | `docker compose --profile school up -d` |
-| Server tests | `cd server && go test ./...` |
-| App tests and build | `cd web && npm test && npm run build` |
 
-Services: `db`, `files`, `server`, `web` (development only), `proxy` and `backup` (school server only). Passwords live in `.env` and the master key in `secrets/master.key`; neither is ever committed. Development uses a master key of its own.
+Services: `db`, `files`, `migrate` and `server` (`stack` and `school`), `proxy` and `backup` (`school` only). `docker compose run --rm server seed` loads the mock data inside the stack.
+
+Passwords live in `.env` and the master key in `secrets/master.key`; neither is ever committed. Development uses a master key of its own. Port 5432 can be blocked on Windows: set `AID_DB_PORT` in `.env` (the setup leaves 5432; this machine uses 55432).
+
+The server logs in as `aid_server`, which can only `SET ROLE aid_app` and work River's job tables (`aid_jobs`). Migrations run as the owner `aid_owner`. `server migrate` creates `aid_server` with `AID_SERVER_DB_PASSWORD`.
 
 ## Git
 

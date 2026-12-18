@@ -14,7 +14,7 @@ The first release runs on one server at the school, which is ample for about 1,0
 | --- | --- |
 | Preliminary, A: Vision | Automate intake, data processing and first scoring; home surveys and final decisions stay human |
 | B: Business | Two types of user, one queue for assessors, and approvals the school sets up itself |
-| C: Data | 42 tables that can hold many schools; original files, answers and GPS readings are never changed |
+| C: Data | 46 tables that can hold many schools (42 from the first design, 4 added while building); original files, answers and GPS readings are never changed |
 | C: Application | A Go server with separate modules on three levels, and a React PWA that keeps working offline |
 | D: Technology | The school’s own server first; the cloud when several schools join |
 | E, F: Roadmap | Three releases, plus a four-stage plan for suggestions based on history |

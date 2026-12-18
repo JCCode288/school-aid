@@ -315,3 +315,19 @@ Each milestone ends with its "Done when" from the development plan, shown in a P
 - Whether the school's internet provider gives a public address, or an outbound tunnel is needed (affects milestone 6 only).
 - How a parent agrees: on the child's phone, as designed now, or on a signed paper form that is uploaded.
 - The source of the PMTiles extract (a Protomaps daily build is the default) and its update rhythm: once a year is enough for a pin map.
+
+## What changed while building (19 December 2026)
+
+The server was built after this plan was written. These are the differences, and why.
+
+| Plan | Built | Why |
+| --- | --- | --- |
+| oapi-codegen generates typed handlers and request validation from a hand-written `openapi.yaml`, with `x-permission` on each operation | The OpenAPI file is **generated from the routes** (`server spec`): each route lists its request and answer types and its right, and the server checks the committed file against them at start | Handlers are plain Echo handlers with Go types, so the file can't drift from the code. One list of rights, in the route. Request validation is done by strict JSON binding (unknown fields refused) and each service's own checks. openapi-typescript still generates the app's types from the file |
+| River with `riverpgxv5` for work and `riverdatabasesql` for inserts | Same, on one `pgxpool`; River lives in schema `river`, and the role `aid_jobs` reaches it | River's tables have no `school_id`; a separate schema keeps them out of the row-level security rules |
+| Trigger errors get stable codes inside the trigger | `platform/db/errors.go` maps constraint names and the start of each message to a code | Faster, and the scripts 1 to 8 stay as tested. A store test per code is still to write |
+| Application routes belong to Intake | `POST /applications`, `submit`, `status` and `history` are in Case flow | Only Case flow changes status; Intake saves the form and Case flow finishes the step |
+| A module reads other modules' views only for lists | Four views from script 9 (`case_queue`, `application_access`, `declared_facts`, `approval_inbox`) | A building block can check reach without reading a step's table |
+| Printed first-login codes | An assessor issues one code at a time | A printed list is an export |
+| Seed in Go inside `cmd/server` | Same, using the real services; fixtures in `seed/data` from `generate_fixtures.py` | The seed is also the first test of the whole flow |
+
+What is not built yet: the web app, the tests, typed routes for the OpenAPI file, and the clean-up job for old `attempt` rows.

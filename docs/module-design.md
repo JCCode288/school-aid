@@ -64,7 +64,7 @@ type StepFinished struct {
 
 The program in `cmd/server` is the only place that knows every module. It creates them, hands each one the interfaces it declared, and gives Case flow the ordered list of steps.
 
-## How one application moves
+> **Built on 19 December 2026.** Starting and sending an application are routes of Case flow, because only it changes status; Intake saves the form and reports `sent`. Building blocks check reach through the view `application_access`. Queue, visits and the approval inbox read `case_queue`, `declared_facts` and `approval_inbox`. See [Database schema](database-schema.md), section 9.`n`n## How one application moves
 
 Only Case flow changes the status. Each change checks `lock_version` and adds a row to `application_event` in the same transaction.
 
@@ -114,9 +114,9 @@ This path was run on the tested database scripts, from first registration to the
 |  |  |
 | --- | --- |
 | **Job** | Knows the order of the steps and the aid periods |
-| **Owns** | `aid_period`, `application_event` |
+| **Owns** | `aid_period`, `application_event`, `school_event` |
 | **Functions** | `OpenPeriod`, `ClosePeriod`, `Form` (what the app must ask in this period), `Finish`, `Reopen`, `Queue` |
-| **Routes** | `GET/POST /periods`, `PATCH /periods/{id}`, `GET /periods/{id}/form`, `GET /queue`, `GET /applications/{id}/status` |
+| **Routes** | `GET/POST /periods`, `PATCH /periods/{id}`, `GET /periods/current`, `GET /periods/{id}/form`, `GET /queue`, `POST /applications` (start), `POST /applications/{id}/submit`, `GET /applications/{id}/status`, `GET /applications/{id}/history` |
 | **Screens** | Periods, queue |
 | **Phase 1** | All |
 | **Later** | Reminders for cases that wait too long |
@@ -129,7 +129,7 @@ This path was run on the tested database scripts, from first registration to the
 |  |  |
 | --- | --- |
 | **Job** | The family’s own form, from draft to sent |
-| **Owns** | `application`, `household_member`, `consent`, `application_snapshot` |
+| **Owns** | `application`, `household_member`, `consent`, `consent_text`, `application_snapshot` |
 | **Functions** | `StartDraft`, `SaveDraft`, `NIKUsed`, `SetNIK`, `ShowNIK`, `GiveConsent`, `Send`, `Withdraw`, `Facts`, `SetStatus` |
 | **Needs** | Evidence for what is missing, Location for the home position |
 | **Sends** | `FormSent` |
@@ -210,7 +210,7 @@ A building block does not know which step uses it. It could serve another school
 |  |  |
 | --- | --- |
 | **Job** | The school, its users and their rights, its students and its encryption keys |
-| **Owns** | `school`, `user_account`, `role`, `role_permission`, `user_role`, `student`, `installation`, `encryption_key` |
+| **Owns** | `school`, `user_account`, `role`, `role_permission`, `user_role`, `user_session`, `attempt`, `student`, `installation`, `encryption_key` |
 | **Functions** | `RegisterSchool`, `SignIn`, `SetPassword`, `Rights`, `GiveRole`, `TakeRole`, `ImportStudents`, `AddUser`, `DisableUser`, `SealNIK`, `OpenNIK`; a command on the server for `RelockKeys` |
 | **Routes** | `POST /setup`, `POST /login`, `POST /logout`, `POST /password`, `GET /me` (with the person’s rights), `POST /students/import`, `GET/POST /users`, `PATCH /users/{id}`, `PUT /users/{id}/roles`, `GET /roles` |
 | **Screens** | First setup, sign in, users with one of the two roles, student import |

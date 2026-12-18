@@ -22,7 +22,7 @@ This plan covers phase 1 only: the smallest version that runs one aid period fro
 
 ## Data design: finished before the first screen
 
-All 42 tables are created on day one from the eight tested scripts, also the ones phase 1 does not fill. Adding a screen later then never means moving old data.
+All 46 tables are created on day one from the ten scripts (the eight tested ones, the gaps script and River), also the ones phase 1 does not fill. Adding a screen later then never means moving old data.
 
 | Tables | In phase 1 |
 | --- | --- |
@@ -34,14 +34,14 @@ The phase 1 path was run on these scripts with made-up data, from first registra
 
 ## Milestone 1: foundation
 
-- [ ] Repository with the folders from [Module design](module-design.md), and CLAUDE.md
+- [x] Repository with the folders from [Module design](module-design.md), and CLAUDE.md
 - [ ] `docker compose up` starts the database, file store, server and web app
-- [ ] The eight scripts run as migrations, and their tests run in the pipeline
+- [x] The scripts run as migrations (goose, embedded in the binary); their tests in the pipeline are still to write
 - [ ] Platform: transaction per request with the school set, file store, events, sign-in check, check of the right each route names, encryption with the master key from a file
 - [ ] API client that sends the Authorization header with every call and renews the token
 - [ ] OpenAPI file that generates the Go and TypeScript types
-- [ ] One file with all Indonesian texts of the app; the server sends error codes, not messages
-- [ ] A command that fills the database with our own mock data: two schools and the special cases listed in CLAUDE.md
+- [ ] One file with all Indonesian texts of the app; the server sends error codes, not messages (server side done)
+- [x] A command that fills the database with our own mock data: two schools and the special cases listed in CLAUDE.md
 - [ ] A test that fails when one module imports another, and one that calls every route with every role and compares the answers with the matrix
 
 **Done when** a new developer can start everything with one command, and school A cannot read school B in a test.
@@ -123,22 +123,37 @@ No milestone waits for these. Until each arrives, development uses a mock of it 
 
 Real student data never goes onto a development machine. The people who try the form in milestone 3 use mock accounts and made-up families.
 
-## Gaps to close before the first migration
+## Gaps closed before the first migration
 
-Found in a review on 18 December 2026. Each is a change to the scripts in [Database schema](database-schema.md), made as script 9 and tested like the others, or a decision to record in [TOGAF architecture](togaf-architecture.md).
+Found in a review on 18 December 2026 and closed on 19 December in script 9 ([Database schema](database-schema.md), section 9), except where the last column says otherwise.
 
-| Gap | Proposed answer |
+| Gap | What was done | Left |
+| --- | --- | --- |
+| Consent wording had no table | `consent_text (school_id, version, summary, body, published_at)`; `consent` refers to it. The optional choice already existed as `consent.allows_training`. The wording of [Consent text](consent.md) is loaded for every new school as version `2027-01-v1` | A screen to publish a new version (the route `POST /consent-texts` exists) |
+| No time zone or phone on the school | `school.time_zone` (WIB, WITA, WIT) and `school.phone`; set at first setup | — |
+| Second factor had nowhere to keep a secret | Sealed TOTP secret, set-up time, last used step and hashed recovery codes on `user_account`; the code can't be used twice | Screens |
+| No session record | `user_session`: renewal token stored hashed, rotated on each use; reuse ends the whole sign-in | — |
+| First sign-in and forgotten password | An assessor issues a one-time code for one person at a time, shown once, valid 7 days (`POST /users/{id}/first-code`). A printed list of codes was dropped: it would be an export | Screen |
+| Limits on tries | Table `attempt`, counted in its own transaction so a refused try still counts. Sign-in 5 per 15 minutes per login and 30 per address; NIK check 10 per hour per application | The River job that clears old rows |
+| Downloads cover many applications | One EXPORT row per application in the file, and one row in the new `school_event` for the file | — |
+| No history for roles and settings | `school_event` takes user, role, setting, key and upload changes | A screen to read it |
+| Trigger errors are English sentences | `platform/db/errors.go` matches the start of each message and the constraint names, and returns a code | Move to stable codes inside the triggers; a store test per code |
+| River has no `school_id` | River lives in its own schema `river`; a job carries its school and opens its own transaction as `aid_app` | — |
+| Where a small preview is kept | `document.preview_key`, made by a River job, 640 px JPEG; PDFs get none in phase 1 | — |
+| Map tiles | The server serves `deploy/tiles/` at `/tiles`; the folder README says how to make `area.pmtiles` | The file itself |
+| Tools not chosen | goose (migrations), excelize, pquerna/otp, shopspring/decimal, River with a pgx pool and a `database/sql` insert client. **The OpenAPI file is generated from the server's routes instead of from oapi-codegen** (see [Implementation plan](implementation-plan.md), "What changed while building") | openapi-typescript, SheetJS, MapLibre and PMTiles when the app is built |
+
+## What is built (19 December 2026)
+
+| Part | State |
 | --- | --- |
-| Consent wording has no table, and the optional choice for longer use of photos has no column | `consent_text (school_id, version, summary, body, published_at)`; `consent.text_version` refers to it; `consent.allow_training_use boolean NOT NULL` |
-| The school has no time zone or phone number, but screens show `14.30 WIB` and a call button | `school.time_zone` (`Asia/Jakarta`, `Asia/Makassar`, `Asia/Jayapura`) and `school.phone` |
-| Second factor for staff has a key purpose but nowhere to keep each person's secret | Columns on `user_account` for the sealed TOTP secret and when it was set up, plus sealed recovery codes |
-| Sign-in renewal has no session record, so signing out can't end a session | `user_session (school_id, id, user_id, token_hash, expires_at, revoked_at)` |
-| A student's first sign-in and a forgotten password have no flow | The school prints a one-time code per student, valid a few days; the student sets a password with it. Stored as a hash with its expiry |
-| Limits on tries (sign-in, the NIK check) have nowhere to count | A small table of attempts per person and action, cleared by a River job |
-| A download covers many applications, but `application_event` needs one | Either one EXPORT row per application in the file, or a school-level event table for downloads, settings and role changes |
-| Changes to users' roles and to settings leave no history | The same school-level event table |
-| Errors raised by triggers are English sentences | Each `RAISE` gets a stable code (`USING ERRCODE` or `HINT`), which the server turns into its error code |
-| River's tables have no `school_id`, and a job runs outside a request | Each job carries its school; the job opens its own transaction with `SET LOCAL ROLE aid_app` and that school |
-| Where a small preview is kept | A second storage key beside the original, made by a River job; PDF previews from the first page |
-| Map tiles for the pin map | A small tile file for the school's districts served by the Go server, so no address leaves the school |
-| Tools not yet chosen | Chosen in the [Implementation plan](implementation-plan.md): goose, oapi-codegen and openapi-typescript, SheetJS, excelize, pquerna/otp, PMTiles |
+| Migrations 1 to 10 | Apply cleanly on PostGIS 16 as the owner |
+| Platform: transactions per school, crypto with the master key, web with rights per route, errors as codes, events, logging that drops personal data, files, Excel out, River | Written, compiles. No unit tests yet |
+| All eleven modules with their routes | Written. They run through the seed, which takes every special case through the real services |
+| Seed | Two schools, 60 and 20 students and 25 random applicants each, every case of CLAUDE.md; refuses the school profile and a non-empty database. Seeded scores match: reference 83.75, override 62.50, reopened case in round 2 |
+| Docker Compose, Dockerfile, deploy files, dev scripts | Written. The `dev` profile runs; `stack` and `school` are not yet built or tried, because the image needs `web/` |
+| OpenAPI file | Generator written; routes still need their request and answer types, so `server/api/openapi.json` is a placeholder and `serve` refuses to start |
+| Web app | Not started |
+| Tests | Not started |
+
+By milestone: 1 (foundation) is mostly done except the OpenAPI types, the API client and the tests. 2 to 5 are done on the server and not started in the app. 6 (going live) is untouched.

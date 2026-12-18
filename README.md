@@ -2,7 +2,7 @@
 
 Aplikasi untuk memutuskan siswa mana yang menerima bantuan biaya sekolah. Keluarga mengisi data dan mengirim bukti dari HP. Petugas penilai memeriksa, mengunjungi rumah, dan mengusulkan hasil. Penyetuju yang ditunjuk sekolah menyetujuinya. Sistem hanya memutuskan **diterima atau tidak**, bukan besar bantuan.
 
-> **Status per 18 Desember 2026:** tahap desain. Yang sudah ada: dokumen arsitektur, skema basis data yang sudah diuji, desain layar, teks persetujuan, dan data contoh. Kode server dan aplikasi belum ditulis. Lihat [Rencana pengembangan](docs/development-plan.md).
+> **Status per 19 Desember 2026:** server (Go) sudah dibangun dan berjalan di basis data nyata: semua modul fase 1, 10 skrip basis data, perintah isi data contoh, dan Docker Compose. Yang belum ada: aplikasi web (React), tes, dan tipe rute untuk file OpenAPI. Rinciannya ada di [Rencana pengembangan](docs/development-plan.md#what-is-built-19-december-2026).
 
 | Dokumen | Isi |
 | --- | --- |
@@ -87,9 +87,39 @@ Prinsip yang dipegang:
 
 ## 4. Cara menjalankan aplikasi
 
-### Yang bisa dijalankan sekarang
+Kebutuhan: Docker (dengan Compose), Go 1.27, Node.js 24 dan PowerShell (atau `scripts/dev.sh` di macOS dan Linux). Python 3 dengan `openpyxl` hanya untuk membuat ulang data contoh.
 
-Membuat ulang data contoh (butuh Python 3 dan `openpyxl`). Hasilnya selalu sama untuk seed 2027:
+### Menjalankan server dengan data contoh (bisa sekarang)
+
+```powershell
+.\scripts\dev.ps1 setup        # .env dengan kata sandi acak, kunci induk pengembangan
+.\scripts\seed-local.ps1       # basis data bersih, migrasi, lalu isi data contoh (dua sekolah)
+```
+
+Skrip kedua menyalakan `db` (PostgreSQL dan PostGIS) dan `files` (SeaweedFS) di Docker, menerapkan 10 skrip basis data, lalu mengisi data contoh lewat layanan yang sama dengan yang dipakai aplikasi. Hasilnya dicetak per kasus, termasuk penolakan yang diharapkan (NIK ganda, foto rumah ke-11, foto dalam rumah kurang, peran ketiga). Kata sandi akun contoh: `contoh-sandi-2027`.
+
+Jika port 5432 diblokir di Windows, tambahkan `AID_DB_PORT=55432` ke `.env`.
+
+### Tugas lain
+
+| Tugas | Perintah |
+| --- | --- |
+| Menyalakan basis data dan penyimpanan file | `.\scripts\dev.ps1 up` |
+| Menerapkan skrip basis data | `.\scripts\dev.ps1 migrate` |
+| Menjalankan server / aplikasi di mesin ini | `.\scripts\dev.ps1 server` / `.\scripts\dev.ps1 web` |
+| Membuat ulang file OpenAPI dan tipe aplikasi | `.\scripts\dev.ps1 spec` |
+| Memeriksa format, `go vet`, build, dan file OpenAPI | `.\scripts\dev.ps1 check` |
+| Tes | `cd server && go test ./...` dan `cd web && npm test` |
+| Menjalankan image seperti di server sekolah (http) | `.\scripts\dev.ps1 stack` |
+| Menjalankan di server sekolah | `docker compose --profile school up -d` |
+
+Catatan: `server serve` belum bisa dijalankan sampai rute diberi tipe permintaan dan jawaban dan `server/api/openapi.json` dibuat; ini disengaja, supaya server menolak mulai bila rute dan file OpenAPI berbeda. Aplikasi web juga belum dibuat, sehingga image Docker belum bisa dibangun.
+
+Layanan di `compose.yaml`: `db` dan `files` (selalu), `migrate` dan `server` (profil `stack` dan `school`), `proxy` (Caddy dengan HTTPS) dan `backup` (hanya `school`). Perintah `seed` menolak berjalan dengan profil `school` dan pada basis data yang sudah berisi sekolah, sehingga akun contoh tidak pernah ada di server sekolah. Kata sandi ada di `.env` dan kunci induk di `secrets/master.key`; keduanya tidak pernah di-commit.
+
+Saat pertama kali berjalan tanpa sekolah, server mencetak kode sekali pakai di konsolnya (berlaku 24 jam). Petugas pertama memakai kode itu di halaman pendaftaran sekolah untuk membuat sekolah, kunci sandinya, dan akunnya sendiri.
+
+Membuat ulang file data contoh (hasil selalu sama untuk seed 2027):
 
 ```bash
 python -m pip install openpyxl
@@ -97,32 +127,11 @@ python server/seed/generate_fixtures.py server/seed/data
 ```
 
 Desain layar dapat dibuka lewat tautan di tabel dokumen di atas.
-
-### Setelah kode dibangun (rencana)
-
-Kebutuhan: Docker dengan Compose, Go, dan Node.js.
-
-1. Salin `.env.example` menjadi `.env` dan isi kata sandinya.
-2. Simpan kunci induk khusus pengembangan di `secrets/master.key`. File ini dan `.env` tidak pernah di-commit.
-3. Jalankan:
-
-| Tugas | Perintah |
-| --- | --- |
-| Menjalankan semua untuk pengembangan | `docker compose --profile dev up` |
-| Mengisi basis data pengembangan dengan data contoh | `docker compose run --rm server seed` |
-| Menjalankan di server sekolah | `docker compose --profile school up -d` |
-| Tes server | `cd server && go test ./...` |
-| Tes dan build aplikasi | `cd web && npm test && npm run build` |
-
-Layanan: `db` (PostgreSQL dan PostGIS), `files` (SeaweedFS), `server` (Go), `web` (hanya untuk pengembangan), `proxy` (Caddy dengan HTTPS) dan `backup` (hanya di server sekolah). Perintah `seed` menolak berjalan dengan profil `school`, sehingga akun contoh tidak pernah ada di server sekolah.
-
-Saat pertama kali berjalan, server mencetak kode sekali pakai di konsolnya. Petugas pertama memakai kode itu di halaman pendaftaran sekolah untuk membuat sekolah, kunci sandinya, dan akunnya sendiri.
-
 ## 5. Keterbatasan solusi dan potensi pengembangan
 
 ### Keterbatasan
 
-- **Belum ada kode.** Yang ada baru desain, skema yang diuji dengan data buatan, desain layar, dan data contoh.
+- **Aplikasi web, tes, dan tipe rute untuk file OpenAPI belum dibuat.** Server sudah berjalan lewat data contoh, tetapi belum diuji dengan tes otomatis dan belum dijalankan lewat HTTP.
 - **Beberapa celah desain belum ditutup**: tempat teks persetujuan dan pilihan tambahannya, zona waktu dan nomor telepon sekolah, rahasia faktor kedua untuk staf, sesi masuk, cara siswa masuk pertama kali, batas percobaan, riwayat unduhan dan perubahan pengaturan, kode galat dari trigger, serta pekerjaan River per sekolah. Rinciannya ada di [Rencana pengembangan](docs/development-plan.md#gaps-to-close-before-the-first-migration).
 - **Butuh koneksi**: formulir belum bisa diisi tanpa sinyal.
 - Format HEIC dari iPhone dan unggahan yang terputus belum didukung.
