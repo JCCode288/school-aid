@@ -493,8 +493,8 @@ visit_q = json.loads((OUT / "survey-questions.json").read_text(encoding="utf-8")
 wb = Workbook()
 ws = wb.active
 ws.title = "Kunjungan rumah"
-ws.append(["ID kunjungan", "Nama siswa", "Alamat"] + [q["label"] for q in visit_q] + ["Tanggal kunjungan", "Layak dibantu?"])
-ws.append(["visit_id", "", ""] + [q["code"] for q in visit_q] + ["visited_at", "recommendation"])
+ws.append(["ID kunjungan", "Nama siswa", "Alamat"] + [q["label"] for q in visit_q] + ["Data keluarga sesuai?", "Temuan", "Layak dibantu?", "Tanggal kunjungan"])
+ws.append(["visit_id", "", ""] + [q["code"] for q in visit_q] + ["data_matches", "findings", "recommendation", "visited_at"])
 ws.row_dimensions[2].hidden = True
 for c in ws[1]:
     c.font = Font(bold=True)
@@ -504,15 +504,15 @@ putri = next(a for a in apps if a["key"] == "low-group")
 other_assessor_visit = putri["random_visit"]
 rows = [
     ([bagas["visit"]["id"], "Bagas Pratama", bagas["location"]["address"], "Ya", 6, 2000000, "Buruh bangunan",
-      "Menumpang", "Semen", "Kayu", "Seng", "Bersama", "", date(2027, 1, 20), "Layak"], "good row"),
+      "Menumpang", "Semen", "Kayu", "Seng", "Bersama", "", "Ya", "Sesuai", "Layak", date(2027, 1, 20)], "good row"),
     ([siti["visit"]["id"], "Siti Nurhaliza", siti["location"]["address"], "Ya", 5, 2400000, "Pedagang keliling",
-      "Sewa", "Semen", "Kayuu", "Seng", "Sendiri", "", date(2027, 1, 21), "Layak"], "wrong choice: Kayuu"),
+      "Sewa", "Semen", "Kayuu", "Seng", "Sendiri", "", "Ya", "Sesuai", "Layak", date(2027, 1, 21)], "wrong choice: Kayuu"),
     ([uid(), "Dewi Lestari", "Jl. Kenanga No. 4", "Ya", "=2+1", 2400000, "Karyawan kontrak",
-      "Menumpang", "Keramik", "Tembok", "Genteng", "Sendiri", "", date(2027, 1, 22), "Tidak layak"], "formula in a cell; also an unknown visit id"),
+      "Menumpang", "Keramik", "Tembok", "Genteng", "Sendiri", "", "Ya", "Sesuai", "Tidak layak", date(2027, 1, 22)], "formula in a cell; also an unknown visit id"),
     ([bagas["visit"]["id"], "Bagas Pratama", bagas["location"]["address"], "Ya", 6, 17000000, "Buruh bangunan",
-      "Menumpang", "Semen", "Kayu", "Seng", "Bersama", "", date(2027, 1, 20), "Layak"], "income ten times the declared one (and a second row for the same visit)"),
+      "Menumpang", "Semen", "Kayu", "Seng", "Bersama", "", "Ya", "Sesuai", "Layak", date(2027, 1, 20)], "income ten times the declared one (and a second row for the same visit)"),
     ([other_assessor_visit["id"], "Putri Ayu", putri["location"]["address"], "Ya", 4, 6700000, "PNS",
-      "Milik sendiri", "Keramik", "Tembok", "Genteng", "Sendiri", "", date(2027, 1, 23), "Tidak layak"], "visit assigned to someone else"),
+      "Milik sendiri", "Keramik", "Tembok", "Genteng", "Sendiri", "", "Ya", "Sesuai", "Tidak layak", date(2027, 1, 23)], "visit assigned to someone else"),
 ]
 for r, _ in rows:
     ws.append(r)
