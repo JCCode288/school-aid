@@ -87,4 +87,4 @@ jobs:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           printf '%s' "$REGISTRY_TOKEN" | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$USER_NAME@$HOST" \
-            "sudo docker login ghcr.io -u '${GITHUB_ACTOR}' --password-stdin >/dev/null && cd $APP_DIR && AID_SERVER_IMAGE='$IMAGE' sh deploy/deploy.sh ${GITHUB_SHA}; rc=\$?; sudo docker logout ghcr.io >/dev/null; exit \$rc"
+            "docker login ghcr.io -u '${GITHUB_ACTOR}' --password-stdin >/dev/null && cd $APP_DIR && AID_SERVER_IMAGE='$IMAGE' sh deploy/deploy.sh ${GITHUB_SHA}; rc=\$?; docker logout ghcr.io >/dev/null; exit \$rc"
