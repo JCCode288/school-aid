@@ -33,7 +33,7 @@ services:
     ports:
       - "127.0.0.1:${AID_DB_PORT:-5432}:5432" # only this machine; on the school server only the proxy is open
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U aid_owner -d aid"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U aid_owner -d aid"]
       interval: 3s
       timeout: 3s
       retries: 30
