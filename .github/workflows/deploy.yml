@@ -1,0 +1,64 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Server
+        working-directory: server
+        env:
+          AID_DATABASE_URL: postgres://unused@localhost/unused
+          AID_S3_ENDPOINT: http://localhost:8333
+          AID_S3_ACCESS_KEY: unused
+          AID_S3_SECRET_KEY: unused
+        run: |
+          go vet ./...
+          go test ./...
+          go run ./cmd/server spec --check
+      - name: App
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Prepare SSH
+        env:
+          SSH_KEY: ${{ secrets.GCP_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.GCP_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Deploy on the VM
+        env:
+          HOST: ${{ secrets.GCP_VM_HOST }}
+          USER_NAME: ${{ secrets.GCP_VM_USER }}
+          APP_DIR: ${{ vars.GCP_APP_DIR }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$USER_NAME@$HOST" \
+            "cd '$APP_DIR' && sh deploy/deploy.sh '${GITHUB_SHA}'"

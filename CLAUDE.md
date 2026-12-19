@@ -226,6 +226,7 @@ Development runs the Go server and the web app on your machine, and only the dat
 | End-to-end tests against that stack | `.\scripts\dev.ps1 e2e` |
 | Dump the database, restore to a scratch copy, compare row counts | `.\scripts\dev.ps1 drill` |
 | Start on the school server | `docker compose --profile school up -d` |
+| Deploy | push to `main`; GitHub Actions tests, then runs `deploy/deploy.sh` on the VM (`docs/deployment.md`) |
 
 Services: `db`, `files`, `migrate` and `server` (`stack` and `school`), `proxy` and `backup` (`school` only). `docker compose run --rm server seed` loads the mock data inside the stack.
 
