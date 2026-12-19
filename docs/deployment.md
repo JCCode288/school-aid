@@ -26,6 +26,6 @@ Settings, Environments: create `production` (add required reviewers if you want 
 
 ## Notes
 
-- Tests in CI: Go vet, Go tests, `spec --check` (the OpenAPI file matches the routes), app tests and app build. Tests that need the seeded database skip in CI; run `.\scripts\dev.ps1 test` and `e2e` locally before merging to `main`.
+- Tests in CI: the job starts the real database and file storage with compose, migrates and seeds the mock data (`scripts/dev.sh reset`), then runs `check` (gofmt, vet, build, `spec --check`) and `test` (all Go tests including the database ones, and the app tests). The database is never mocked: its refusals and the school-to-school isolation are what the tests prove. Playwright e2e is not run in CI; run `.\scripts\dev.ps1 e2e` locally before merging to `main`.
 - Rollback: re-run the workflow of an earlier commit, or on the VM run `sh deploy/deploy.sh <old sha>`. Database scripts are never edited once applied, so roll back only to a commit whose scripts the database already has.
 - Deploys never run at the same time (`concurrency: deploy`).
