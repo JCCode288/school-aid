@@ -8,7 +8,7 @@ The VM keeps `.env` and `secrets/master.key`. They are never in the repository a
 
 1. Install Docker with the compose plugin and git. Open ports 80 and 443 in the VPC firewall; keep 22 limited to what you need.
 2. Clone the repository to a fixed folder, for example `/opt/school-aid`, and check out `main`. A private repository needs a read-only deploy key or a token for `git fetch`.
-3. Create `.env` and `secrets/master.key` there (see `.env.example`; set `AID_DOMAIN`, `AID_PUBLIC_ORIGIN=https://<domain>`, `AID_GOOGLE_MAPS_KEY`). Never use the development master key.
+3. Create `.env` and `secrets/master.key` there with `sh scripts/prod-env.sh <domain> [google maps key]`. It sets `AID_ENV=school`, `AID_DOMAIN`, `AID_PUBLIC_ORIGIN=https://<domain>`, random passwords and a new master key, and it refuses to overwrite either file. Copy `secrets/master.key` somewhere safe outside the server right away: without it the database cannot be read. Never copy the `.env` or master key from a development machine. If the database volume was first created with other passwords, the new ones will not work: with no data worth keeping, run `docker compose --profile school down -v` first.
 4. Run `docker compose --profile school up -d` once by hand and open the site over https.
 5. Make a deploy user in the `docker` group (`sudo usermod -aG docker <user>`; check with `docker ps` as that user; nothing in the deploy uses sudo), and an SSH key pair used only for this: `ssh-keygen -t ed25519 -f deploy_key -N ""`. Put `deploy_key.pub` in that user's `~/.ssh/authorized_keys`.
 
