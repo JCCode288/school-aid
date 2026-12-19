@@ -10,7 +10,7 @@ The VM keeps `.env` and `secrets/master.key`. They are never in the repository a
 2. Clone the repository to a fixed folder, for example `/opt/school-aid`, and check out `main`. A private repository needs a read-only deploy key or a token for `git fetch`.
 3. Create `.env` and `secrets/master.key` there (see `.env.example`; set `AID_DOMAIN`, `AID_PUBLIC_ORIGIN=https://<domain>`, `AID_GOOGLE_MAPS_KEY`). Never use the development master key.
 4. Run `docker compose --profile school up -d` once by hand and open the site over https.
-5. Make a deploy user with passwordless `sudo` (the script runs `sudo docker`; check with `sudo -n docker ps`), and an SSH key pair used only for this: `ssh-keygen -t ed25519 -f deploy_key -N ""`. Put `deploy_key.pub` in that user's `~/.ssh/authorized_keys`.
+5. Make a deploy user in the `docker` group (`sudo usermod -aG docker <user>`; check with `docker ps` as that user; nothing in the deploy uses sudo), and an SSH key pair used only for this: `ssh-keygen -t ed25519 -f deploy_key -N ""`. Put `deploy_key.pub` in that user's `~/.ssh/authorized_keys`.
 
 ## One-time setup in GitHub
 
@@ -23,6 +23,10 @@ Settings, Environments: create `school-aid-deployment` (add required reviewers i
 | Secret | `GCP_VM_HOST` | the VM's external IP or DNS name |
 | Secret | `GCP_VM_USER` | the deploy user |
 | Variable | `GCP_APP_DIR` | `~/school-aid` (a path from the deploy user's home, or absolute) |
+
+## How the image gets to the VM
+
+The VM does not build. The `image` job builds server/Dockerfile on the GitHub runner (layer cache in the Actions cache) and pushes it to ghcr.io as `ghcr.io/<owner>/<repo>-server:<sha>`. The deploy job passes that name as `AID_SERVER_IMAGE`, logs the VM into ghcr.io with the run's own token for the length of the deploy (then logs out), and `deploy.sh` pulls and starts it. Without `AID_SERVER_IMAGE` the script falls back to building on the VM, which took 36 minutes on this VM.
 
 ## Notes
 
