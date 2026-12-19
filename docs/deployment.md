@@ -10,7 +10,7 @@ The VM keeps `.env` and `secrets/master.key`. They are never in the repository a
 2. Clone the repository to a fixed folder, for example `/opt/school-aid`, and check out `main`. A private repository needs a read-only deploy key or a token for `git fetch`.
 3. Create `.env` and `secrets/master.key` there (see `.env.example`; set `AID_DOMAIN`, `AID_PUBLIC_ORIGIN=https://<domain>`, `AID_GOOGLE_MAPS_KEY`). Never use the development master key.
 4. Run `docker compose --profile school up -d` once by hand and open the site over https.
-5. Make a deploy user that may run docker, and an SSH key pair used only for this: `ssh-keygen -t ed25519 -f deploy_key -N ""`. Put `deploy_key.pub` in that user's `~/.ssh/authorized_keys`.
+5. Make a deploy user with passwordless `sudo` (the script runs `sudo docker`; check with `sudo -n docker ps`), and an SSH key pair used only for this: `ssh-keygen -t ed25519 -f deploy_key -N ""`. Put `deploy_key.pub` in that user's `~/.ssh/authorized_keys`.
 
 ## One-time setup in GitHub
 
