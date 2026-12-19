@@ -22,23 +22,17 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - name: Server
-        working-directory: server
-        env:
-          AID_DATABASE_URL: postgres://unused@localhost/unused
-          AID_S3_ENDPOINT: http://localhost:8333
-          AID_S3_ACCESS_KEY: unused
-          AID_S3_SECRET_KEY: unused
-        run: |
-          go vet ./...
-          go test ./...
-          go run ./cmd/server spec --check
-      - name: App
-        working-directory: web
-        run: |
-          npm ci
-          npm test
-          npm run build
+      - name: Development settings, packages
+        run: bash scripts/dev.sh setup
+      - name: Start the database and file storage, migrate, seed the mock data
+        run: bash scripts/dev.sh reset
+      - name: Format, vet, build, spec up to date
+        run: bash scripts/dev.sh check
+      - name: Server and app tests
+        run: bash scripts/dev.sh test
+      - name: Logs when something failed
+        if: failure()
+        run: docker compose logs --tail 80 db files
 
   deploy:
     needs: test
