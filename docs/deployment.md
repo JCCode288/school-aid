@@ -24,6 +24,10 @@ Settings, Environments: create `school-aid-deployment` (add required reviewers i
 | Secret | `GCP_VM_USER` | the deploy user |
 | Variable | `GCP_APP_DIR` | `~/school-aid` (a path from the deploy user's home, or absolute) |
 
+## How the image gets to the VM
+
+The VM does not build. The `image` job builds server/Dockerfile on the GitHub runner (layer cache in the Actions cache) and pushes it to ghcr.io as `ghcr.io/<owner>/<repo>-server:<sha>`. The deploy job passes that name as `AID_SERVER_IMAGE`, logs the VM into ghcr.io with the run's own token for the length of the deploy (then logs out), and `deploy.sh` pulls and starts it. Without `AID_SERVER_IMAGE` the script falls back to building on the VM, which took 36 minutes on this VM.
+
 ## Notes
 
 - Tests in CI: the job starts the real database and file storage with compose, migrates and seeds the mock data (`scripts/dev.sh reset`), then runs `check` (gofmt, vet, build, `spec --check`) and `test` (all Go tests including the database ones, and the app tests). The database is never mocked: its refusals and the school-to-school isolation are what the tests prove. Playwright e2e is not run in CI; run `.\scripts\dev.ps1 e2e` locally before merging to `main`.

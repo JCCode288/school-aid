@@ -1,6 +1,7 @@
 #!/bin/sh
 # Runs on the school server (the GCP VM) from the repository folder.
-# Usage: deploy/deploy.sh <git sha>
+# Usage: [AID_SERVER_IMAGE=<registry image>] deploy/deploy.sh <git sha>
+# With AID_SERVER_IMAGE the image built by CI is pulled; without it the VM builds from source (slow on a small VM).
 # .env and secrets/master.key already exist on the server and are never touched here.
 set -eu
 
@@ -11,9 +12,14 @@ git fetch --quiet origin main
 git checkout --quiet --force "$sha"
 
 version="$(git rev-parse --short "$sha")"
-compose="sudo AID_APP_VERSION=$version docker compose --profile school"
-$compose build
-$compose up -d --remove-orphans
+compose="sudo AID_APP_VERSION=$version AID_SERVER_IMAGE=${AID_SERVER_IMAGE:-} docker compose --profile school"
+if [ -n "${AID_SERVER_IMAGE:-}" ]; then
+  $compose pull server
+  $compose up -d --no-build --remove-orphans
+else
+  $compose build
+  $compose up -d --remove-orphans
+fi
 
 port="$(grep -E '^AID_HTTP_PORT=' .env | cut -d= -f2 || true)"
 port="${port:-8080}"

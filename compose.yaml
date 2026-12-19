@@ -2,7 +2,7 @@ x-server: &server
   build:
     context: .
     dockerfile: server/Dockerfile
-  image: school-aid/server:${AID_APP_VERSION:-dev}
+  image: ${AID_SERVER_IMAGE:-school-aid/server:${AID_APP_VERSION:-dev}}
   env_file: .env
   environment:
     AID_DATABASE_URL: postgres://aid_server:${AID_SERVER_DB_PASSWORD}@db:5432/aid?sslmode=disable
