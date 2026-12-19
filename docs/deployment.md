@@ -14,7 +14,7 @@ The VM keeps `.env` and `secrets/master.key`. They are never in the repository a
 
 ## One-time setup in GitHub
 
-Settings, Environments: create `production` (add required reviewers if you want a manual gate).
+Settings, Environments: create `school-aid-deployment` (add required reviewers if you want a manual gate).
 
 | Kind | Name | Value |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Settings, Environments: create `production` (add required reviewers if you want 
 | Secret | `GCP_KNOWN_HOSTS` | output of `ssh-keyscan -t ed25519 <vm ip>`, checked against the host key on the VM |
 | Secret | `GCP_VM_HOST` | the VM's external IP or DNS name |
 | Secret | `GCP_VM_USER` | the deploy user |
-| Variable | `GCP_APP_DIR` | `/opt/school-aid` |
+| Variable | `GCP_APP_DIR` | `~/school-aid` (a path from the deploy user's home, or absolute) |
 
 ## Notes
 

@@ -37,7 +37,7 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    environment: production
+    environment: school-aid-deployment
     steps:
       - name: Prepare SSH
         env:
@@ -55,4 +55,4 @@ jobs:
           APP_DIR: ${{ vars.GCP_APP_DIR }}
         run: |
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$USER_NAME@$HOST" \
-            "cd '$APP_DIR' && sh deploy/deploy.sh '${GITHUB_SHA}'"
+            "cd $APP_DIR && sh deploy/deploy.sh ${GITHUB_SHA}"
