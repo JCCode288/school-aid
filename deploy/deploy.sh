@@ -11,7 +11,7 @@ git fetch --quiet origin main
 git checkout --quiet --force "$sha"
 
 version="$(git rev-parse --short "$sha")"
-compose="sudo AID_APP_VERSION=$version docker compose --profile school"
+compose="env AID_APP_VERSION=$version docker compose --profile school"
 $compose build
 $compose up -d --remove-orphans
 
@@ -20,7 +20,7 @@ port="${port:-8080}"
 for i in $(seq 1 30); do
   if curl -fsS "http://127.0.0.1:${port}/api/health" >/dev/null; then
     echo "deployed $version"
-    sudo docker image prune -f >/dev/null
+    docker image prune -f >/dev/null
     exit 0
   fi
   sleep 2
